@@ -1,0 +1,451 @@
+{
+  "stage": "native visualization design coordinates only, not imported or rendered",
+  "title": "Container Yard Coordination",
+  "screen": "VISU_Main",
+  "size": [
+    1280,
+    800
+  ],
+  "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 75,
+    "text": "ISOLATED VIRTUAL SIMULATION"
+  },
+  "elements": [
+    {
+      "kind": "tap",
+      "label": "START",
+      "binding": "PRG_Yard.xStart",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 30,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "tap",
+      "label": "STOP",
+      "binding": "PRG_Yard.xStop",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 330,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "tap",
+      "label": "RESET",
+      "binding": "PRG_Yard.xReset",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 630,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "switch",
+      "label": "Virtual E-Stop",
+      "binding": "PRG_Yard.xEStopSim",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 930,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Process permit",
+      "binding": "PRG_Yard.fbPermit.xPermit",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 30,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Start allowed",
+      "binding": "PRG_Yard.fbPermit.xStartAllowed",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Reset allowed",
+      "binding": "PRG_Yard.fbPermit.xResetAllowed",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Trip",
+      "binding": "PRG_Yard.xTrip",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 765,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Alarm code",
+      "binding": "PRG_Yard.iAlarm",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Run",
+      "binding": "PRG_Yard.xRun",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 30,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Invariant",
+      "binding": "PRG_Yard.xInvariantOK",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Shared occupied",
+      "binding": "PRG_Yard.xZoneShared",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Zone owner",
+      "binding": "PRG_Yard.iOwner",
+      "iec": "INT",
+      "access": "read",
+      "x": 765,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Last owner",
+      "binding": "PRG_Yard.iLastOwner",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Crane 1 state",
+      "binding": "PRG_Yard.aCraneState[1]",
+      "iec": "INT",
+      "access": "read",
+      "x": 30,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Crane 2 state",
+      "binding": "PRG_Yard.aCraneState[2]",
+      "iec": "INT",
+      "access": "read",
+      "x": 275,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Crane 1 cell",
+      "binding": "PRG_Yard.aCell[1]",
+      "iec": "INT",
+      "access": "read",
+      "x": 520,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Crane 2 cell",
+      "binding": "PRG_Yard.aCell[2]",
+      "iec": "INT",
+      "access": "read",
+      "x": 765,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Crane 1 held",
+      "binding": "PRG_Yard.aContainer[1]",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Crane 2 held",
+      "binding": "PRG_Yard.aContainer[2]",
+      "iec": "INT",
+      "access": "read",
+      "x": 30,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Queued",
+      "binding": "PRG_Yard.iQueue",
+      "iec": "INT",
+      "access": "read",
+      "x": 275,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Held",
+      "binding": "PRG_Yard.iHeld",
+      "iec": "INT",
+      "access": "read",
+      "x": 520,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Done",
+      "binding": "PRG_Yard.iTotal",
+      "iec": "INT",
+      "access": "read",
+      "x": 765,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Model hours",
+      "binding": "PRG_Yard.rModelHours",
+      "iec": "REAL",
+      "access": "read",
+      "x": 1010,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Virtual jobs/hour",
+      "binding": "PRG_Yard.rThroughput",
+      "iec": "REAL",
+      "access": "read",
+      "x": 30,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Bay job 1 delivered",
+      "binding": "PRG_Yard.aJobDone[1]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Bay job 2 delivered",
+      "binding": "PRG_Yard.aJobDone[2]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Bay job 3 delivered",
+      "binding": "PRG_Yard.aJobDone[3]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 765,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Bay job 4 delivered",
+      "binding": "PRG_Yard.aJobDone[4]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 1010,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Bay job 5 delivered",
+      "binding": "PRG_Yard.aJobDone[5]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 30,
+      "y": 470,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Bay job 6 delivered",
+      "binding": "PRG_Yard.aJobDone[6]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 470,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Bay job 7 delivered",
+      "binding": "PRG_Yard.aJobDone[7]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 470,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Bay job 8 delivered",
+      "binding": "PRG_Yard.aJobDone[8]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 765,
+      "y": 470,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "switch",
+      "label": "Shared zone intrusion",
+      "binding": "PRG_Yard.xZoneIntrusion",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 30,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Crane 1 simulated fault",
+      "binding": "PRG_Yard.xFault1",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 335,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Crane 2 simulated fault",
+      "binding": "PRG_Yard.xFault2",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 640,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    }
+  ],
+  "trace": [
+    "PRG_Yard.iOwner",
+    "PRG_Yard.iTotal",
+    "PRG_Yard.aCell[1]",
+    "PRG_Yard.aCell[2]",
+    "PRG_Yard.iHeld",
+    "PRG_Yard.iQueue",
+    "PRG_Yard.xInvariantOK",
+    "PRG_Yard.iAlarm"
+  ],
+  "alarms": [
+    {
+      "code": 301,
+      "label": "E-stop simulation",
+      "predicate": "PRG_Yard.iAlarm = 301"
+    },
+    {
+      "code": 302,
+      "label": "Shared zone intrusion",
+      "predicate": "PRG_Yard.iAlarm = 302"
+    },
+    {
+      "code": 303,
+      "label": "Delivery inconsistency",
+      "predicate": "PRG_Yard.iAlarm = 303"
+    },
+    {
+      "code": 304,
+      "label": "Crossing or token invariant",
+      "predicate": "PRG_Yard.iAlarm = 304"
+    },
+    {
+      "code": 305,
+      "label": "Crane simulation fault",
+      "predicate": "PRG_Yard.iAlarm = 305"
+    }
+  ]
+}

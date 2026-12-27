@@ -1,0 +1,48 @@
+Symbol,IEC_Type,Initialization,Address,Owner
+PRG_Wafer.xStart,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xStop,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xReset,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xEStopSim,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xPressureFault1,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xPressureFault2,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xProcFault1,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xProcFault2,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xRobotFault,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xStartEdge,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xResetEdge,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xStartOld,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xResetOld,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xRun,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xTrip,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xPermit,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xVacOK,ARRAY[1..2] OF BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.aLoc,ARRAY[1..6] OF INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.aSlot,ARRAY[1..4] OF INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.aProcessed,ARRAY[1..6] OF BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.aTicks,ARRAY[1..4] OF INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.xBusy,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.iSrc,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iDst,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iWafer,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.i,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iJ,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iSelect,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iPending,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iOutput,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iRobot,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iPick,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iPlace,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.iAlarm,INT,default,Virtual only,PRG_Wafer
+PRG_Wafer.xInvariantOK,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xVacMatched,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.xMoveValid,BOOL,default,Virtual only,PRG_Wafer
+PRG_Wafer.udiTick,UDINT,default,Virtual only,PRG_Wafer
+PRG_Wafer.fbPermit,FB_Wafer_Permit,default,Virtual only,PRG_Wafer
+PRG_Wafer.fbPermit.xStart,BOOL,default,Virtual only,FB_Wafer_Permit input
+PRG_Wafer.fbPermit.xStop,BOOL,default,Virtual only,FB_Wafer_Permit input
+PRG_Wafer.fbPermit.xReset,BOOL,default,Virtual only,FB_Wafer_Permit input
+PRG_Wafer.fbPermit.xEStop,BOOL,default,Virtual only,FB_Wafer_Permit input
+PRG_Wafer.fbPermit.xRobotFault,BOOL,default,Virtual only,FB_Wafer_Permit input
+PRG_Wafer.fbPermit.xPermit,BOOL,default,Virtual only,FB_Wafer_Permit output
+PRG_Wafer.fbPermit.xStartAllowed,BOOL,default,Virtual only,FB_Wafer_Permit output
+PRG_Wafer.fbPermit.xResetAllowed,BOOL,default,Virtual only,FB_Wafer_Permit output

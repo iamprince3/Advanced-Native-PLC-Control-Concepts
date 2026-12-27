@@ -1,0 +1,451 @@
+{
+  "stage": "native visualization design coordinates only, not imported or rendered",
+  "title": "Data-center CDU Thermal Redundancy",
+  "screen": "VISU_Main",
+  "size": [
+    1280,
+    800
+  ],
+  "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 75,
+    "text": "ISOLATED VIRTUAL SIMULATION"
+  },
+  "elements": [
+    {
+      "kind": "tap",
+      "label": "START",
+      "binding": "PRG_CDU.xStart",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 30,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "tap",
+      "label": "STOP",
+      "binding": "PRG_CDU.xStop",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 330,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "tap",
+      "label": "RESET",
+      "binding": "PRG_CDU.xReset",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 630,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "switch",
+      "label": "Virtual E-Stop",
+      "binding": "PRG_CDU.xEStopSim",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 930,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Process permit",
+      "binding": "PRG_CDU.fbPermit.xPermit",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 30,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Start allowed",
+      "binding": "PRG_CDU.fbPermit.xStartAllowed",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Reset allowed",
+      "binding": "PRG_CDU.fbPermit.xResetAllowed",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Trip",
+      "binding": "PRG_CDU.xTrip",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 765,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Alarm code",
+      "binding": "PRG_CDU.iAlarm",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "State",
+      "binding": "PRG_CDU.iState",
+      "iec": "INT",
+      "access": "read",
+      "x": 30,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Lead B",
+      "binding": "PRG_CDU.xLeadB",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Lag",
+      "binding": "PRG_CDU.xLag",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Backup proved",
+      "binding": "PRG_CDU.xRecovered",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 765,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Pump A command",
+      "binding": "PRG_CDU.xCmdA",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 1010,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Pump A proved",
+      "binding": "PRG_CDU.xProvenA",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 30,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Pump B command",
+      "binding": "PRG_CDU.xCmdB",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Pump B proved",
+      "binding": "PRG_CDU.xProvenB",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Flow A (m3/h)",
+      "binding": "PRG_CDU.rFlowA",
+      "iec": "REAL",
+      "access": "read",
+      "x": 765,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Flow B (m3/h)",
+      "binding": "PRG_CDU.rFlowB",
+      "iec": "REAL",
+      "access": "read",
+      "x": 1010,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Total flow",
+      "binding": "PRG_CDU.rFlowTotal",
+      "iec": "REAL",
+      "access": "read",
+      "x": 30,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Coolant (C)",
+      "binding": "PRG_CDU.rCoolantC",
+      "iec": "REAL",
+      "access": "read",
+      "x": 275,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Speed (%)",
+      "binding": "PRG_CDU.rSpeedPct",
+      "iec": "REAL",
+      "access": "read",
+      "x": 520,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Heat input (kW)",
+      "binding": "PRG_CDU.rLoadKW",
+      "iec": "REAL",
+      "access": "read",
+      "x": 765,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Heat removed (kW)",
+      "binding": "PRG_CDU.rRemovedKW",
+      "iec": "REAL",
+      "access": "read",
+      "x": 1010,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Pump power (kW)",
+      "binding": "PRG_CDU.rPumpKW",
+      "iec": "REAL",
+      "access": "read",
+      "x": 30,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "IT energy (kWh)",
+      "binding": "PRG_CDU.rITEnergyKWh",
+      "iec": "REAL",
+      "access": "read",
+      "x": 275,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Facility energy (kWh)",
+      "binding": "PRG_CDU.rFacilityEnergyKWh",
+      "iec": "REAL",
+      "access": "read",
+      "x": 520,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Ratio valid",
+      "binding": "PRG_CDU.xRatioValid",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 765,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Window ratio (if valid)",
+      "binding": "PRG_CDU.rWindowRatio",
+      "iec": "REAL",
+      "access": "read",
+      "x": 1010,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Start cycles",
+      "binding": "PRG_CDU.iStartCount",
+      "iec": "UDINT",
+      "access": "read",
+      "x": 30,
+      "y": 470,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "number_input",
+      "label": "IT request (kW)",
+      "binding": "PRG_CDU.rLoadRequestKW",
+      "iec": "REAL",
+      "access": "write",
+      "x": 30,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Fail pump A",
+      "binding": "PRG_CDU.xFailA",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 335,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Fail pump B",
+      "binding": "PRG_CDU.xFailB",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 640,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Virtual leak",
+      "binding": "PRG_CDU.xLeakSim",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 945,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Stale sensor",
+      "binding": "PRG_CDU.xStaleSim",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 30,
+      "y": 636,
+      "w": 285,
+      "h": 52
+    }
+  ],
+  "trace": [
+    "PRG_CDU.rCoolantC",
+    "PRG_CDU.rFlowTotal",
+    "PRG_CDU.rFlowA",
+    "PRG_CDU.rFlowB",
+    "PRG_CDU.rSpeedPct",
+    "PRG_CDU.rLoadKW",
+    "PRG_CDU.rRemovedKW",
+    "PRG_CDU.iState",
+    "PRG_CDU.iAlarm"
+  ],
+  "alarms": [
+    {
+      "code": 101,
+      "label": "E-stop simulation",
+      "predicate": "PRG_CDU.iAlarm = 101"
+    },
+    {
+      "code": 102,
+      "label": "Leak simulation",
+      "predicate": "PRG_CDU.iAlarm = 102"
+    },
+    {
+      "code": 103,
+      "label": "Stale sensor",
+      "predicate": "PRG_CDU.iAlarm = 103"
+    },
+    {
+      "code": 104,
+      "label": "Virtual thermal threshold",
+      "predicate": "PRG_CDU.iAlarm = 104"
+    },
+    {
+      "code": 105,
+      "label": "Both pumps unavailable",
+      "predicate": "PRG_CDU.iAlarm = 105"
+    },
+    {
+      "code": 106,
+      "label": "Flow prove timeout",
+      "predicate": "PRG_CDU.iAlarm = 106"
+    },
+    {
+      "code": 107,
+      "label": "Low flow",
+      "predicate": "PRG_CDU.iAlarm = 107"
+    }
+  ]
+}

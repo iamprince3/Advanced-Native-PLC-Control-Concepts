@@ -1,0 +1,46 @@
+Symbol,IEC_Type,Initialization,Address,Owner
+PRG_Yard.xStart,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xStop,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xReset,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xEStopSim,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xZoneIntrusion,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xFault1,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xFault2,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xStartOld,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xResetOld,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xStartEdge,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xResetEdge,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xRun,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xTrip,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.aCraneState,ARRAY[1..2] OF INT,default,Virtual only,PRG_Yard
+PRG_Yard.aContainer,ARRAY[1..2] OF INT,default,Virtual only,PRG_Yard
+PRG_Yard.aCompleted,ARRAY[1..2] OF INT,default,Virtual only,PRG_Yard
+PRG_Yard.aJobDone,ARRAY[1..8] OF BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.aCell,ARRAY[1..2] OF INT,default,Virtual only,PRG_Yard
+PRG_Yard.aTicks,ARRAY[1..2] OF INT,default,Virtual only,PRG_Yard
+PRG_Yard.aRequest,ARRAY[1..2] OF BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.aFault,ARRAY[1..2] OF BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.iOwner,INT,default,Virtual only,PRG_Yard
+PRG_Yard.iLastOwner,INT,default,Virtual only,PRG_Yard
+PRG_Yard.i,INT,default,Virtual only,PRG_Yard
+PRG_Yard.j,INT,default,Virtual only,PRG_Yard
+PRG_Yard.iNext,INT,default,Virtual only,PRG_Yard
+PRG_Yard.iTotal,INT,default,Virtual only,PRG_Yard
+PRG_Yard.iQueue,INT,default,Virtual only,PRG_Yard
+PRG_Yard.iHeld,INT,default,Virtual only,PRG_Yard
+PRG_Yard.iAlarm,INT,default,Virtual only,PRG_Yard
+PRG_Yard.xInvariantOK,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xZoneShared,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.xGlobalPermit,BOOL,default,Virtual only,PRG_Yard
+PRG_Yard.udiActiveScans,UDINT,default,Virtual only,PRG_Yard
+PRG_Yard.rModelHours,REAL,default,Virtual only,PRG_Yard
+PRG_Yard.rThroughput,REAL,default,Virtual only,PRG_Yard
+PRG_Yard.fbPermit,FB_Yard_Permit,default,Virtual only,PRG_Yard
+PRG_Yard.fbPermit.xStart,BOOL,default,Virtual only,FB_Yard_Permit input
+PRG_Yard.fbPermit.xStop,BOOL,default,Virtual only,FB_Yard_Permit input
+PRG_Yard.fbPermit.xReset,BOOL,default,Virtual only,FB_Yard_Permit input
+PRG_Yard.fbPermit.xEStop,BOOL,default,Virtual only,FB_Yard_Permit input
+PRG_Yard.fbPermit.xZoneIntrusion,BOOL,default,Virtual only,FB_Yard_Permit input
+PRG_Yard.fbPermit.xPermit,BOOL,default,Virtual only,FB_Yard_Permit output
+PRG_Yard.fbPermit.xStartAllowed,BOOL,default,Virtual only,FB_Yard_Permit output
+PRG_Yard.fbPermit.xResetAllowed,BOOL,default,Virtual only,FB_Yard_Permit output

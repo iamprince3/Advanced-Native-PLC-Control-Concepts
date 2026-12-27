@@ -1,0 +1,4 @@
+Rung,Title,Expression,Output,Purpose
+1,Virtual process permission,NOT xEStop AND NOT xRobotFault,xPermit,All virtual fault inputs must be clear; not safety-certified.
+2,Start acceptance,xPermit AND NOT xStop AND NOT xReset,xStartAllowed,"Permit, stop released and reset command not active."
+3,Reset acceptance,xPermit AND NOT xStart,xResetAllowed,Permit restored; simultaneous START is rejected.

@@ -1,0 +1,456 @@
+{
+  "stage": "native visualization design coordinates only, not imported or rendered",
+  "title": "Virtual Wafer Cluster Sequencer",
+  "screen": "VISU_Main",
+  "size": [
+    1280,
+    800
+  ],
+  "header": {
+    "x": 0,
+    "y": 0,
+    "w": 1280,
+    "h": 75,
+    "text": "ISOLATED VIRTUAL SIMULATION"
+  },
+  "elements": [
+    {
+      "kind": "tap",
+      "label": "START",
+      "binding": "PRG_Wafer.xStart",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 30,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "tap",
+      "label": "STOP",
+      "binding": "PRG_Wafer.xStop",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 330,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "tap",
+      "label": "RESET",
+      "binding": "PRG_Wafer.xReset",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 630,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "switch",
+      "label": "Virtual E-Stop",
+      "binding": "PRG_Wafer.xEStopSim",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 930,
+      "y": 90,
+      "w": 260,
+      "h": 48
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Process permit",
+      "binding": "PRG_Wafer.fbPermit.xPermit",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 30,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Start allowed",
+      "binding": "PRG_Wafer.fbPermit.xStartAllowed",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Reset allowed",
+      "binding": "PRG_Wafer.fbPermit.xResetAllowed",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Trip",
+      "binding": "PRG_Wafer.xTrip",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 765,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Alarm code",
+      "binding": "PRG_Wafer.iAlarm",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 160,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Run",
+      "binding": "PRG_Wafer.xRun",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 30,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Robot busy",
+      "binding": "PRG_Wafer.xBusy",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 275,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Invariant",
+      "binding": "PRG_Wafer.xInvariantOK",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Lock 1 ID",
+      "binding": "PRG_Wafer.aSlot[1]",
+      "iec": "INT",
+      "access": "read",
+      "x": 765,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Lock 2 ID",
+      "binding": "PRG_Wafer.aSlot[2]",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 222,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Process 1 ID",
+      "binding": "PRG_Wafer.aSlot[3]",
+      "iec": "INT",
+      "access": "read",
+      "x": 30,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Process 2 ID",
+      "binding": "PRG_Wafer.aSlot[4]",
+      "iec": "INT",
+      "access": "read",
+      "x": 275,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Lock 1 match",
+      "binding": "PRG_Wafer.xVacOK[1]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 520,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "status_lamp",
+      "label": "Lock 2 match",
+      "binding": "PRG_Wafer.xVacOK[2]",
+      "iec": "BOOL",
+      "access": "read",
+      "x": 765,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Robot held ID",
+      "binding": "PRG_Wafer.iRobot",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 284,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Input queue",
+      "binding": "PRG_Wafer.iPending",
+      "iec": "INT",
+      "access": "read",
+      "x": 30,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Output count",
+      "binding": "PRG_Wafer.iOutput",
+      "iec": "INT",
+      "access": "read",
+      "x": 275,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Transfer source",
+      "binding": "PRG_Wafer.iSrc",
+      "iec": "INT",
+      "access": "read",
+      "x": 520,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Transfer dest",
+      "binding": "PRG_Wafer.iDst",
+      "iec": "INT",
+      "access": "read",
+      "x": 765,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Pick ticks",
+      "binding": "PRG_Wafer.iPick",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 346,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Place ticks",
+      "binding": "PRG_Wafer.iPlace",
+      "iec": "INT",
+      "access": "read",
+      "x": 30,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Wafer 1 location",
+      "binding": "PRG_Wafer.aLoc[1]",
+      "iec": "INT",
+      "access": "read",
+      "x": 275,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Wafer 2 location",
+      "binding": "PRG_Wafer.aLoc[2]",
+      "iec": "INT",
+      "access": "read",
+      "x": 520,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Wafer 3 location",
+      "binding": "PRG_Wafer.aLoc[3]",
+      "iec": "INT",
+      "access": "read",
+      "x": 765,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Wafer 4 location",
+      "binding": "PRG_Wafer.aLoc[4]",
+      "iec": "INT",
+      "access": "read",
+      "x": 1010,
+      "y": 408,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Wafer 5 location",
+      "binding": "PRG_Wafer.aLoc[5]",
+      "iec": "INT",
+      "access": "read",
+      "x": 30,
+      "y": 470,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "value",
+      "label": "Wafer 6 location",
+      "binding": "PRG_Wafer.aLoc[6]",
+      "iec": "INT",
+      "access": "read",
+      "x": 275,
+      "y": 470,
+      "w": 225,
+      "h": 54
+    },
+    {
+      "kind": "switch",
+      "label": "Robot fault",
+      "binding": "PRG_Wafer.xRobotFault",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 30,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Lock 1 pressure fault",
+      "binding": "PRG_Wafer.xPressureFault1",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 335,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Lock 2 pressure fault",
+      "binding": "PRG_Wafer.xPressureFault2",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 640,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Process 1 fault",
+      "binding": "PRG_Wafer.xProcFault1",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 945,
+      "y": 568,
+      "w": 285,
+      "h": 52
+    },
+    {
+      "kind": "switch",
+      "label": "Process 2 fault",
+      "binding": "PRG_Wafer.xProcFault2",
+      "iec": "BOOL",
+      "access": "write",
+      "x": 30,
+      "y": 636,
+      "w": 285,
+      "h": 52
+    }
+  ],
+  "trace": [
+    "PRG_Wafer.iOutput",
+    "PRG_Wafer.iPending",
+    "PRG_Wafer.iRobot",
+    "PRG_Wafer.iPick",
+    "PRG_Wafer.iPlace",
+    "PRG_Wafer.xInvariantOK",
+    "PRG_Wafer.xTrip",
+    "PRG_Wafer.iAlarm"
+  ],
+  "alarms": [
+    {
+      "code": 201,
+      "label": "E-stop simulation",
+      "predicate": "PRG_Wafer.iAlarm = 201"
+    },
+    {
+      "code": 202,
+      "label": "Robot simulation fault",
+      "predicate": "PRG_Wafer.iAlarm = 202"
+    },
+    {
+      "code": 203,
+      "label": "Process module simulated fault",
+      "predicate": "PRG_Wafer.iAlarm = 203"
+    },
+    {
+      "code": 204,
+      "label": "Source inconsistency",
+      "predicate": "PRG_Wafer.iAlarm = 204"
+    },
+    {
+      "code": 205,
+      "label": "Destination inconsistency",
+      "predicate": "PRG_Wafer.iAlarm = 205"
+    },
+    {
+      "code": 206,
+      "label": "Material invariant",
+      "predicate": "PRG_Wafer.iAlarm = 206"
+    }
+  ]
+}

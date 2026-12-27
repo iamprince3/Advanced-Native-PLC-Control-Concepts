@@ -1,0 +1,28 @@
+Actual pre-simulation native descriptor (4097, '0000 000a', '3.5.22.50')
+Actual active simulated descriptor (4097, '0000 000a', '3.5.22.50')
+PASS SIM native isolated target observed=True expected=True
+Actual native application state run
+PASS C01 fresh idle observed={'xCmdA': 'FALSE', 'xCmdB': 'FALSE', 'iState': 'INT#0'} expected=state 0, both commands false
+PASS C02 start edge prove observed={'xCmdA': 'FALSE', 'xCmdB': 'TRUE', 'iState': 'INT#20'} expected=state10 one commanded
+PASS C04 held start counted once observed=1.0 expected=1.0
+PASS C03 healthy proof observed={'xLeadB': 'TRUE', 'iState': 'INT#20', 'xProvenA': 'FALSE', 'xProvenB': 'TRUE'} expected=running after commanded pump proof
+PASS C05 stop observed={'xCmdA': 'FALSE', 'xCmdB': 'FALSE', 'iState': 'INT#0'} expected=idle
+PASS C06 alternate lead observed={'xLeadB': 'FALSE', 'iState': 'INT#20'} expected=opposite lead
+PASS C07 lead A alternate proof observed={'xLeadB': 'TRUE', 'xRecovered': 'TRUE', 'iState': 'INT#20', 'xProvenA': 'FALSE', 'xProvenB': 'TRUE'} expected=other pump proved before recovery
+PASS C08 lead B alternate proof observed={'xLeadB': 'FALSE', 'xRecovered': 'TRUE', 'iState': 'INT#20', 'xProvenA': 'TRUE', 'xProvenB': 'FALSE'} expected=other pump proved before recovery
+PASS C09 both failed observed={'xCmdA': 'FALSE', 'xCmdB': 'FALSE', 'iAlarm': 'INT#105', 'iState': 'INT#90'} expected=105 trip
+PASS C09R reset after both cleared observed={'iAlarm': 'INT#0', 'iState': 'INT#0'} expected=idle no restart
+PASS C10 leak trip observed={'iAlarm': 'INT#102', 'iState': 'INT#90'} expected=102
+PASS C14 reset with cause active blocked observed={'iAlarm': 'INT#102', 'iState': 'INT#90'} expected=102 still latched
+PASS C15 clear/reset no restart observed={'xCmdA': 'FALSE', 'xCmdB': 'FALSE', 'iAlarm': 'INT#0', 'iState': 'INT#0'} expected=idle
+PASS C11 virtual emergency observed={'iAlarm': 'INT#101', 'iState': 'INT#90'} expected=101
+PASS C12 stale less than 2s observed={'iAlarm': 'INT#0', 'iState': 'INT#20', 'xTrip': 'FALSE'} expected=not tripped
+PASS C13 stale timer observed={'iAlarm': 'INT#103', 'iState': 'INT#90'} expected=103
+PASS C18 load request clamps observed={'low': 0.0, 'high': 200.0} expected=[0, 200]
+PASS C16 energy monotonic and speed bounded observed=[1.49666524, 1.55666518, 1.5834397099999999, 1.64457071, 82.333824199999995] expected=monotonic,35-100
+PASS C21 native same-window energy-ratio observed={'computed': 1.0564704158154292, 'observed': 1.05230522} expected=matches native energy ledger
+PASS C17 high demand lag stage with virtual temperature fixture observed={'rCoolantC': 'REAL#34.8032227', 'xCmdA': 'TRUE', 'xCmdB': 'TRUE', 'xLag': 'TRUE', 'rSpeedPct': 'REAL#100'} expected=lag after timer
+PASS C22 high virtual temperature trip observed={'rCoolantC': 'REAL#45.9160843', 'iAlarm': 'INT#104', 'iState': 'INT#90'} expected=104
+Native STOP executed, state stop
+Native simulation logout
+FINAL COUNT actual assertions 22/22; exception=False

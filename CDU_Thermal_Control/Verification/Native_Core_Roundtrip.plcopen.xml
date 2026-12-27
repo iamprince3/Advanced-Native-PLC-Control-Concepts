@@ -1,0 +1,739 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 5" creationDateTime="2026-12-27T08:11:54.5010298" />
+  <contentHeader name="CDU_Thermal_Control.project" modificationDateTime="2026-12-27T08:11:54.4215564">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="FB_CDU_Permit" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xEStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xLeak">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStale">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_CDU_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xLeak : BOOL;
+    xStale : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="xPermit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartAllowed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetAllowed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_CDU_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xLeak : BOOL;
+    xStale : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+        </interface>
+        <body>
+          <LD>
+            <!--ObjectVersion: LD1-->
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="1" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">All virtual fault inputs must be clear; not safety-certified.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Virtual process permission</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="3" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xEStop</variable>
+            </contact>
+            <contact localId="4" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="3" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xLeak</variable>
+            </contact>
+            <contact localId="5" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="4" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStale</variable>
+            </contact>
+            <coil localId="6" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="5" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </coil>
+            <comment localId="7" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Permit, stop released and reset command not active.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="8">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Start acceptance</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="9" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </contact>
+            <contact localId="10" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="9" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="11" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="10" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="12" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="11" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStartAllowed</variable>
+            </coil>
+            <comment localId="13" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Permit restored; simultaneous START is rejected.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="14">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Reset acceptance</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="15" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </contact>
+            <contact localId="16" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="15" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStart</variable>
+            </contact>
+            <coil localId="17" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="16" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xResetAllowed</variable>
+            </coil>
+            <rightPowerRail localId="2147483646">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_CDU_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xLeak : BOOL;
+    xStale : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_CDU" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xEStopSim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xLeakSim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStaleSim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xFailA">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xFailB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="rLoadRequestKW">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="120.0" />
+              </initialValue>
+            </variable>
+            <variable name="xStartOld">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetOld">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xPermit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xTrip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xLeadB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xCmdA">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xCmdB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xProvenA">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xProvenB">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRecovered">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xLag">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xLowFlow">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="iState">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iAlarm">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iStartCount">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="rCoolantC">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="29.0" />
+              </initialValue>
+            </variable>
+            <variable name="rFacilitySupplyC">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="22.0" />
+              </initialValue>
+            </variable>
+            <variable name="rTargetC">
+              <type>
+                <REAL />
+              </type>
+              <initialValue>
+                <simpleValue value="30.0" />
+              </initialValue>
+            </variable>
+            <variable name="rLoadKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rSpeedPct">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rError">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rIntegral">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rFlowA">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rFlowB">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rFlowTotal">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rTargetA">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rTargetB">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rRemovedKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rPumpKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rFacilityKW">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rITEnergyKWh">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rFacilityEnergyKWh">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rWindowRatio">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="xRatioValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="tStale">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tProof">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tLowFlow">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tLagOn">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="tLagOff">
+              <type>
+                <derived name="TON" />
+              </type>
+            </variable>
+            <variable name="fbPermit">
+              <type>
+                <derived name="FB_CDU_Permit" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_CDU
+VAR
+    xStart, xStop, xReset, xEStopSim, xLeakSim, xStaleSim : BOOL;
+    xFailA, xFailB : BOOL;
+    rLoadRequestKW : REAL := 120.0;
+    xStartOld, xStartEdge, xResetOld, xResetEdge : BOOL;
+    xPermit, xTrip, xLeadB, xCmdA, xCmdB : BOOL;
+    xProvenA, xProvenB, xRecovered, xLag : BOOL;
+    xLowFlow : BOOL;
+    iState : INT;
+    iAlarm : INT;
+    iStartCount : UDINT;
+    rCoolantC : REAL := 29.0;
+    rFacilitySupplyC : REAL := 22.0;
+    rTargetC : REAL := 30.0;
+    rLoadKW, rSpeedPct, rError, rIntegral : REAL;
+    rFlowA, rFlowB, rFlowTotal, rTargetA, rTargetB : REAL;
+    rRemovedKW, rPumpKW, rFacilityKW, rITEnergyKWh, rFacilityEnergyKWh : REAL;
+    rWindowRatio : REAL;
+    xRatioValid : BOOL;
+    tStale, tProof, tLowFlow, tLagOn, tLagOff : TON;
+    fbPermit : FB_CDU_Permit;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">xStartEdge := xStart AND NOT xStartOld;
+xResetEdge := xReset AND NOT xResetOld;
+xStartOld := xStart;
+xResetOld := xReset;
+rLoadKW := LIMIT(0.0, rLoadRequestKW, 200.0);
+tStale(IN := xStaleSim, PT := T#2S);
+fbPermit(xStart := xStart, xStop := xStop, xReset := xReset, xEStop := xEStopSim, xLeak := xLeakSim, xStale := tStale.Q);
+xPermit := fbPermit.xPermit;
+(* Plant model, outputs from prior scan. *)
+rTargetA := 0.0; rTargetB := 0.0;
+IF xCmdA AND NOT xFailA THEN rTargetA := 18.0*rSpeedPct/100.0; END_IF;
+IF xCmdB AND NOT xFailB THEN rTargetB := 18.0*rSpeedPct/100.0; END_IF;
+rFlowA := rFlowA + 0.1*(rTargetA-rFlowA)/0.8;
+rFlowB := rFlowB + 0.1*(rTargetB-rFlowB)/0.8;
+rFlowTotal := rFlowA+rFlowB;
+xProvenA := (rFlowA &gt;= 5.0) AND NOT xFailA;
+xProvenB := (rFlowB &gt;= 5.0) AND NOT xFailB;
+(* Water-like surrogate: rho=1000 kg/m3, cp=4.18 kJ/(kg.K), C=800 kJ/K. *)
+rRemovedKW := LIMIT(0.0, 1000.0*rFlowTotal/3600.0*4.18*
+                       MAX(0.0,rCoolantC-rFacilitySupplyC), 220.0);
+rCoolantC := rCoolantC + 0.1*(rLoadKW-rRemovedKW-1.5*(rCoolantC-rFacilitySupplyC))/800.0;
+(* Heating is intentionally continuous even after pump stop, like IT load remains.
+   Passive cooling 1.5 kW/K is an explicit illustrative model assumption.
+   No real equipment connected. Thermal trip reset requires modeled temperature &lt;= 42C. *)
+tProof(IN := (iState=10) OR (iState=30), PT := T#5S);
+tLowFlow(IN := (iState=20) AND (rFlowTotal&lt;5.0), PT := T#2S);
+xLowFlow := tLowFlow.Q;
+tLagOn(IN := (iState=20) AND (rSpeedPct&gt;85.0), PT := T#3S);
+tLagOff(IN := (iState=20) AND (rSpeedPct&lt;50.0), PT := T#8S);
+IF tLagOn.Q THEN xLag:=TRUE; END_IF;
+IF tLagOff.Q OR (iState&lt;&gt;20) THEN xLag:=FALSE; END_IF;
+IF xEStopSim THEN xTrip:=TRUE; iAlarm:=101;
+ELSIF xLeakSim THEN xTrip:=TRUE; iAlarm:=102;
+ELSIF tStale.Q THEN xTrip:=TRUE; iAlarm:=103;
+ELSIF rCoolantC&gt;45.0 THEN xTrip:=TRUE; iAlarm:=104;
+ELSIF ((iState&lt;&gt;0) OR xStartEdge) AND xFailA AND xFailB THEN xTrip:=TRUE; iAlarm:=105;
+ELSIF tProof.Q THEN xTrip:=TRUE; iAlarm:=106;
+ELSIF xLowFlow THEN xTrip:=TRUE; iAlarm:=107;
+END_IF;
+IF xTrip THEN
+    iState:=90;
+    IF xResetEdge AND fbPermit.xResetAllowed AND (rCoolantC&lt;=42.0) AND NOT(xFailA AND xFailB) THEN
+        xTrip:=FALSE; iAlarm:=0; iState:=0; xRecovered:=FALSE;
+    END_IF;
+ELSIF xStop THEN
+    iState:=0; xRecovered:=FALSE;
+ELSE
+    CASE iState OF
+    0:
+        IF xStartEdge AND fbPermit.xStartAllowed AND NOT (xFailA AND xFailB) THEN
+            xLeadB:=NOT xLeadB;
+            IF xFailA THEN xLeadB:=TRUE; END_IF;
+            IF xFailB THEN xLeadB:=FALSE; END_IF;
+            iStartCount:=iStartCount+1;
+            iState:=10;
+            xRecovered:=FALSE;
+        END_IF;
+    10:
+        IF (xLeadB AND xProvenB) OR (NOT xLeadB AND xProvenA) THEN
+            iState:=20;
+        END_IF;
+    20:
+        IF (xLeadB AND xFailB) OR (NOT xLeadB AND xFailA) THEN
+            xLeadB:=NOT xLeadB;
+            iState:=30;
+            xRecovered:=FALSE;
+        END_IF;
+    30:
+        IF (xLeadB AND xProvenB) OR (NOT xLeadB AND xProvenA) THEN
+            iState:=20;
+            xRecovered:=TRUE;
+        END_IF;
+    ELSE iState:=0;
+    END_CASE;
+END_IF;
+rError:=rCoolantC-rTargetC;
+IF iState=20 THEN
+    rSpeedPct:=LIMIT(35.0,60.0+12.0*rError+rIntegral,100.0);
+    (* Conditional integration prevents windup. *)
+    IF ((rSpeedPct&gt;35.0) AND (rSpeedPct&lt;100.0)) OR
+       ((rSpeedPct&gt;=100.0) AND (rError&lt;0.0)) OR
+       ((rSpeedPct&lt;=35.0) AND (rError&gt;0.0)) THEN
+        rIntegral:=LIMIT(-60.0,rIntegral+0.5*rError*0.1,40.0);
+    END_IF;
+ELSIF (iState=10) OR (iState=30) THEN
+    rSpeedPct:=65.0;
+ELSE
+    rSpeedPct:=0.0; rIntegral:=0.0;
+END_IF;
+xCmdA := xPermit AND NOT xTrip AND NOT xFailA AND
+    ((iState=10) OR (iState=20) OR (iState=30)) AND (NOT xLeadB OR xLag);
+xCmdB := xPermit AND NOT xTrip AND NOT xFailB AND
+    ((iState=10) OR (iState=20) OR (iState=30)) AND (xLeadB OR xLag);
+(* Simplified pump affinity estimate, 8 kW per virtual pump at full speed. *)
+rPumpKW:=0.0;
+IF xCmdA THEN rPumpKW:= rPumpKW + 8.0*rSpeedPct*rSpeedPct*rSpeedPct/1000000.0; END_IF;
+IF xCmdB THEN rPumpKW:= rPumpKW + 8.0*rSpeedPct*rSpeedPct*rSpeedPct/1000000.0; END_IF;
+rFacilityKW:=rLoadKW+rPumpKW+5.0;
+rITEnergyKWh:=rITEnergyKWh+rLoadKW*0.1/3600.0;
+rFacilityEnergyKWh:=rFacilityEnergyKWh+rFacilityKW*0.1/3600.0;
+xRatioValid:=rITEnergyKWh&gt;0.0;
+IF xRatioValid THEN rWindowRatio:=rFacilityEnergyKWh/rITEnergyKWh;
+ELSE rWindowRatio:=0.0; END_IF;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_CDU
+VAR
+    xStart, xStop, xReset, xEStopSim, xLeakSim, xStaleSim : BOOL;
+    xFailA, xFailB : BOOL;
+    rLoadRequestKW : REAL := 120.0;
+    xStartOld, xStartEdge, xResetOld, xResetEdge : BOOL;
+    xPermit, xTrip, xLeadB, xCmdA, xCmdB : BOOL;
+    xProvenA, xProvenB, xRecovered, xLag : BOOL;
+    xLowFlow : BOOL;
+    iState : INT;
+    iAlarm : INT;
+    iStartCount : UDINT;
+    rCoolantC : REAL := 29.0;
+    rFacilitySupplyC : REAL := 22.0;
+    rTargetC : REAL := 30.0;
+    rLoadKW, rSpeedPct, rError, rIntegral : REAL;
+    rFlowA, rFlowB, rFlowTotal, rTargetA, rTargetB : REAL;
+    rRemovedKW, rPumpKW, rFacilityKW, rITEnergyKWh, rFacilityEnergyKWh : REAL;
+    rWindowRatio : REAL;
+    xRatioValid : BOOL;
+    tStale, tProof, tLowFlow, tLagOn, tLagOff : TON;
+    fbPermit : FB_CDU_Permit;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+</project>

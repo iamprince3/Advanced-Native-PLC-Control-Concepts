@@ -1,0 +1,276 @@
+{
+  "exception": null, 
+  "failed": 0, 
+  "passed": 22, 
+  "elapsed_seconds": 142.99595642089844, 
+  "tests": [
+    {
+      "id": "SIM native isolated target", 
+      "observed": "True", 
+      "expected": true, 
+      "passed": true
+    }, 
+    {
+      "id": "W01 six IDs fresh", 
+      "observed": {
+        "iPending": "INT#6", 
+        "iOutput": "INT#0", 
+        "xInvariantOK": "TRUE", 
+        "iRobot": "INT#0"
+      }, 
+      "expected": "6 pending,0 held,0 done", 
+      "passed": true
+    }, 
+    {
+      "id": "W02 dispatch", 
+      "observed": {
+        "xBusy": "TRUE", 
+        "iSrc": "INT#0", 
+        "iDst": "INT#1", 
+        "iWafer": "INT#1"
+      }, 
+      "expected": "transfer claimed", 
+      "passed": true
+    }, 
+    {
+      "id": "W10 stop during transfer freezes progress", 
+      "observed": [
+        {
+          "iRobot": "INT#0", 
+          "iPick": "INT#8", 
+          "iWafer": "INT#1", 
+          "iPlace": "INT#0"
+        }, 
+        {
+          "iRobot": "INT#0", 
+          "iPick": "INT#8", 
+          "iWafer": "INT#1", 
+          "iPlace": "INT#0"
+        }
+      ], 
+      "expected": "unchanged", 
+      "passed": true
+    }, 
+    {
+      "id": "W03 single held wafer", 
+      "observed": {
+        "xBusy": "TRUE", 
+        "xInvariantOK": "TRUE", 
+        "iPick": "INT#10", 
+        "iDst": "INT#1", 
+        "iSrc": "INT#0", 
+        "iPlace": "INT#4", 
+        "iRobot": "INT#1", 
+        "iWafer": "INT#1"
+      }, 
+      "expected": "held token and invariant", 
+      "passed": true
+    }, 
+    {
+      "id": "W11 hold token during stop", 
+      "observed": [
+        {
+          "xBusy": "TRUE", 
+          "xInvariantOK": "TRUE", 
+          "iPick": "INT#10", 
+          "iDst": "INT#1", 
+          "iSrc": "INT#0", 
+          "iPlace": "INT#4", 
+          "iRobot": "INT#1", 
+          "iWafer": "INT#1"
+        }, 
+        {
+          "xBusy": "TRUE", 
+          "xInvariantOK": "TRUE", 
+          "iDst": "INT#1", 
+          "iPick": "INT#10", 
+          "iSrc": "INT#0", 
+          "iPlace": "INT#4", 
+          "iRobot": "INT#1", 
+          "iWafer": "INT#1"
+        }
+      ], 
+      "expected": "same held ID and transfer state", 
+      "passed": true
+    }, 
+    {
+      "id": "W04/W12 resume and commit", 
+      "observed": {
+        "iOutput": "INT#0", 
+        "xInvariantOK": "TRUE", 
+        "iRobot": "INT#0"
+      }, 
+      "expected": "placed once, valid ownership", 
+      "passed": true
+    }, 
+    {
+      "id": "W17 pressure predicate blocks commit", 
+      "observed": [
+        {
+          "iRobot": "INT#0", 
+          "iPick": "INT#1", 
+          "iWafer": "INT#1", 
+          "iPlace": "INT#0"
+        }, 
+        {
+          "iRobot": "INT#0", 
+          "iPick": "INT#1", 
+          "iWafer": "INT#1", 
+          "iPlace": "INT#0"
+        }
+      ], 
+      "expected": "unchanged while run true", 
+      "passed": true
+    }, 
+    {
+      "id": "W20 pressure recovery retains invariant", 
+      "observed": {
+        "iOutput": "INT#0", 
+        "xInvariantOK": "TRUE", 
+        "iRobot": "INT#0"
+      }, 
+      "expected": "valid", 
+      "passed": true
+    }, 
+    {
+      "id": "W05a native dwell counters (threshold timing untested)", 
+      "observed": {
+        "aTicks[1]": "INT#0", 
+        "aTicks[2]": "INT#0"
+      }, 
+      "expected": "nonnegative native counters (full threshold timing separately untested)", 
+      "passed": true
+    }, 
+    {
+      "id": "W13 fault freezes transfer", 
+      "observed": {
+        "iOutput": "INT#0", 
+        "iAlarm": "INT#201", 
+        "xTrip": "TRUE", 
+        "iRobot": "INT#1"
+      }, 
+      "expected": "201 and held token", 
+      "passed": true
+    }, 
+    {
+      "id": "W15 reset cause active W13", 
+      "observed": {
+        "iAlarm": "INT#201", 
+        "xTrip": "TRUE"
+      }, 
+      "expected": "trip stays", 
+      "passed": true
+    }, 
+    {
+      "id": "W16 clear/reset needs START W13", 
+      "observed": {
+        "xRun": "FALSE", 
+        "xTrip": "FALSE"
+      }, 
+      "expected": "stopped", 
+      "passed": true
+    }, 
+    {
+      "id": "W14 fault freezes transfer", 
+      "observed": {
+        "iOutput": "INT#0", 
+        "iAlarm": "INT#202", 
+        "xTrip": "TRUE", 
+        "iRobot": "INT#1"
+      }, 
+      "expected": "202 and held token", 
+      "passed": true
+    }, 
+    {
+      "id": "W15 reset cause active W14", 
+      "observed": {
+        "iAlarm": "INT#202", 
+        "xTrip": "TRUE"
+      }, 
+      "expected": "trip stays", 
+      "passed": true
+    }, 
+    {
+      "id": "W16 clear/reset needs START W14", 
+      "observed": {
+        "xRun": "FALSE", 
+        "xTrip": "FALSE"
+      }, 
+      "expected": "stopped", 
+      "passed": true
+    }, 
+    {
+      "id": "W18 chamber timer freeze", 
+      "observed": [
+        6.0, 
+        6.0, 
+        203.0
+      ], 
+      "expected": "frozen and warning 203", 
+      "passed": true
+    }, 
+    {
+      "id": "W19 chamber timer freeze", 
+      "observed": [
+        3.0, 
+        3.0, 
+        203.0
+      ], 
+      "expected": "frozen and warning 203", 
+      "passed": true
+    }, 
+    {
+      "id": "W08 complete six wafers", 
+      "observed": {
+        "iOutput": "INT#6", 
+        "iPending": "INT#0", 
+        "xRun": "FALSE", 
+        "iRobot": "INT#0"
+      }, 
+      "expected": "six output", 
+      "passed": true
+    }, 
+    {
+      "id": "W09 sampled ownership invariant", 
+      "observed": {
+        "invariant": "TRUE", 
+        "samples": 83
+      }, 
+      "expected": "true for all samples", 
+      "passed": true
+    }, 
+    {
+      "id": "W07 sampled single transfer ownership", 
+      "observed": {
+        "sample_count": 83, 
+        "held_ids": [
+          1, 
+          2, 
+          3, 
+          4, 
+          5, 
+          6
+        ]
+      }, 
+      "expected": "single valid ID per sampled scan", 
+      "passed": true
+    }, 
+    {
+      "id": "W06 processed before completion", 
+      "observed": [
+        true, 
+        true, 
+        true, 
+        true, 
+        true, 
+        true
+      ], 
+      "expected": "all six processed", 
+      "passed": true
+    }
+  ], 
+  "evidence_type": "Actual CODESYS built-in simulation readbacks", 
+  "sample_count": 85, 
+  "count": 22, 
+  "project": "Wafer_Cluster_Sequencer"
+}

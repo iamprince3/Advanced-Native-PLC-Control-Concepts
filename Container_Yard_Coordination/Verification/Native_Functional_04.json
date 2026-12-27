@@ -1,0 +1,229 @@
+{
+  "exception": null, 
+  "failed": 0, 
+  "passed": 18, 
+  "elapsed_seconds": 102.59925842285156, 
+  "tests": [
+    {
+      "id": "SIM native isolated target", 
+      "observed": "True", 
+      "expected": true, 
+      "passed": true
+    }, 
+    {
+      "id": "Y01 fresh queue", 
+      "observed": {
+        "iOwner": "INT#0", 
+        "iQueue": "INT#8", 
+        "iTotal": "INT#0"
+      }, 
+      "expected": "8 queued", 
+      "passed": true
+    }, 
+    {
+      "id": "Y02 two jobs in disjoint groups", 
+      "observed": {
+        "iHeld": "INT#2", 
+        "aContainer[1]": "INT#1", 
+        "aContainer[2]": "INT#5"
+      }, 
+      "expected": "distinct bay groups", 
+      "passed": true
+    }, 
+    {
+      "id": "Y03/Y04 exclusive crossing token", 
+      "observed": {
+        "iOwner": "INT#1", 
+        "aCell[1]": "INT#1", 
+        "aCell[2]": "INT#0"
+      }, 
+      "expected": "one owner in stopped native snapshot", 
+      "passed": true
+    }, 
+    {
+      "id": "Y05 waiting crane not in shared cell", 
+      "observed": {
+        "iOwner": "INT#1", 
+        "aCell[1]": "INT#1", 
+        "aCell[2]": "INT#0"
+      }, 
+      "expected": "other outside", 
+      "passed": true
+    }, 
+    {
+      "id": "Y10/Y11 stop retains token and jobs", 
+      "observed": [
+        {
+          "iTotal": "INT#0", 
+          "aCell[1]": "INT#1", 
+          "aCell[2]": "INT#0", 
+          "aContainer[2]": "INT#5", 
+          "iOwner": "INT#1", 
+          "aContainer[1]": "INT#1"
+        }, 
+        {
+          "iTotal": "INT#0", 
+          "aCell[1]": "INT#1", 
+          "aCell[2]": "INT#0", 
+          "aContainer[2]": "INT#5", 
+          "iOwner": "INT#1", 
+          "aContainer[1]": "INT#1"
+        }
+      ], 
+      "expected": "unchanged", 
+      "passed": true
+    }, 
+    {
+      "id": "Y16 faulted owner retains token", 
+      "observed": [
+        {
+          "iOwner": "INT#1", 
+          "aCell[1]": "INT#1", 
+          "aContainer[1]": "INT#1"
+        }, 
+        {
+          "iOwner": "INT#1", 
+          "aCell[1]": "INT#1", 
+          "aContainer[1]": "INT#1"
+        }, 
+        305.0
+      ], 
+      "expected": "token and job retained", 
+      "passed": true
+    }, 
+    {
+      "id": "Y18 fault clear resumes same ownership", 
+      "observed": {
+        "iOwner": "INT#1", 
+        "xInvariantOK": "TRUE"
+      }, 
+      "expected": "valid", 
+      "passed": true
+    }, 
+    {
+      "id": "Y12 freeze and latch", 
+      "observed": [
+        {
+          "iOwner": "INT#1", 
+          "iTotal": "INT#0", 
+          "aCell[1]": "INT#1", 
+          "aCell[2]": "INT#0"
+        }, 
+        {
+          "iOwner": "INT#1", 
+          "iTotal": "INT#0", 
+          "aCell[1]": "INT#1", 
+          "aCell[2]": "INT#0"
+        }, 
+        301.0
+      ], 
+      "expected": "301", 
+      "passed": true
+    }, 
+    {
+      "id": "Y14 reset cause active Y12", 
+      "observed": {
+        "iAlarm": "INT#301", 
+        "xTrip": "TRUE"
+      }, 
+      "expected": "latched", 
+      "passed": true
+    }, 
+    {
+      "id": "Y15 clear reset Y12", 
+      "observed": {
+        "xRun": "FALSE", 
+        "xTrip": "FALSE"
+      }, 
+      "expected": "no auto restart", 
+      "passed": true
+    }, 
+    {
+      "id": "Y13 freeze and latch", 
+      "observed": [
+        {
+          "iOwner": "INT#2", 
+          "iTotal": "INT#0", 
+          "aCell[1]": "INT#2", 
+          "aCell[2]": "INT#1"
+        }, 
+        {
+          "iOwner": "INT#2", 
+          "iTotal": "INT#0", 
+          "aCell[1]": "INT#2", 
+          "aCell[2]": "INT#1"
+        }, 
+        302.0
+      ], 
+      "expected": "302", 
+      "passed": true
+    }, 
+    {
+      "id": "Y14 reset cause active Y13", 
+      "observed": {
+        "iAlarm": "INT#302", 
+        "xTrip": "TRUE"
+      }, 
+      "expected": "latched", 
+      "passed": true
+    }, 
+    {
+      "id": "Y15 clear reset Y13", 
+      "observed": {
+        "xRun": "FALSE", 
+        "xTrip": "FALSE"
+      }, 
+      "expected": "no auto restart", 
+      "passed": true
+    }, 
+    {
+      "id": "Y08 complete eight unique jobs", 
+      "observed": {
+        "iTotal": "INT#8", 
+        "iHeld": "INT#0", 
+        "aCompleted[1]": "INT#4", 
+        "iQueue": "INT#0", 
+        "aCompleted[2]": "INT#4"
+      }, 
+      "expected": "8 done", 
+      "passed": true
+    }, 
+    {
+      "id": "Y09 sample conservation and exclusion", 
+      "observed": {
+        "invariant": "TRUE", 
+        "samples": 27
+      }, 
+      "expected": "true", 
+      "passed": true
+    }, 
+    {
+      "id": "Y06a observed both crossing owners (not strict alternation)", 
+      "observed": [
+        1, 
+        2, 
+        1, 
+        2, 
+        1, 
+        2, 
+        1, 
+        2
+      ], 
+      "expected": "both owners in observed sequence", 
+      "passed": true
+    }, 
+    {
+      "id": "Y22 model throughput arithmetic", 
+      "observed": [
+        1321.1008300000001, 
+        1321.1008204696645
+      ], 
+      "expected": "matches actual simulated hours", 
+      "passed": true
+    }
+  ], 
+  "evidence_type": "Actual CODESYS built-in simulation readbacks", 
+  "sample_count": 28, 
+  "count": 18, 
+  "project": "Container_Yard_Coordination"
+}

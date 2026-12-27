@@ -1,0 +1,44 @@
+Actual pre-simulation native descriptor (4097, '0000 000a', '3.5.22.50')
+Actual active simulated descriptor (4097, '0000 000a', '3.5.22.50')
+PASS SIM native isolated target observed=True expected=True
+Actual native application state run
+PASS W01 six IDs fresh observed={'iPending': 'INT#6', 'iOutput': 'INT#0', 'xInvariantOK': 'TRUE', 'iRobot': 'INT#0'} expected=6 pending,0 held,0 done
+PASS W02 dispatch observed={'xBusy': 'TRUE', 'iSrc': 'INT#0', 'iDst': 'INT#1', 'iWafer': 'INT#1'} expected=transfer claimed
+PASS W10 stop during transfer freezes progress observed=[{'iRobot': 'INT#0', 'iPick': 'INT#8', 'iWafer': 'INT#1', 'iPlace': 'INT#0'}, {'iRobot': 'INT#0', 'iPick': 'INT#8', 'iWafer': 'INT#1', 'iPlace': 'INT#0'}] expected=unchanged
+PASS W03 single held wafer observed={'xBusy': 'TRUE', 'xInvariantOK': 'TRUE', 'iPick': 'INT#10', 'iDst': 'INT#1', 'iSrc': 'INT#0', 'iPlace': 'INT#4', 'iRobot': 'INT#1', 'iWafer': 'INT#1'} expected=held token and invariant
+PASS W11 hold token during stop observed=[{'xBusy': 'TRUE', 'xInvariantOK': 'TRUE', 'iPick': 'INT#10', 'iDst': 'INT#1', 'iSrc': 'INT#0', 'iPlace': 'INT#4', 'iRobot': 'INT#1', 'iWafer': 'INT#1'}, {'xBusy': 'TRUE', 'xInvariantOK': 'TRUE', 'iDst': 'INT#1', 'iPick': 'INT#10', 'iSrc': 'INT#0', 'iPlace': 'INT#4', 'iRobot': 'INT#1', 'iWafer': 'INT#1'}] expected=same held ID and transfer state
+PASS W04/W12 resume and commit observed={'iOutput': 'INT#0', 'xInvariantOK': 'TRUE', 'iRobot': 'INT#0'} expected=placed once, valid ownership
+PASS W17 pressure predicate blocks commit observed=[{'iRobot': 'INT#0', 'iPick': 'INT#1', 'iWafer': 'INT#1', 'iPlace': 'INT#0'}, {'iRobot': 'INT#0', 'iPick': 'INT#1', 'iWafer': 'INT#1', 'iPlace': 'INT#0'}] expected=unchanged while run true
+PASS W20 pressure recovery retains invariant observed={'iOutput': 'INT#0', 'xInvariantOK': 'TRUE', 'iRobot': 'INT#0'} expected=valid
+PASS W05a native dwell counters (threshold timing untested) observed={'aTicks[1]': 'INT#0', 'aTicks[2]': 'INT#0'} expected=nonnegative native counters (full threshold timing separately untested)
+PASS W13 fault freezes transfer observed={'iOutput': 'INT#0', 'iAlarm': 'INT#201', 'xTrip': 'TRUE', 'iRobot': 'INT#1'} expected=201 and held token
+PASS W15 reset cause active W13 observed={'iAlarm': 'INT#201', 'xTrip': 'TRUE'} expected=trip stays
+PASS W16 clear/reset needs START W13 observed={'xRun': 'FALSE', 'xTrip': 'FALSE'} expected=stopped
+PASS W14 fault freezes transfer observed={'iOutput': 'INT#0', 'iAlarm': 'INT#202', 'xTrip': 'TRUE', 'iRobot': 'INT#1'} expected=202 and held token
+PASS W15 reset cause active W14 observed={'iAlarm': 'INT#202', 'xTrip': 'TRUE'} expected=trip stays
+PASS W16 clear/reset needs START W14 observed={'xRun': 'FALSE', 'xTrip': 'FALSE'} expected=stopped
+PASS W18 chamber timer freeze observed=[6.0, 6.0, 203.0] expected=frozen and warning 203
+PASS W19 chamber timer freeze observed=[3.0, 3.0, 203.0] expected=frozen and warning 203
+Wafer progress output=0.0 pending=3.0
+Wafer progress output=0.0 pending=3.0
+Wafer progress output=1.0 pending=3.0
+Wafer progress output=1.0 pending=3.0
+Wafer progress output=3.0 pending=2.0
+Wafer progress output=3.0 pending=2.0
+Wafer progress output=3.0 pending=1.0
+Wafer progress output=3.0 pending=1.0
+Wafer progress output=3.0 pending=1.0
+Wafer progress output=4.0 pending=1.0
+Wafer progress output=4.0 pending=1.0
+Wafer progress output=5.0 pending=0.0
+Wafer progress output=5.0 pending=0.0
+Wafer progress output=5.0 pending=0.0
+Wafer progress output=5.0 pending=0.0
+Wafer progress output=5.0 pending=0.0
+PASS W08 complete six wafers observed={'iOutput': 'INT#6', 'iPending': 'INT#0', 'xRun': 'FALSE', 'iRobot': 'INT#0'} expected=six output
+PASS W09 sampled ownership invariant observed={'invariant': 'TRUE', 'samples': 83} expected=true for all samples
+PASS W07 sampled single transfer ownership observed={'sample_count': 83, 'held_ids': [1, 2, 3, 4, 5, 6]} expected=single valid ID per sampled scan
+PASS W06 processed before completion observed=[True, True, True, True, True, True] expected=all six processed
+Native STOP executed, state stop
+Native simulation logout
+FINAL COUNT actual assertions 22/22; exception=False

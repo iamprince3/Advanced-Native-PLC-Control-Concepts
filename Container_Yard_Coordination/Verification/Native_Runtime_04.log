@@ -1,0 +1,29 @@
+Actual pre-simulation native descriptor (4097, '0000 000a', '3.5.22.50')
+Actual active simulated descriptor (4097, '0000 000a', '3.5.22.50')
+PASS SIM native isolated target observed=True expected=True
+Actual native application state run
+PASS Y01 fresh queue observed={'iOwner': 'INT#0', 'iQueue': 'INT#8', 'iTotal': 'INT#0'} expected=8 queued
+PASS Y02 two jobs in disjoint groups observed={'iHeld': 'INT#2', 'aContainer[1]': 'INT#1', 'aContainer[2]': 'INT#5'} expected=distinct bay groups
+PASS Y03/Y04 exclusive crossing token observed={'iOwner': 'INT#1', 'aCell[1]': 'INT#1', 'aCell[2]': 'INT#0'} expected=one owner in stopped native snapshot
+PASS Y05 waiting crane not in shared cell observed={'iOwner': 'INT#1', 'aCell[1]': 'INT#1', 'aCell[2]': 'INT#0'} expected=other outside
+PASS Y10/Y11 stop retains token and jobs observed=[{'iTotal': 'INT#0', 'aCell[1]': 'INT#1', 'aCell[2]': 'INT#0', 'aContainer[2]': 'INT#5', 'iOwner': 'INT#1', 'aContainer[1]': 'INT#1'}, {'iTotal': 'INT#0', 'aCell[1]': 'INT#1', 'aCell[2]': 'INT#0', 'aContainer[2]': 'INT#5', 'iOwner': 'INT#1', 'aContainer[1]': 'INT#1'}] expected=unchanged
+PASS Y16 faulted owner retains token observed=[{'iOwner': 'INT#1', 'aCell[1]': 'INT#1', 'aContainer[1]': 'INT#1'}, {'iOwner': 'INT#1', 'aCell[1]': 'INT#1', 'aContainer[1]': 'INT#1'}, 305.0] expected=token and job retained
+PASS Y18 fault clear resumes same ownership observed={'iOwner': 'INT#1', 'xInvariantOK': 'TRUE'} expected=valid
+PASS Y12 freeze and latch observed=[{'iOwner': 'INT#1', 'iTotal': 'INT#0', 'aCell[1]': 'INT#1', 'aCell[2]': 'INT#0'}, {'iOwner': 'INT#1', 'iTotal': 'INT#0', 'aCell[1]': 'INT#1', 'aCell[2]': 'INT#0'}, 301.0] expected=301
+PASS Y14 reset cause active Y12 observed={'iAlarm': 'INT#301', 'xTrip': 'TRUE'} expected=latched
+PASS Y15 clear reset Y12 observed={'xRun': 'FALSE', 'xTrip': 'FALSE'} expected=no auto restart
+PASS Y13 freeze and latch observed=[{'iOwner': 'INT#2', 'iTotal': 'INT#0', 'aCell[1]': 'INT#2', 'aCell[2]': 'INT#1'}, {'iOwner': 'INT#2', 'iTotal': 'INT#0', 'aCell[1]': 'INT#2', 'aCell[2]': 'INT#1'}, 302.0] expected=302
+PASS Y14 reset cause active Y13 observed={'iAlarm': 'INT#302', 'xTrip': 'TRUE'} expected=latched
+PASS Y15 clear reset Y13 observed={'xRun': 'FALSE', 'xTrip': 'FALSE'} expected=no auto restart
+Yard progress done=2.0 owner=1
+Yard progress done=3.0 owner=0
+Yard progress done=4.0 owner=1
+Yard progress done=6.0 owner=0
+Yard progress done=7.0 owner=2
+PASS Y08 complete eight unique jobs observed={'iTotal': 'INT#8', 'iHeld': 'INT#0', 'aCompleted[1]': 'INT#4', 'iQueue': 'INT#0', 'aCompleted[2]': 'INT#4'} expected=8 done
+PASS Y09 sample conservation and exclusion observed={'invariant': 'TRUE', 'samples': 27} expected=true
+PASS Y06a observed both crossing owners (not strict alternation) observed=[1, 2, 1, 2, 1, 2, 1, 2] expected=both owners in observed sequence
+PASS Y22 model throughput arithmetic observed=[1321.1008300000001, 1321.1008204696645] expected=matches actual simulated hours
+Native STOP executed, state stop
+Native simulation logout
+FINAL COUNT actual assertions 18/18; exception=False

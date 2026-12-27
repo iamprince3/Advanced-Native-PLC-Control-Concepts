@@ -1,0 +1,709 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 5" creationDateTime="2026-12-27T08:12:02.0242226" />
+  <contentHeader name="Wafer_Cluster_Sequencer.project" modificationDateTime="2026-12-27T08:12:02.0125486">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="FB_Wafer_Permit" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xEStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRobotFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Wafer_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xRobotFault : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="xPermit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartAllowed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetAllowed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Wafer_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xRobotFault : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+        </interface>
+        <body>
+          <LD>
+            <!--ObjectVersion: LD1-->
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="1" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">All virtual fault inputs must be clear; not safety-certified.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Virtual process permission</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="3" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xEStop</variable>
+            </contact>
+            <contact localId="4" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="3" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xRobotFault</variable>
+            </contact>
+            <coil localId="5" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="4" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </coil>
+            <comment localId="6" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Permit, stop released and reset command not active.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="7">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Start acceptance</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="8" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </contact>
+            <contact localId="9" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="8" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="10" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="9" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="11" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="10" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStartAllowed</variable>
+            </coil>
+            <comment localId="12" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Permit restored; simultaneous START is rejected.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="13">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Reset acceptance</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="14" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </contact>
+            <contact localId="15" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="14" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStart</variable>
+            </contact>
+            <coil localId="16" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="15" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xResetAllowed</variable>
+            </coil>
+            <rightPowerRail localId="2147483646">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Wafer_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xRobotFault : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_Wafer" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xEStopSim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xPressureFault1">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xPressureFault2">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xProcFault1">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xProcFault2">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRobotFault">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartOld">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetOld">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRun">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xTrip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xPermit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xVacOK">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aLoc">
+              <type>
+                <array>
+                  <dimension lower="1" upper="6" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aSlot">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+              <documentation>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml"> wafer ID or zero </xhtml>
+              </documentation>
+            </variable>
+            <variable name="aProcessed">
+              <type>
+                <array>
+                  <dimension lower="1" upper="6" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aTicks">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="xBusy">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="iSrc">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iDst">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iWafer">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iJ">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iSelect">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iPending">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iOutput">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iRobot">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iPick">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iPlace">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iAlarm">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="xInvariantOK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xVacMatched">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xMoveValid">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="udiTick">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="fbPermit">
+              <type>
+                <derived name="FB_Wafer_Permit" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Wafer
+VAR
+  xStart, xStop, xReset, xEStopSim, xPressureFault1, xPressureFault2, xProcFault1, xProcFault2, xRobotFault : BOOL;
+  xStartEdge,xResetEdge,xStartOld,xResetOld,xRun,xTrip,xPermit : BOOL;
+  xVacOK : ARRAY[1..2] OF BOOL;
+  aLoc : ARRAY[1..6] OF INT;
+  aSlot : ARRAY[1..4] OF INT; (* wafer ID or zero *)
+  aProcessed : ARRAY[1..6] OF BOOL;
+  aTicks : ARRAY[1..4] OF INT;
+  xBusy : BOOL;
+  iSrc,iDst,iWafer,i,iJ,iSelect,iPending,iOutput,iRobot,iPick,iPlace : INT;
+  iAlarm : INT;
+  xInvariantOK,xVacMatched,xMoveValid : BOOL;
+  udiTick : UDINT;
+    fbPermit : FB_Wafer_Permit;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">(* Reject corrupt fixture indices before dereferencing wafer IDs. *)
+xInvariantOK:=TRUE;
+FOR i:=1 TO 4 DO
+    IF (aSlot[i]&lt;0) OR (aSlot[i]&gt;6) THEN xInvariantOK:=FALSE; END_IF;
+END_FOR;
+FOR i:=1 TO 6 DO
+    IF (aLoc[i]&lt;0) OR (aLoc[i]&gt;6) THEN xInvariantOK:=FALSE; END_IF;
+END_FOR;
+IF (iRobot&lt;0) OR (iRobot&gt;6) OR (xBusy AND ((iWafer&lt;1) OR (iWafer&gt;6))) THEN xInvariantOK:=FALSE; END_IF;
+IF NOT xInvariantOK THEN xTrip:=TRUE; xRun:=FALSE; iAlarm:=206; RETURN; END_IF;
+udiTick:=udiTick+1;
+xStartEdge:=xStart AND NOT xStartOld;
+xResetEdge:=xReset AND NOT xResetOld;
+xStartOld:=xStart; xResetOld:=xReset;
+xVacOK[1]:=NOT xPressureFault1;
+xVacOK[2]:=NOT xPressureFault2;
+fbPermit(xStart := xStart, xStop := xStop, xReset := xReset, xEStop := xEStopSim, xRobotFault := xRobotFault);
+xPermit := fbPermit.xPermit;
+IF NOT xPermit THEN
+    xTrip:=TRUE;
+    IF xEStopSim THEN iAlarm:=201; ELSE iAlarm:=202; END_IF;
+END_IF;
+(* Process fault freezes progress and is a warning, not a false completion. *)
+IF xProcFault1 OR xProcFault2 THEN
+    IF NOT xTrip THEN iAlarm:=203; END_IF;
+ELSIF NOT xTrip THEN iAlarm:=0; END_IF;
+IF xResetEdge AND fbPermit.xResetAllowed AND xTrip THEN
+    (* Explicit operator reset stops run and retains material ownership. *)
+    xTrip:=FALSE; xRun:=FALSE; iAlarm:=0;
+END_IF;
+IF xStop OR xTrip THEN xRun:=FALSE;
+ELSIF xStartEdge AND fbPermit.xStartAllowed THEN xRun:=TRUE; END_IF;
+(* Process timer only advances if an actual wafer owns the slot. *)
+IF xRun THEN
+    FOR i:=3 TO 4 DO
+        IF aSlot[i]&lt;&gt;0 THEN
+            IF ((i=3) AND NOT xProcFault1) OR ((i=4) AND NOT xProcFault2) THEN
+                IF aTicks[i]&lt;50 THEN aTicks[i]:=aTicks[i]+1; END_IF;
+                IF aTicks[i]&gt;=50 THEN aProcessed[aSlot[i]]:=TRUE; END_IF;
+            END_IF;
+        ELSE aTicks[i]:=0; END_IF;
+    END_FOR;
+    (* Load-lock vacuum is just a virtual matched-state flag and dwell. *)
+    FOR i:=1 TO 2 DO
+        IF aSlot[i]&lt;&gt;0 AND xVacOK[i] THEN
+            IF aTicks[i]&lt;20 THEN aTicks[i]:=aTicks[i]+1; END_IF;
+        ELSE aTicks[i]:=0; END_IF;
+    END_FOR;
+    IF NOT xBusy THEN
+        iSrc:=0; iDst:=0; iWafer:=0;
+        (* Prioritize evacuating finished wafer into empty matched load lock. *)
+        FOR i:=3 TO 4 DO
+            IF aSlot[i]&lt;&gt;0 THEN
+                IF aProcessed[aSlot[i]] AND (iWafer=0) THEN
+                    FOR iJ:=1 TO 2 DO
+                        IF (iWafer=0) AND (aSlot[iJ]=0) AND xVacOK[iJ] THEN
+                            iSrc:=i; iDst:=iJ; iWafer:=aSlot[i];
+                        END_IF;
+                    END_FOR;
+                END_IF;
+            END_IF;
+        END_FOR;
+        (* Dispatch raw wafer from a ready lock to a vacant process chamber. *)
+        FOR i:=1 TO 2 DO
+            IF (aSlot[i]&lt;&gt;0) AND xVacOK[i] AND (aTicks[i]&gt;=20) THEN
+                IF NOT aProcessed[aSlot[i]] THEN
+                    FOR iJ:=3 TO 4 DO
+                        IF (iWafer=0) AND (aSlot[iJ]=0) AND
+                        (((iJ=3) AND NOT xProcFault1) OR ((iJ=4) AND NOT xProcFault2)) THEN
+                            iSrc:=i; iDst:=iJ; iWafer:=aSlot[i];
+                        END_IF;
+                    END_FOR;
+                END_IF;
+            END_IF;
+        END_FOR;
+        (* Source/output exchange occurs only in the virtual isolated lock. *)
+        FOR i:=1 TO 2 DO
+            IF (iWafer=0) AND (aSlot[i]&lt;&gt;0) AND xVacOK[i] AND (aTicks[i]&gt;=20) THEN
+                IF aProcessed[aSlot[i]] THEN
+                    iSrc:=i; iDst:=5; iWafer:=aSlot[i];
+                END_IF;
+            END_IF;
+        END_FOR;
+        FOR i:=1 TO 6 DO
+            IF (iWafer=0) AND (aLoc[i]=0) AND (aSlot[1]=0) AND (aSlot[2]=0) THEN
+                FOR iJ:=1 TO 2 DO
+                    IF (iWafer=0) AND (aSlot[iJ]=0) AND xVacOK[iJ] THEN
+                        iSrc:=0; iDst:=iJ; iWafer:=i;
+                    END_IF;
+                END_FOR;
+            END_IF;
+        END_FOR;
+        IF iWafer&lt;&gt;0 THEN xBusy:=TRUE; iPick:=0; iPlace:=0; END_IF;
+    ELSE
+        (* Recheck source and destination conditions before each commit.
+           Do not index arrays with 0 or 5. *)
+        xMoveValid:=xPermit;
+        IF (iSrc&gt;=1) AND (iSrc&lt;=2) THEN xMoveValid:=xMoveValid AND xVacOK[iSrc]; END_IF;
+        IF (iDst&gt;=1) AND (iDst&lt;=2) THEN xMoveValid:=xMoveValid AND xVacOK[iDst]; END_IF;
+        IF iDst=3 THEN xMoveValid:=xMoveValid AND NOT xProcFault1; END_IF;
+        IF iDst=4 THEN xMoveValid:=xMoveValid AND NOT xProcFault2; END_IF;
+        IF xMoveValid THEN
+            IF iRobot=0 THEN
+                iPick:=iPick+1;
+                IF iPick&gt;=10 THEN
+                    IF (iSrc&gt;=1) AND (iSrc&lt;=4) THEN
+                        IF aSlot[iSrc]=iWafer THEN aSlot[iSrc]:=0; aTicks[iSrc]:=0;
+                        ELSE xTrip:=TRUE; iAlarm:=204; END_IF;
+                    ELSIF aLoc[iWafer]&lt;&gt;0 THEN xTrip:=TRUE; iAlarm:=204; END_IF;
+                    IF NOT xTrip THEN iRobot:=iWafer; aLoc[iWafer]:=6; END_IF;
+                END_IF;
+            ELSE
+                iPlace:=iPlace+1;
+                IF iPlace&gt;=10 THEN
+                    IF (iDst&gt;=1) AND (iDst&lt;=4) THEN
+                       IF aSlot[iDst]=0 THEN aSlot[iDst]:=iRobot; aTicks[iDst]:=0;
+                       ELSE xTrip:=TRUE; iAlarm:=205; END_IF;
+                    END_IF;
+                    IF NOT xTrip THEN
+                        aLoc[iRobot]:=iDst;
+                        iRobot:=0; xBusy:=FALSE; iWafer:=0;
+                    END_IF;
+                END_IF;
+            END_IF;
+        END_IF;
+    END_IF;
+END_IF;
+(* Conservation and agreement check, every scan. *)
+iOutput:=0; iPending:=0; xInvariantOK:=TRUE;
+FOR i:=1 TO 6 DO
+    iSelect:=0;
+    IF aLoc[i]=5 THEN iOutput:=iOutput+1; END_IF;
+    IF aLoc[i]=0 THEN iPending:=iPending+1; END_IF;
+    IF aLoc[i]=6 THEN
+        IF iRobot&lt;&gt;i THEN xInvariantOK:=FALSE; END_IF;
+    END_IF;
+    FOR iJ:=1 TO 4 DO
+        IF aSlot[iJ]=i THEN
+            iSelect:=iSelect+1;
+            IF aLoc[i]&lt;&gt;iJ THEN xInvariantOK:=FALSE; END_IF;
+        END_IF;
+    END_FOR;
+    IF (aLoc[i]&gt;=1) AND (aLoc[i]&lt;=4) AND (iSelect&lt;&gt;1) THEN xInvariantOK:=FALSE; END_IF;
+    IF ((aLoc[i]=0) OR (aLoc[i]=5) OR (aLoc[i]=6)) AND (iSelect&lt;&gt;0) THEN xInvariantOK:=FALSE; END_IF;
+END_FOR;
+IF NOT xInvariantOK THEN xTrip:=TRUE; xRun:=FALSE; iAlarm:=206; END_IF;
+IF iOutput=6 THEN xRun:=FALSE; END_IF;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Wafer
+VAR
+  xStart, xStop, xReset, xEStopSim, xPressureFault1, xPressureFault2, xProcFault1, xProcFault2, xRobotFault : BOOL;
+  xStartEdge,xResetEdge,xStartOld,xResetOld,xRun,xTrip,xPermit : BOOL;
+  xVacOK : ARRAY[1..2] OF BOOL;
+  aLoc : ARRAY[1..6] OF INT;
+  aSlot : ARRAY[1..4] OF INT; (* wafer ID or zero *)
+  aProcessed : ARRAY[1..6] OF BOOL;
+  aTicks : ARRAY[1..4] OF INT;
+  xBusy : BOOL;
+  iSrc,iDst,iWafer,i,iJ,iSelect,iPending,iOutput,iRobot,iPick,iPlace : INT;
+  iAlarm : INT;
+  xInvariantOK,xVacMatched,xMoveValid : BOOL;
+  udiTick : UDINT;
+    fbPermit : FB_Wafer_Permit;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+</project>

@@ -1,0 +1,660 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5 SP22 Patch 5" creationDateTime="2026-12-27T08:12:06.2783735" />
+  <contentHeader name="Container_Yard_Coordination.project" modificationDateTime="2026-12-27T08:12:06.2650189">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1" />
+      </fbd>
+      <ld>
+        <scaling x="1" y="1" />
+      </ld>
+      <sfc>
+        <scaling x="1" y="1" />
+      </sfc>
+    </coordinateInfo>
+    <addData>
+      <data name="http://www.3s-software.com/plcopenxml/projectinformation" handleUnknown="implementation">
+        <ProjectInformation />
+      </data>
+    </addData>
+  </contentHeader>
+  <types>
+    <dataTypes />
+    <pous>
+      <pou name="FB_Yard_Permit" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xEStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xZoneIntrusion">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Yard_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xZoneIntrusion : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </inputVars>
+          <outputVars>
+            <variable name="xPermit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartAllowed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetAllowed">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Yard_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xZoneIntrusion : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </outputVars>
+        </interface>
+        <body>
+          <LD>
+            <!--ObjectVersion: LD1-->
+            <leftPowerRail localId="0">
+              <position x="0" y="0" />
+              <connectionPointOut formalParameter="none" />
+            </leftPowerRail>
+            <comment localId="1" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">All virtual fault inputs must be clear; not safety-certified.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Virtual process permission</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="3" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xEStop</variable>
+            </contact>
+            <contact localId="4" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="3" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xZoneIntrusion</variable>
+            </contact>
+            <coil localId="5" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="4" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </coil>
+            <comment localId="6" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Permit, stop released and reset command not active.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="7">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Start acceptance</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="8" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </contact>
+            <contact localId="9" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="8" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="10" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="9" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="11" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="10" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStartAllowed</variable>
+            </coil>
+            <comment localId="12" height="0" width="0">
+              <position x="0" y="0" />
+              <content>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Permit restored; simultaneous START is rejected.</xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="13">
+              <position x="0" y="0" />
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Reset acceptance</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="14" negated="false" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="0" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xPermit</variable>
+            </contact>
+            <contact localId="15" negated="true" storage="none" edge="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="14" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xStart</variable>
+            </contact>
+            <coil localId="16" negated="false" storage="none">
+              <position x="0" y="0" />
+              <connectionPointIn>
+                <connection refLocalId="15" />
+              </connectionPointIn>
+              <connectionPointOut />
+              <variable>xResetAllowed</variable>
+            </coil>
+            <rightPowerRail localId="2147483646">
+              <position x="0" y="0" />
+              <connectionPointIn />
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">FUNCTION_BLOCK FB_Yard_Permit
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEStop : BOOL;
+    xZoneIntrusion : BOOL;
+END_VAR
+VAR_OUTPUT
+    xPermit : BOOL;
+    xStartAllowed : BOOL;
+    xResetAllowed : BOOL;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PRG_Yard" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xStart">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xEStopSim">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xZoneIntrusion">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xFault1">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xFault2">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartOld">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetOld">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xStartEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xResetEdge">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xRun">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xTrip">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="aCraneState">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aContainer">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aCompleted">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aJobDone">
+              <type>
+                <array>
+                  <dimension lower="1" upper="8" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aCell">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aTicks">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2" />
+                  <baseType>
+                    <INT />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aRequest">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aFault">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2" />
+                  <baseType>
+                    <BOOL />
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="iOwner">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iLastOwner">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="j">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iNext">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iTotal">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iQueue">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iHeld">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="iAlarm">
+              <type>
+                <INT />
+              </type>
+            </variable>
+            <variable name="xInvariantOK">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xZoneShared">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="xGlobalPermit">
+              <type>
+                <BOOL />
+              </type>
+            </variable>
+            <variable name="udiActiveScans">
+              <type>
+                <UDINT />
+              </type>
+            </variable>
+            <variable name="rModelHours">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="rThroughput">
+              <type>
+                <REAL />
+              </type>
+            </variable>
+            <variable name="fbPermit">
+              <type>
+                <derived name="FB_Yard_Permit" />
+              </type>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Yard
+VAR
+  xStart,xStop,xReset,xEStopSim,xZoneIntrusion,xFault1,xFault2 : BOOL;
+  xStartOld,xResetOld,xStartEdge,xResetEdge,xRun,xTrip : BOOL;
+  aCraneState : ARRAY[1..2] OF INT;
+  aContainer : ARRAY[1..2] OF INT;
+  aCompleted : ARRAY[1..2] OF INT;
+  aJobDone : ARRAY[1..8] OF BOOL;
+  aCell : ARRAY[1..2] OF INT;
+  aTicks : ARRAY[1..2] OF INT;
+  aRequest,aFault : ARRAY[1..2] OF BOOL;
+  iOwner,iLastOwner,i,j,iNext,iTotal,iQueue,iHeld : INT;
+  iAlarm : INT;
+  xInvariantOK,xZoneShared,xGlobalPermit : BOOL;
+  udiActiveScans : UDINT;
+  rModelHours,rThroughput : REAL;
+    fbPermit : FB_Yard_Permit;
+END_VAR
+</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml xmlns="http://www.w3.org/1999/xhtml">(* Reject corrupt fixture owner/token indices before committing any job. *)
+xInvariantOK:=TRUE;
+IF (iOwner&lt;0) OR (iOwner&gt;2) THEN xInvariantOK:=FALSE; END_IF;
+FOR i:=1 TO 2 DO
+    IF (aContainer[i]&lt;0) OR (aContainer[i]&gt;8) THEN xInvariantOK:=FALSE; END_IF;
+END_FOR;
+IF NOT xInvariantOK THEN xTrip:=TRUE; xRun:=FALSE; iAlarm:=304; RETURN; END_IF;
+xStartEdge:=xStart AND NOT xStartOld;
+xResetEdge:=xReset AND NOT xResetOld;
+xStartOld:=xStart; xResetOld:=xReset;
+aFault[1]:=xFault1; aFault[2]:=xFault2;
+fbPermit(xStart := xStart, xStop := xStop, xReset := xReset, xEStop := xEStopSim, xZoneIntrusion := xZoneIntrusion);
+xGlobalPermit := fbPermit.xPermit;
+IF NOT xGlobalPermit THEN
+    xTrip:=TRUE;
+    IF xEStopSim THEN iAlarm:=301; ELSE iAlarm:=302; END_IF;
+END_IF;
+IF xTrip AND xResetEdge AND fbPermit.xResetAllowed THEN
+    xTrip:=FALSE; iAlarm:=0; xRun:=FALSE;
+END_IF;
+IF xStop OR xTrip THEN xRun:=FALSE;
+ELSIF xStartEdge AND fbPermit.xStartAllowed THEN xRun:=TRUE; END_IF;
+IF xRun THEN
+    udiActiveScans:=udiActiveScans+1;
+    (* One job per crane, statically disjoint bays 1-4 and 5-8. *)
+    FOR i:=1 TO 2 DO
+        IF NOT aFault[i] THEN
+            CASE aCraneState[i] OF
+            0:
+                IF aCompleted[i]&lt;4 THEN
+                    iNext:=(i-1)*4+aCompleted[i]+1;
+                    aContainer[i]:=iNext; aCraneState[i]:=10; aTicks[i]:=0;
+                END_IF;
+            10: (* staged approach, no shared occupancy yet *)
+                aTicks[i]:=aTicks[i]+1;
+                IF aTicks[i]&gt;=10 THEN aCraneState[i]:=20; aTicks[i]:=0; END_IF;
+            20: (* waits for shared resource; no state movement until grant *)
+                aRequest[i]:=TRUE;
+                IF iOwner=i THEN
+                    aRequest[i]:=FALSE; aCell[i]:=1; aCraneState[i]:=30; aTicks[i]:=0;
+                END_IF;
+            30: (* one abstract shared cell occupied *)
+                aTicks[i]:=aTicks[i]+1;
+                IF aTicks[i]&gt;=15 THEN
+                    aCell[i]:=2; aCraneState[i]:=40; aTicks[i]:=0;
+                    iLastOwner:=i; iOwner:=0;
+                END_IF;
+            40: (* bay-side isolated delivery *)
+                aTicks[i]:=aTicks[i]+1;
+                IF aTicks[i]&gt;=10 THEN
+                    IF aContainer[i]&gt;=1 AND aContainer[i]&lt;=8 THEN
+                        IF NOT aJobDone[aContainer[i]] THEN
+                            aJobDone[aContainer[i]]:=TRUE;
+                            aCompleted[i]:=aCompleted[i]+1;
+                            aContainer[i]:=0; aCraneState[i]:=50; aTicks[i]:=0;
+                        ELSE xTrip:=TRUE; iAlarm:=303; END_IF;
+                    ELSE xTrip:=TRUE; iAlarm:=303; END_IF;
+                END_IF;
+            50: (* returns outside shared cell, abstract separate lane *)
+                aTicks[i]:=aTicks[i]+1;
+                IF aTicks[i]&gt;=10 THEN aCraneState[i]:=0; aCell[i]:=0; END_IF;
+            ELSE aCraneState[i]:=0;
+            END_CASE;
+        END_IF;
+    END_FOR;
+    (* Never release a token while faulted in the shared zone. Fair dispatch. *)
+    IF (iOwner=0) AND NOT xTrip THEN
+        IF aRequest[1] AND NOT aFault[1] AND aRequest[2] AND NOT aFault[2] THEN
+            IF iLastOwner=1 THEN iOwner:=2; ELSE iOwner:=1; END_IF;
+        ELSIF aRequest[1] AND NOT aFault[1] THEN iOwner:=1;
+        ELSIF aRequest[2] AND NOT aFault[2] THEN iOwner:=2;
+        END_IF;
+    END_IF;
+END_IF;
+xZoneShared:=(aCell[1]=1) OR (aCell[2]=1);
+xInvariantOK:=TRUE;
+IF (aCell[1]=1) AND (aCell[2]=1) THEN xInvariantOK:=FALSE; END_IF;
+FOR i:=1 TO 2 DO
+    IF (aCell[i]=1) AND (iOwner&lt;&gt;i) THEN xInvariantOK:=FALSE; END_IF;
+END_FOR;
+iTotal:=0; iHeld:=0;
+FOR j:=1 TO 8 DO IF aJobDone[j] THEN iTotal:=iTotal+1; END_IF; END_FOR;
+FOR i:=1 TO 2 DO IF aContainer[i]&lt;&gt;0 THEN iHeld:=iHeld+1; END_IF; END_FOR;
+iQueue:=8-iTotal-iHeld;
+IF (iQueue&lt;0) OR (iTotal&lt;&gt;aCompleted[1]+aCompleted[2]) THEN xInvariantOK:=FALSE; END_IF;
+IF NOT xInvariantOK THEN xTrip:=TRUE; xRun:=FALSE; iAlarm:=304; END_IF;
+IF (xFault1 OR xFault2) AND NOT xTrip THEN iAlarm:=305;
+ELSIF NOT xTrip THEN iAlarm:=0; END_IF;
+IF iTotal=8 THEN xRun:=FALSE; END_IF;
+rModelHours:=UDINT_TO_REAL(udiActiveScans)*0.1/3600.0;
+IF rModelHours&gt;0.0 THEN rThroughput:=INT_TO_REAL(iTotal)/rModelHours;
+ELSE rThroughput:=0.0; END_IF;
+</xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PRG_Yard
+VAR
+  xStart,xStop,xReset,xEStopSim,xZoneIntrusion,xFault1,xFault2 : BOOL;
+  xStartOld,xResetOld,xStartEdge,xResetEdge,xRun,xTrip : BOOL;
+  aCraneState : ARRAY[1..2] OF INT;
+  aContainer : ARRAY[1..2] OF INT;
+  aCompleted : ARRAY[1..2] OF INT;
+  aJobDone : ARRAY[1..8] OF BOOL;
+  aCell : ARRAY[1..2] OF INT;
+  aTicks : ARRAY[1..2] OF INT;
+  aRequest,aFault : ARRAY[1..2] OF BOOL;
+  iOwner,iLastOwner,i,j,iNext,iTotal,iQueue,iHeld : INT;
+  iAlarm : INT;
+  xInvariantOK,xZoneShared,xGlobalPermit : BOOL;
+  udiActiveScans : UDINT;
+  rModelHours,rThroughput : REAL;
+    fbPermit : FB_Yard_Permit;
+END_VAR
+</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations />
+  </instances>
+</project>

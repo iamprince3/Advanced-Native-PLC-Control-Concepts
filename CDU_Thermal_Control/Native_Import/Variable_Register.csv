@@ -1,0 +1,61 @@
+Symbol,IEC_Type,Initialization,Address,Owner
+PRG_CDU.xStart,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xStop,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xReset,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xEStopSim,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xLeakSim,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xStaleSim,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xFailA,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xFailB,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.rLoadRequestKW,REAL,120.0,Virtual only,PRG_CDU
+PRG_CDU.xStartOld,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xStartEdge,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xResetOld,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xResetEdge,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xPermit,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xTrip,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xLeadB,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xCmdA,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xCmdB,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xProvenA,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xProvenB,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xRecovered,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xLag,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.xLowFlow,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.iState,INT,default,Virtual only,PRG_CDU
+PRG_CDU.iAlarm,INT,default,Virtual only,PRG_CDU
+PRG_CDU.iStartCount,UDINT,default,Virtual only,PRG_CDU
+PRG_CDU.rCoolantC,REAL,29.0,Virtual only,PRG_CDU
+PRG_CDU.rFacilitySupplyC,REAL,22.0,Virtual only,PRG_CDU
+PRG_CDU.rTargetC,REAL,30.0,Virtual only,PRG_CDU
+PRG_CDU.rLoadKW,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rSpeedPct,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rError,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rIntegral,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rFlowA,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rFlowB,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rFlowTotal,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rTargetA,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rTargetB,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rRemovedKW,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rPumpKW,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rFacilityKW,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rITEnergyKWh,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rFacilityEnergyKWh,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.rWindowRatio,REAL,default,Virtual only,PRG_CDU
+PRG_CDU.xRatioValid,BOOL,default,Virtual only,PRG_CDU
+PRG_CDU.tStale,TON,default,Virtual only,PRG_CDU
+PRG_CDU.tProof,TON,default,Virtual only,PRG_CDU
+PRG_CDU.tLowFlow,TON,default,Virtual only,PRG_CDU
+PRG_CDU.tLagOn,TON,default,Virtual only,PRG_CDU
+PRG_CDU.tLagOff,TON,default,Virtual only,PRG_CDU
+PRG_CDU.fbPermit,FB_CDU_Permit,default,Virtual only,PRG_CDU
+PRG_CDU.fbPermit.xStart,BOOL,default,Virtual only,FB_CDU_Permit input
+PRG_CDU.fbPermit.xStop,BOOL,default,Virtual only,FB_CDU_Permit input
+PRG_CDU.fbPermit.xReset,BOOL,default,Virtual only,FB_CDU_Permit input
+PRG_CDU.fbPermit.xEStop,BOOL,default,Virtual only,FB_CDU_Permit input
+PRG_CDU.fbPermit.xLeak,BOOL,default,Virtual only,FB_CDU_Permit input
+PRG_CDU.fbPermit.xStale,BOOL,default,Virtual only,FB_CDU_Permit input
+PRG_CDU.fbPermit.xPermit,BOOL,default,Virtual only,FB_CDU_Permit output
+PRG_CDU.fbPermit.xStartAllowed,BOOL,default,Virtual only,FB_CDU_Permit output
+PRG_CDU.fbPermit.xResetAllowed,BOOL,default,Virtual only,FB_CDU_Permit output

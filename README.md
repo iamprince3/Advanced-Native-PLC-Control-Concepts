@@ -20,3 +20,9 @@ Each folder contains a public-safe original core export, readable IEC source, a 
 Original simulation code, drawings and original documentation are licensed under MIT. CODESYS trademarks and software remain the property of their respective rights holders and are not supplied or relicensed here.
 
 This is an evidence-based source edition. See every project's README for the exact observed limitations, including native HMI color/interaction ambiguities, lack of archive restore verification, and absent WebVisu/Trace/history verification.
+
+## Editable engineering evidence presentations
+
+- [CDU Thermal Control PPTX](CDU_Thermal_Control/Documentation/CDU_Thermal_Control_Engineering_Evidence_Presentation.pptx)
+- [Wafer Cluster Sequencer PPTX](Wafer_Cluster_Sequencer/Documentation/Wafer_Cluster_Sequencer_Engineering_Evidence_Presentation.pptx)
+- [Container Yard Coordination PPTX](Container_Yard_Coordination/Documentation/Container_Yard_Coordination_Engineering_Evidence_Presentation.pptx)

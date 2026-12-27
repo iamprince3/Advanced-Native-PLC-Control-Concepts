@@ -102,3 +102,7 @@ The native HMI uses default red fill for TRUE indications. The actual completion
 
 ![04 HMI Completed 8 Online](Screenshots/04_HMI_Completed_8_Online.png)
 
+
+## Editable engineering evidence presentation
+
+- [Download PPTX](Documentation/Container_Yard_Coordination_Engineering_Evidence_Presentation.pptx) — actual native screenshots, historical verified checks and known software-only limitations.

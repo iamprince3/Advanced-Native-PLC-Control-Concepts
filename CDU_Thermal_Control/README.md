@@ -108,3 +108,7 @@ The native HMI uses default red fill for TRUE indications. Main screen speed val
 
 ![04 HMI Alarm Online](Screenshots/04_HMI_Alarm_Online.png)
 
+
+## Editable engineering evidence presentation
+
+- [Download PPTX](Documentation/CDU_Thermal_Control_Engineering_Evidence_Presentation.pptx) — actual native screenshots, historical verified checks and known software-only limitations.

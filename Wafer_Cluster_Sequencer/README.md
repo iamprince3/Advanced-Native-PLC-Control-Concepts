@@ -106,3 +106,7 @@ The native HMI uses default red fill for TRUE indications. Native screenshots sh
 
 ![05 HMI Alarm Online](Screenshots/05_HMI_Alarm_Online.png)
 
+
+## Editable engineering evidence presentation
+
+- [Download PPTX](Documentation/Wafer_Cluster_Sequencer_Engineering_Evidence_Presentation.pptx) — actual native screenshots, historical verified checks and known software-only limitations.

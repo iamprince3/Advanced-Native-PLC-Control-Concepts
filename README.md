@@ -26,3 +26,11 @@ This is an evidence-based source edition. See every project's README for the exa
 - [CDU Thermal Control PPTX](CDU_Thermal_Control/Documentation/CDU_Thermal_Control_Engineering_Evidence_Presentation.pptx)
 - [Wafer Cluster Sequencer PPTX](Wafer_Cluster_Sequencer/Documentation/Wafer_Cluster_Sequencer_Engineering_Evidence_Presentation.pptx)
 - [Container Yard Coordination PPTX](Container_Yard_Coordination/Documentation/Container_Yard_Coordination_Engineering_Evidence_Presentation.pptx)
+
+## Professional portfolio report and presentation
+
+- **CDU Thermal Control**: [Professional report (9-page PDF)](CDU_Thermal_Control/Documentation/Professional/CDU_Thermal_Control_Professional_Report.pdf) · [Professional presentation (10-slide PPTX)](CDU_Thermal_Control/Documentation/Professional/CDU_Thermal_Control_Professional_Presentation.pptx)
+- **Wafer Cluster Sequencer**: [Professional report (9-page PDF)](Wafer_Cluster_Sequencer/Documentation/Professional/Wafer_Cluster_Sequencer_Professional_Report.pdf) · [Professional presentation (10-slide PPTX)](Wafer_Cluster_Sequencer/Documentation/Professional/Wafer_Cluster_Sequencer_Professional_Presentation.pptx)
+- **Container Yard Coordination**: [Professional report (9-page PDF)](Container_Yard_Coordination/Documentation/Professional/Container_Yard_Coordination_Professional_Report.pdf) · [Professional presentation (10-slide PPTX)](Container_Yard_Coordination/Documentation/Professional/Container_Yard_Coordination_Professional_Presentation.pptx)
+
+The concise professional edition uses original native CODESYS captures, engineering calculations, selected verified logic, historical test results, and documented implementation refinements. The PowerPoint includes standard fade slide transitions. Isolated simulation evidence only; the existing detailed commissioning documentation, screenshots, native sources and tests remain unchanged.

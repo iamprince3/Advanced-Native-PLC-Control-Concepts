@@ -106,3 +106,10 @@ The native HMI uses default red fill for TRUE indications. The actual completion
 ## Editable engineering evidence presentation
 
 - [Download PPTX](Documentation/Container_Yard_Coordination_Engineering_Evidence_Presentation.pptx) — actual native screenshots, historical verified checks and known software-only limitations.
+
+## Professional portfolio documents
+
+- [Professional report (9-page PDF)](Documentation/Professional/Container_Yard_Coordination_Professional_Report.pdf)
+- [Professional presentation (10-slide PPTX)](Documentation/Professional/Container_Yard_Coordination_Professional_Presentation.pptx)
+
+The concise edition uses genuine native screenshots, engineering calculations and historical virtual-simulation tests. Original commissioning SOPs and test records are unchanged.

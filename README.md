@@ -6,6 +6,15 @@ Three independent native CODESYS V3.5 SP22 Patch 5 software-only capstone concep
 
 > **Safety and evidence boundary:** These are isolated virtual plant examples only, not certified safety/protection logic, production equipment control, physical commissioning, hardware performance or engineering design certification. No real equipment or field network is connected. The public edition includes core PLCopen and IEC source, but excludes proprietary runtime/software binaries, native opaque project/archive files and private restore artifacts. No fresh archive restoration or external viewer parity is claimed.
 
+## Actual screenshot evidence
+
+Original native CODESYS GUI screenshots from built-in simulation. Labels and numeric values are modeled; no physical plant was connected. Native red shading denotes TRUE in this visualization, not certified alarm severity.
+
+| Original screenshot | Original screenshot |
+|:---:|:---:|
+| **Data-centre CDU thermal management**<br>[![Data-centre CDU thermal management — actual software capture](CDU_Thermal_Control/Screenshots/03_HMI_Main_Online.png)](CDU_Thermal_Control/Screenshots/03_HMI_Main_Online.png)<br><sub>Native online simulator: modeled total flow 36 m³/h and coolant 38.84 °C.</sub> | **Semiconductor wafer cluster sequencer**<br>[![Semiconductor wafer cluster sequencer — actual software capture](Wafer_Cluster_Sequencer/Screenshots/04_HMI_Completed_6_Online.png)](Wafer_Cluster_Sequencer/Screenshots/04_HMI_Completed_6_Online.png)<br><sub>Native online simulator; six virtual wafer tokens completed with invariant TRUE.</sub> |
+| **Electrified container yard coordination**<br>[![Electrified container yard coordination — actual software capture](Container_Yard_Coordination/Screenshots/04_HMI_Completed_8_Online.png)](Container_Yard_Coordination/Screenshots/04_HMI_Completed_8_Online.png)<br><sub>Native online simulator; eight abstract jobs completed, no queued/held jobs.</sub> | See the project folders for further genuine native captures and limitations. |
+
 | Concept | Historical native assertions | Actual native captures | Technical SOP |
 |---|---:|---:|---|
 | [Resilient Data-Centre CDU Thermal Management](CDU_Thermal_Control/README.md) | 22/22 | 4 | [PDF](CDU_Thermal_Control/Documentation/CDU_Thermal_Control_Technical_Report_SOP.pdf) · [DOCX](CDU_Thermal_Control/Documentation/CDU_Thermal_Control_Technical_Report_SOP.docx) |

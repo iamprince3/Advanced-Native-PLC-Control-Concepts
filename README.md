@@ -34,3 +34,10 @@ This is an evidence-based source edition. See every project's README for the exa
 - **Container Yard Coordination**: [Professional report (9-page PDF)](Container_Yard_Coordination/Documentation/Professional/Container_Yard_Coordination_Professional_Report.pdf) · [Professional presentation (10-slide PPTX)](Container_Yard_Coordination/Documentation/Professional/Container_Yard_Coordination_Professional_Presentation.pptx)
 
 The concise professional edition uses original native CODESYS captures, engineering calculations, selected verified logic, historical test results, and documented implementation refinements. The PowerPoint includes standard fade slide transitions. Isolated simulation evidence only; the existing detailed commissioning documentation, screenshots, native sources and tests remain unchanged.
+
+
+## Reproduction reference index
+
+Separate native CODESYS, archive restore/browser/Trace/alarm history remain pending.
+
+- Recorded verification material: [CDU_Thermal_Control/Verification/Compiler_Evidence_Excerpts.md](https://github.com/iamprince3/Advanced-Native-PLC-Control-Concepts/blob/446bf9f7cf69946ed2bdc4056120ccde96bec077/CDU_Thermal_Control/Verification/Compiler_Evidence_Excerpts.md)

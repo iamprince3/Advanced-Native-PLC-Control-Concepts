@@ -1,0 +1,126 @@
+[
+  {
+    "coil": "xRun",
+    "branches": [
+      [
+        "xStartPulse",
+        "!xStop",
+        "!xReset",
+        "!xTrip"
+      ],
+      [
+        "xRun",
+        "!xStop",
+        "!xReset",
+        "!xTrip"
+      ]
+    ],
+    "description": "Start rising edge, fail-stop priority"
+  },
+  {
+    "coil": "xAlarmLatch",
+    "branches": [
+      [
+        "xFaultAny"
+      ],
+      [
+        "xAlarmLatch",
+        "!xReset"
+      ]
+    ],
+    "description": "Persistent diagnostic alarm, active fault survives reset"
+  },
+  {
+    "coil": "xCompressor1",
+    "branches": [
+      [
+        "xRun",
+        "xAuto",
+        "xCooling1",
+        "!xFaultC1",
+        "!xDefrost"
+      ]
+    ],
+    "description": "Lead/lag compressor 1, dwell and defrost inhibit"
+  },
+  {
+    "coil": "xCompressor2",
+    "branches": [
+      [
+        "xRun",
+        "xAuto",
+        "xCooling2",
+        "!xFaultC2",
+        "!xDefrost"
+      ]
+    ],
+    "description": "Lead/lag compressor 2, dwell and defrost inhibit"
+  },
+  {
+    "coil": "xHeater",
+    "branches": [
+      [
+        "xRun",
+        "xAuto",
+        "xDefrost",
+        "!xCompressor1",
+        "!xCompressor2"
+      ]
+    ],
+    "description": "Defrost heat simulation, mutual exclusion"
+  },
+  {
+    "coil": "xFan1",
+    "branches": [
+      [
+        "xRun",
+        "!xDefrost",
+        "xDemand1",
+        "xCompressor1"
+      ],
+      [
+        "xRun",
+        "!xDefrost",
+        "xDemand1",
+        "xCompressor2"
+      ]
+    ],
+    "description": "Zone 1 virtual evaporator demand with cooling available"
+  },
+  {
+    "coil": "xFan2",
+    "branches": [
+      [
+        "xRun",
+        "!xDefrost",
+        "xDemand2",
+        "xCompressor1"
+      ],
+      [
+        "xRun",
+        "!xDefrost",
+        "xDemand2",
+        "xCompressor2"
+      ]
+    ],
+    "description": "Zone 2 virtual evaporator demand with cooling available"
+  },
+  {
+    "coil": "xFan3",
+    "branches": [
+      [
+        "xRun",
+        "!xDefrost",
+        "xDemand3",
+        "xCompressor1"
+      ],
+      [
+        "xRun",
+        "!xDefrost",
+        "xDemand3",
+        "xCompressor2"
+      ]
+    ],
+    "description": "Zone 3 virtual evaporator demand with cooling available"
+  }
+]

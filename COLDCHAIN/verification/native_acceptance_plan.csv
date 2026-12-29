@@ -1,0 +1,13 @@
+test,scenario,native_expected_expression,native_actual_status
+1,Reset yields stopped compressors and heater,NOT dut.xRun AND NOT dut.xCompressor1 AND NOT dut.xCompressor2 AND NOT dut.xHeater,NOT RUN
+2,Start on warm zones stages both compressors,dut.xRun AND dut.xCompressor1 AND dut.xCompressor2 AND dut.xFan1 AND dut.xFan2 AND dut.xFan3,NOT RUN
+3,Dual stop and start resolved to Stop,NOT dut.xRun AND NOT dut.xCompressor1,NOT RUN
+4,Compressor 1 fault leaves healthy lag and alarm,NOT dut.xCompressor1 AND dut.xCompressor2 AND dut.xAlarm,NOT RUN
+5,Sensor invalid fails stopped,NOT dut.xRun AND NOT dut.xCompressor1 AND NOT dut.xCompressor2 AND dut.xAlarm,NOT RUN
+6,Manual defrost excludes compressors and fan,dut.xHeater AND NOT dut.xCompressor1 AND NOT dut.xCompressor2 AND NOT dut.xFan1,NOT RUN
+7,Defrost ends after eight virtual seconds,NOT dut.xHeater AND (dut.iState=10) AND (dut.rFrostPct<=0.01),NOT RUN
+8,No actuator after Stop,NOT dut.xRun AND NOT dut.xCompressor1 AND NOT dut.xCompressor2 AND NOT dut.xHeater,NOT RUN
+9,"Cold chain air response, product lag and energy positive",(dut.rAir1<8.0) AND (dut.rProduct1>5.0) AND (dut.rEnergyKWh>0.0),NOT RUN
+10,Active fault cannot be cleared by reset,dut.xAlarm AND NOT dut.xRun,NOT RUN
+11,Cleared fault plus reset removes alarm,NOT dut.xAlarm AND NOT dut.xRun,NOT RUN
+12,Compressor minimum-off dwell after stop,dut.xRun AND NOT dut.xCompressor1 AND NOT dut.xCompressor2,NOT RUN

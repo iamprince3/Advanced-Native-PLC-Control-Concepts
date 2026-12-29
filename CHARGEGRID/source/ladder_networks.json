@@ -1,0 +1,89 @@
+[
+  {
+    "coil": "xRun",
+    "branches": [
+      [
+        "xStartPulse",
+        "!xStop",
+        "!xReset",
+        "!xTrip"
+      ],
+      [
+        "xRun",
+        "!xStop",
+        "!xReset",
+        "!xTrip"
+      ]
+    ],
+    "description": "Start rising edge, fail-stop priority"
+  },
+  {
+    "coil": "xAlarmLatch",
+    "branches": [
+      [
+        "xFaultAny"
+      ],
+      [
+        "xAlarmLatch",
+        "!xReset"
+      ]
+    ],
+    "description": "Persistent diagnostic alarm, active fault survives reset"
+  },
+  {
+    "coil": "xEnable1",
+    "branches": [
+      [
+        "xRun",
+        "!xTrip",
+        "xPlug1",
+        "xPilot1",
+        "!xFault1",
+        "xNeed1"
+      ]
+    ],
+    "description": "Port 1 virtual session authorization"
+  },
+  {
+    "coil": "xEnable2",
+    "branches": [
+      [
+        "xRun",
+        "!xTrip",
+        "xPlug2",
+        "xPilot2",
+        "!xFault2",
+        "xNeed2"
+      ]
+    ],
+    "description": "Port 2 virtual session authorization"
+  },
+  {
+    "coil": "xEnable3",
+    "branches": [
+      [
+        "xRun",
+        "!xTrip",
+        "xPlug3",
+        "xPilot3",
+        "!xFault3",
+        "xNeed3"
+      ]
+    ],
+    "description": "Port 3 virtual session authorization"
+  },
+  {
+    "coil": "xEnable4",
+    "branches": [
+      [
+        "xRun",
+        "!xTrip",
+        "xPlug4",
+        "xPilot4",
+        "!xFault4",
+        "xNeed4"
+      ]
+    ],
+    "description": "Port 4 virtual session authorization"
+  }
+]

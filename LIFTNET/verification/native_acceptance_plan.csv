@@ -1,0 +1,11 @@
+test,scenario,native_expected_expression,native_actual_status
+1,Reset has no jobs or motion,dut.xQueueInvariant AND (dut.iAccepted=0) AND NOT dut.xRun,NOT RUN
+2,Start on virtual system,dut.xRun,NOT RUN
+3,Valid request accepted and assigned,(dut.iAccepted=1) AND (dut.iActive=1) AND (dut.iQueueCount=0) AND dut.xQueueInvariant,NOT RUN
+4,Reject same-floor call,(dut.iRejected=1) AND (dut.iAccepted=0),NOT RUN
+5,Finish full trip,(dut.iCompleted=1) AND (dut.iActive=0) AND dut.xQueueInvariant,NOT RUN
+6,Two cars dispatched independent calls,(dut.iAccepted=2) AND (dut.iActive=2) AND dut.xQueueInvariant,NOT RUN
+7,"Both cars fault, queue remains bounded",(dut.iQueueCount=1) AND (dut.iActive=0) AND dut.xAlarm AND dut.xQueueInvariant,NOT RUN
+8,Obstruction retains door dwell,(dut.iPhase1=2) AND (dut.iFloor1=0) AND NOT dut.xUp1 AND NOT dut.xDown1,NOT RUN
+9,Car fault freezes assigned car,(dut.iFloor1=0) AND NOT dut.xUp1 AND NOT dut.xDown1 AND dut.xQueueInvariant,NOT RUN
+10,Emergency inhibits all outputs,NOT dut.xRun AND NOT dut.xUp1 AND NOT dut.xDown1 AND NOT dut.xUp2 AND NOT dut.xDown2 AND NOT dut.xDoor1 AND NOT dut.xDoor2 AND dut.xQueueInvariant,NOT RUN

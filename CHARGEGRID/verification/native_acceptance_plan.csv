@@ -1,0 +1,12 @@
+test,scenario,native_expected_expression,native_actual_status
+1,Reset no powers,NOT dut.xRun AND (dut.rPowerTotalKW=0.0),NOT RUN
+2,Single connected port at rated 22 kW,(ABS(dut.rPower1-22.0)<0.001) AND (dut.rPowerTotalKW<=22.001),NOT RUN
+3,20 kW budget split across 4 ports,(ABS(dut.rPowerTotalKW-20.0)<0.001) AND (dut.rPower1=5.0) AND (dut.rPower4=5.0) AND dut.xLimitOK,NOT RUN
+4,Plug loss disables port,NOT dut.xEnable2 AND (dut.rPower2=0.0),NOT RUN
+5,Pilot invalid disables port and raises alarm,NOT dut.xEnable1 AND (dut.rPower1=0.0) AND dut.xAlarm,NOT RUN
+6,Loss of grid inhibits all ports,NOT dut.xRun AND (dut.rPowerTotalKW=0.0) AND dut.xAlarm,NOT RUN
+7,Stop bypasses all charging,NOT dut.xRun AND (dut.rPowerTotalKW=0.0),NOT RUN
+8,Base load over site limit prevents charging,(dut.iAvailableKW=0) AND dut.xSiteOverBase AND (dut.rPowerTotalKW=0.0),NOT RUN
+9,No SOC overshoot near 80 percent,(dut.rSOC1<=80.0) AND (dut.rSOC1>=79.99) AND dut.xBalanceOK,NOT RUN
+10,Per-minute energy and power constrained,dut.xBalanceOK AND dut.xLimitOK AND (dut.rPowerTotalKW<=23.001) AND (dut.rEnergyKWh>0.0),NOT RUN
+11,All target reached means zero charging,(dut.rPowerTotalKW=0.0) AND (dut.rSOC2=95.0) AND (dut.rSOC3=100.0),NOT RUN

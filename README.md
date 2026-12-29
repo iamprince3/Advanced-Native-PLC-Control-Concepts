@@ -50,3 +50,13 @@ The concise professional edition uses original native CODESYS captures, engineer
 Separate native CODESYS, archive restore/browser/Trace/alarm history remain pending.
 
 - Recorded verification material: [CDU_Thermal_Control/Verification/Compiler_Evidence_Excerpts.md](https://github.com/iamprince3/Advanced-Native-PLC-Control-Concepts/blob/446bf9f7cf69946ed2bdc4056120ccde96bec077/CDU_Thermal_Control/Verification/Compiler_Evidence_Excerpts.md)
+
+
+## Four additional virtual PLC research demonstrators (29 Dec 2026)
+
+- [COLDCHAIN](COLDCHAIN/README.md): refrigeration and defrost, 12/12 native virtual assertions.
+- [CLEANFLOW](CLEANFLOW/README.md): filtration and backwash, 11/11.
+- [LIFTNET](LIFTNET/README.md): virtual destination scheduling, 10/10.
+- [CHARGEGRID](CHARGEGRID/README.md): virtual EV depot supervisory allocation, 11/11.
+
+CODESYS V3.5 SP22 Patch5: four isolated native virtual builds, zero errors/warnings; 44/44 actual assertions. STOP and logout verified. HMI GUI and actual screen footage are not verified; no physical I/O, industrial deployment, certified safety or actual equipment control. Source only; no vendor binaries or native proprietary project archives. Existing license remains unchanged.

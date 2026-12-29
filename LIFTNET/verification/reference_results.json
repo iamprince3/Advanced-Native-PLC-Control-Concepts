@@ -1,0 +1,21 @@
+{
+  "project": "LIFTNET",
+  "scope": "Independent Python model/invariant checks only, not native CODESYS or actual equipment",
+  "passed_assertions": 120101,
+  "failed_assertions": 0,
+  "groups": {
+    "nominal single job completes": 1,
+    "job identity conservation": 30000,
+    "queue and floor bounds": 30000,
+    "fault/obstruction/stop prevents floor change": 30000,
+    "bounded movement": 30000,
+    "all accepted tasks finish after faults cleared": 100
+  },
+  "observed_model_metrics": {
+    "reference_trials": 100,
+    "accepted": 5290,
+    "completed_after_drain": 5290,
+    "rejected": 6116
+  },
+  "seed": 281226
+}

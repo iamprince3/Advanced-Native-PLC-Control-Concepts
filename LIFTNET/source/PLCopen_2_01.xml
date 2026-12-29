@@ -1,0 +1,1574 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="Independent virtual engineering study" productName="PLCopen XML source candidate" productVersion="1.0" creationDateTime="2026-12-28T11:15:00Z"/>
+  <contentHeader name="LIFTNET" version="1.0" author="Prince Kumar" language="en">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1"/>
+      </fbd>
+      <ld>
+        <scaling x="1" y="1"/>
+      </ld>
+      <sfc>
+        <scaling x="1" y="1"/>
+      </sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="FB_LiftLD" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xClosed1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xClosed2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFaultAny">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xObstruction1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xObstruction2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqDoor1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqDoor2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqDown1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqDown2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqUp1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqUp2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStartPulse">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xTrip">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="xRun">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xAlarmLatch">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xUp1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xDown1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xDoor1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xUp2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xDown2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xDoor2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </outputVars>
+        </interface>
+        <body>
+          <LD>
+            <leftPowerRail localId="0">
+              <position x="0" y="0"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <comment localId="1" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Start rising edge, fail-stop priority</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 1: Start rising edge, fail-stop priority</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="3" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStartPulse</variable>
+            </contact>
+            <contact localId="4" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="3"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="5" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="4"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="6" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="5"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xTrip</variable>
+            </contact>
+            <contact localId="7" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="8" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="7"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="9" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="8"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="10" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="9"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xTrip</variable>
+            </contact>
+            <coil localId="11" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="6"/>
+                <connection refLocalId="10"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </coil>
+            <comment localId="12" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Persistent diagnostic alarm, active fault survives reset</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="13">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 2: Persistent diagnostic alarm, active fault survives reset</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="14" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultAny</variable>
+            </contact>
+            <contact localId="15" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAlarmLatch</variable>
+            </contact>
+            <contact localId="16" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="15"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="17" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="14"/>
+                <connection refLocalId="16"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAlarmLatch</variable>
+            </coil>
+            <comment localId="18" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Car 1 virtual UP permissive</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="19">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 3: Car 1 virtual UP permissive</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="20" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="21" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="20"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReqUp1</variable>
+            </contact>
+            <contact localId="22" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="21"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xClosed1</variable>
+            </contact>
+            <contact localId="23" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="22"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault1</variable>
+            </contact>
+            <contact localId="24" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="23"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xObstruction1</variable>
+            </contact>
+            <coil localId="25" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="24"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xUp1</variable>
+            </coil>
+            <comment localId="26" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Car 1 virtual DOWN permissive</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="27">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 4: Car 1 virtual DOWN permissive</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="28" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="29" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="28"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReqDown1</variable>
+            </contact>
+            <contact localId="30" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="29"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xClosed1</variable>
+            </contact>
+            <contact localId="31" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="30"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault1</variable>
+            </contact>
+            <contact localId="32" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="31"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xObstruction1</variable>
+            </contact>
+            <contact localId="33" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="32"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xUp1</variable>
+            </contact>
+            <coil localId="34" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="33"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xDown1</variable>
+            </coil>
+            <comment localId="35" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Car 1 door-phase output only</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="36">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 5: Car 1 door-phase output only</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="37" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="38" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="37"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReqDoor1</variable>
+            </contact>
+            <contact localId="39" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="38"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault1</variable>
+            </contact>
+            <contact localId="40" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="39"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xUp1</variable>
+            </contact>
+            <contact localId="41" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="40"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xDown1</variable>
+            </contact>
+            <coil localId="42" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="41"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xDoor1</variable>
+            </coil>
+            <comment localId="43" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Car 2 virtual UP permissive</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="44">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 6: Car 2 virtual UP permissive</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="45" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="46" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="45"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReqUp2</variable>
+            </contact>
+            <contact localId="47" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="46"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xClosed2</variable>
+            </contact>
+            <contact localId="48" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="47"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault2</variable>
+            </contact>
+            <contact localId="49" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="48"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xObstruction2</variable>
+            </contact>
+            <coil localId="50" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="49"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xUp2</variable>
+            </coil>
+            <comment localId="51" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Car 2 virtual DOWN permissive</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="52">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 7: Car 2 virtual DOWN permissive</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="53" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="54" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="53"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReqDown2</variable>
+            </contact>
+            <contact localId="55" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="54"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xClosed2</variable>
+            </contact>
+            <contact localId="56" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="55"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault2</variable>
+            </contact>
+            <contact localId="57" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="56"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xObstruction2</variable>
+            </contact>
+            <contact localId="58" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="57"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xUp2</variable>
+            </contact>
+            <coil localId="59" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="58"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xDown2</variable>
+            </coil>
+            <comment localId="60" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Car 2 door-phase output only</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="61">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 8: Car 2 door-phase output only</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="62" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="63" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="62"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReqDoor2</variable>
+            </contact>
+            <contact localId="64" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="63"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault2</variable>
+            </contact>
+            <contact localId="65" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="64"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xUp2</variable>
+            </contact>
+            <contact localId="66" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="65"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xDown2</variable>
+            </contact>
+            <coil localId="67" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="66"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xDoor2</variable>
+            </coil>
+            <rightPowerRail localId="2147483646">
+              <position x="0" y="0"/>
+              <connectionPointIn/>
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>FUNCTION_BLOCK FB_LiftLD
+VAR_INPUT
+    xClosed1 : BOOL;
+    xClosed2 : BOOL;
+    xFault1 : BOOL;
+    xFault2 : BOOL;
+    xFaultAny : BOOL;
+    xObstruction1 : BOOL;
+    xObstruction2 : BOOL;
+    xReqDoor1 : BOOL;
+    xReqDoor2 : BOOL;
+    xReqDown1 : BOOL;
+    xReqDown2 : BOOL;
+    xReqUp1 : BOOL;
+    xReqUp2 : BOOL;
+    xReset : BOOL;
+    xStartPulse : BOOL;
+    xStop : BOOL;
+    xTrip : BOOL;
+END_VAR
+VAR_OUTPUT
+    xRun : BOOL;
+    xAlarmLatch : BOOL;
+    xUp1 : BOOL;
+    xDown1 : BOOL;
+    xDoor1 : BOOL;
+    xUp2 : BOOL;
+    xDown2 : BOOL;
+    xDoor2 : BOOL;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_LiftSystem" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEmergency">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xSubmit">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xObstruction1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xObstruction2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="iOrigin">
+              <type>
+                <INT/>
+              </type>
+              <initialValue>
+                <simpleValue value="0"/>
+              </initialValue>
+            </variable>
+            <variable name="iDestination">
+              <type>
+                <INT/>
+              </type>
+              <initialValue>
+                <simpleValue value="5"/>
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="xRun">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xAlarm">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xUp1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xDown1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xDoor1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xUp2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xDown2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xDoor2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xQueueInvariant">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="iFloor1">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iFloor2">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iPhase1">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iPhase2">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iQueueCount">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iActive">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iAccepted">
+              <type>
+                <DINT/>
+              </type>
+            </variable>
+            <variable name="iRejected">
+              <type>
+                <DINT/>
+              </type>
+            </variable>
+            <variable name="iCompleted">
+              <type>
+                <DINT/>
+              </type>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="control">
+              <type>
+                <derived name="FB_LiftLD"/>
+              </type>
+            </variable>
+            <variable name="xInitialized">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPrevStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPrevSubmit">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStartPulse">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xSubmitPulse">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xTrip">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFaultAny">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqUp1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqDown1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqDoor1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xClosed1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqUp2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqDown2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReqDoor2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xClosed2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="aFloor">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <INT/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aPhase">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <INT/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aOrigin">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <INT/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aDest">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <INT/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aDwell">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <INT/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aFault">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <BOOL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aBlocked">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <BOOL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aUp">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <BOOL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aDown">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <BOOL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aDoor">
+              <type>
+                <array>
+                  <dimension lower="1" upper="2"/>
+                  <baseType>
+                    <BOOL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aQOrigin">
+              <type>
+                <array>
+                  <dimension lower="1" upper="8"/>
+                  <baseType>
+                    <INT/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aQDest">
+              <type>
+                <array>
+                  <dimension lower="1" upper="8"/>
+                  <baseType>
+                    <INT/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="j">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="k">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="best">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="cost">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="bestCost">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="target">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="lastCar">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:xhtml>
+(* Abstract six-floor grid, one floor per virtual model second, not physical elevator controller. *)
+xStartPulse:=xStart AND NOT xPrevStart; xPrevStart:=xStart;
+xSubmitPulse:=xSubmit AND NOT xPrevSubmit; xPrevSubmit:=xSubmit;
+xTrip:=xEmergency; xFaultAny:=xEmergency OR xFault1 OR xFault2 OR xObstruction1 OR xObstruction2;
+IF xReset OR NOT xInitialized THEN
+    xInitialized:=TRUE; aFloor[1]:=0; aFloor[2]:=5;
+    FOR i:=1 TO 2 DO aPhase[i]:=0; aOrigin[i]:=0; aDest[i]:=0; aDwell[i]:=0; END_FOR;
+    iQueueCount:=0; iAccepted:=0; iRejected:=0; iCompleted:=0; lastCar:=2;
+END_IF;
+aFault[1]:=xFault1; aFault[2]:=xFault2; aBlocked[1]:=xObstruction1; aBlocked[2]:=xObstruction2;
+xReqUp1:=((aPhase[1]=1) AND (aFloor[1]&lt;aOrigin[1])) OR ((aPhase[1]=3) AND (aFloor[1]&lt;aDest[1]));
+xReqDown1:=((aPhase[1]=1) AND (aFloor[1]&gt;aOrigin[1])) OR ((aPhase[1]=3) AND (aFloor[1]&gt;aDest[1]));
+xReqDoor1:=(aPhase[1]=2) OR (aPhase[1]=4); xClosed1:=NOT xReqDoor1;
+xReqUp2:=((aPhase[2]=1) AND (aFloor[2]&lt;aOrigin[2])) OR ((aPhase[2]=3) AND (aFloor[2]&lt;aDest[2]));
+xReqDown2:=((aPhase[2]=1) AND (aFloor[2]&gt;aOrigin[2])) OR ((aPhase[2]=3) AND (aFloor[2]&gt;aDest[2]));
+xReqDoor2:=(aPhase[2]=2) OR (aPhase[2]=4); xClosed2:=NOT xReqDoor2;
+control(xStartPulse:=xStartPulse,xStop:=xStop,xReset:=xReset,xTrip:=xTrip,xFaultAny:=xFaultAny,
+    xReqUp1:=xReqUp1,xReqDown1:=xReqDown1,xReqDoor1:=xReqDoor1,xClosed1:=xClosed1,xFault1:=xFault1,xObstruction1:=xObstruction1,
+    xReqUp2:=xReqUp2,xReqDown2:=xReqDown2,xReqDoor2:=xReqDoor2,xClosed2:=xClosed2,xFault2:=xFault2,xObstruction2:=xObstruction2);
+xRun:=control.xRun; xAlarm:=control.xAlarmLatch;
+xUp1:=control.xUp1; xDown1:=control.xDown1; xDoor1:=control.xDoor1; xUp2:=control.xUp2; xDown2:=control.xDown2; xDoor2:=control.xDoor2;
+aUp[1]:=xUp1; aDown[1]:=xDown1; aDoor[1]:=xDoor1; aUp[2]:=xUp2; aDown[2]:=xDown2; aDoor[2]:=xDoor2;
+IF xRun AND NOT xReset THEN
+    IF xSubmitPulse THEN
+        IF (iOrigin&gt;=0) AND (iOrigin&lt;=5) AND (iDestination&gt;=0) AND (iDestination&lt;=5) AND (iOrigin&lt;&gt;iDestination) AND (iQueueCount&lt;8) THEN
+            iQueueCount:=iQueueCount+1; aQOrigin[iQueueCount]:=iOrigin; aQDest[iQueueCount]:=iDestination; iAccepted:=iAccepted+1;
+        ELSE iRejected:=iRejected+1; END_IF;
+    END_IF;
+    FOR i:=1 TO 2 DO
+        IF NOT aFault[i] THEN
+            IF aUp[i] THEN aFloor[i]:=MIN(5,aFloor[i]+1); ELSIF aDown[i] THEN aFloor[i]:=MAX(0,aFloor[i]-1); END_IF;
+            CASE aPhase[i] OF
+            1: IF aFloor[i]=aOrigin[i] THEN aPhase[i]:=2; aDwell[i]:=0; END_IF;
+            2: IF aDoor[i] AND NOT aBlocked[i] THEN aDwell[i]:=aDwell[i]+1; END_IF;
+               IF aDwell[i]&gt;=2 THEN aPhase[i]:=3; aDwell[i]:=0; END_IF;
+            3: IF aFloor[i]=aDest[i] THEN aPhase[i]:=4; aDwell[i]:=0; END_IF;
+            4: IF aDoor[i] AND NOT aBlocked[i] THEN aDwell[i]:=aDwell[i]+1; END_IF;
+               IF aDwell[i]&gt;=2 THEN aPhase[i]:=0; aDwell[i]:=0; iCompleted:=iCompleted+1; END_IF;
+            END_CASE;
+        END_IF;
+    END_FOR;
+    (* Queue FIFO; nearest idle healthy car to queue head; rotate equal-cost ties. *)
+    FOR k:=1 TO 2 DO
+        IF iQueueCount&gt;0 THEN
+            best:=0; bestCost:=99;
+            FOR j:=1 TO 2 DO
+                i:=((lastCar+j-1) MOD 2)+1;
+                IF (aPhase[i]=0) AND NOT aFault[i] AND NOT aBlocked[i] THEN
+                    cost:=ABS(aFloor[i]-aQOrigin[1]);
+                    IF cost&lt;bestCost THEN best:=i; bestCost:=cost; END_IF;
+                END_IF;
+            END_FOR;
+            IF best&gt;0 THEN
+                aOrigin[best]:=aQOrigin[1]; aDest[best]:=aQDest[1]; aPhase[best]:=1; lastCar:=best;
+                FOR j:=1 TO iQueueCount-1 DO aQOrigin[j]:=aQOrigin[j+1]; aQDest[j]:=aQDest[j+1]; END_FOR;
+                iQueueCount:=iQueueCount-1;
+            END_IF;
+        END_IF;
+    END_FOR;
+END_IF;
+iFloor1:=aFloor[1]; iFloor2:=aFloor[2]; iPhase1:=aPhase[1]; iPhase2:=aPhase[2];
+iActive:=0; FOR i:=1 TO 2 DO IF aPhase[i]&lt;&gt;0 THEN iActive:=iActive+1; END_IF; END_FOR;
+xQueueInvariant:=(iAccepted=iCompleted+INT_TO_DINT(iQueueCount)+INT_TO_DINT(iActive));
+</xhtml:xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>FUNCTION_BLOCK FB_LiftSystem
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEmergency : BOOL;
+    xSubmit : BOOL;
+    xFault1 : BOOL;
+    xFault2 : BOOL;
+    xObstruction1 : BOOL;
+    xObstruction2 : BOOL;
+    iOrigin : INT := 0;
+    iDestination : INT := 5;
+END_VAR
+VAR_OUTPUT
+    xRun : BOOL;
+    xAlarm : BOOL;
+    xUp1 : BOOL;
+    xDown1 : BOOL;
+    xDoor1 : BOOL;
+    xUp2 : BOOL;
+    xDown2 : BOOL;
+    xDoor2 : BOOL;
+    xQueueInvariant : BOOL;
+    iFloor1 : INT;
+    iFloor2 : INT;
+    iPhase1 : INT;
+    iPhase2 : INT;
+    iQueueCount : INT;
+    iActive : INT;
+    iAccepted : DINT;
+    iRejected : DINT;
+    iCompleted : DINT;
+END_VAR
+VAR
+    control : FB_LiftLD;
+    xInitialized : BOOL;
+    xPrevStart : BOOL;
+    xPrevSubmit : BOOL;
+    xStartPulse : BOOL;
+    xSubmitPulse : BOOL;
+    xTrip : BOOL;
+    xFaultAny : BOOL;
+    xReqUp1 : BOOL;
+    xReqDown1 : BOOL;
+    xReqDoor1 : BOOL;
+    xClosed1 : BOOL;
+    xReqUp2 : BOOL;
+    xReqDown2 : BOOL;
+    xReqDoor2 : BOOL;
+    xClosed2 : BOOL;
+    aFloor : ARRAY[1..2] OF INT;
+    aPhase : ARRAY[1..2] OF INT;
+    aOrigin : ARRAY[1..2] OF INT;
+    aDest : ARRAY[1..2] OF INT;
+    aDwell : ARRAY[1..2] OF INT;
+    aFault : ARRAY[1..2] OF BOOL;
+    aBlocked : ARRAY[1..2] OF BOOL;
+    aUp : ARRAY[1..2] OF BOOL;
+    aDown : ARRAY[1..2] OF BOOL;
+    aDoor : ARRAY[1..2] OF BOOL;
+    aQOrigin : ARRAY[1..8] OF INT;
+    aQDest : ARRAY[1..8] OF INT;
+    i : INT;
+    j : INT;
+    k : INT;
+    best : INT;
+    cost : INT;
+    bestCost : INT;
+    target : INT;
+    lastCar : INT;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_LiftBench" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xResetTests">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xRunTests">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="xDone">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xAllPass">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="iPassed">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iFailed">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="dut">
+              <type>
+                <derived name="FB_LiftSystem"/>
+              </type>
+            </variable>
+            <variable name="j">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:xhtml>IF xResetTests THEN
+    xDone:=FALSE; iPassed:=0; iFailed:=0; xAllPass:=FALSE;
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+ELSIF xRunTests AND NOT xDone THEN
+    iPassed:=0; iFailed:=0;
+    (* 1. Reset has no jobs or motion *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    IF dut.xQueueInvariant AND (dut.iAccepted=0) AND NOT dut.xRun THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 2. Start on virtual system *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    IF dut.xRun THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 3. Valid request accepted and assigned *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=4);
+    IF (dut.iAccepted=1) AND (dut.iActive=1) AND (dut.iQueueCount=0) AND dut.xQueueInvariant THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 4. Reject same-floor call *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=3, iDestination:=3);
+    IF (dut.iRejected=1) AND (dut.iAccepted=0) THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 5. Finish full trip *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    FOR j:=1 TO 16 DO
+        dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    END_FOR;
+    IF (dut.iCompleted=1) AND (dut.iActive=0) AND dut.xQueueInvariant THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 6. Two cars dispatched independent calls *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=5, iDestination:=0);
+    IF (dut.iAccepted=2) AND (dut.iActive=2) AND dut.xQueueInvariant THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 7. Both cars fault, queue remains bounded *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=TRUE, xFault2:=TRUE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=TRUE, xFault2:=TRUE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    IF (dut.iQueueCount=1) AND (dut.iActive=0) AND dut.xAlarm AND dut.xQueueInvariant THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 8. Obstruction retains door dwell *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    FOR j:=1 TO 5 DO
+        dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=TRUE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    END_FOR;
+    IF (dut.iPhase1=2) AND (dut.iFloor1=0) AND NOT dut.xUp1 AND NOT dut.xDown1 THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 9. Car fault freezes assigned car *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    FOR j:=1 TO 2 DO
+        dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    END_FOR;
+    FOR j:=1 TO 5 DO
+        dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=TRUE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    END_FOR;
+    IF (dut.iFloor1=0) AND NOT dut.xUp1 AND NOT dut.xDown1 AND dut.xQueueInvariant THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 10. Emergency inhibits all outputs *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    FOR j:=1 TO 4 DO
+        dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    END_FOR;
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=TRUE, xSubmit:=FALSE, xFault1:=FALSE, xFault2:=FALSE, xObstruction1:=FALSE, xObstruction2:=FALSE, iOrigin:=0, iDestination:=5);
+    IF NOT dut.xRun AND NOT dut.xUp1 AND NOT dut.xDown1 AND NOT dut.xUp2 AND NOT dut.xDown2 AND NOT dut.xDoor1 AND NOT dut.xDoor2 AND dut.xQueueInvariant THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    xDone:=TRUE; xAllPass:=(iPassed=10) AND (iFailed=0);
+END_IF;
+</xhtml:xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>FUNCTION_BLOCK FB_LiftBench
+VAR_INPUT
+    xResetTests : BOOL;
+    xRunTests : BOOL;
+END_VAR
+VAR_OUTPUT
+    xDone : BOOL;
+    xAllPass : BOOL;
+    iPassed : INT;
+    iFailed : INT;
+END_VAR
+VAR
+    dut : FB_LiftSystem;
+    j : INT;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="system">
+              <type>
+                <derived name="FB_LiftSystem"/>
+              </type>
+            </variable>
+            <variable name="tests">
+              <type>
+                <derived name="FB_LiftBench"/>
+              </type>
+            </variable>
+            <variable name="xStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEmergency">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xSubmit">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xObstruction1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xObstruction2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="iOrigin">
+              <type>
+                <INT/>
+              </type>
+              <initialValue>
+                <simpleValue value="0"/>
+              </initialValue>
+            </variable>
+            <variable name="iDestination">
+              <type>
+                <INT/>
+              </type>
+              <initialValue>
+                <simpleValue value="5"/>
+              </initialValue>
+            </variable>
+            <variable name="xResetTests">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xRunTests">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:xhtml>system(xStart:=xStart, xStop:=xStop, xReset:=xReset, xEmergency:=xEmergency, xSubmit:=xSubmit, xFault1:=xFault1, xFault2:=xFault2, xObstruction1:=xObstruction1, xObstruction2:=xObstruction2, iOrigin:=iOrigin, iDestination:=iDestination);
+tests(xResetTests:=xResetTests, xRunTests:=xRunTests);
+</xhtml:xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>PROGRAM PLC_PRG
+VAR
+    system : FB_LiftSystem;
+    tests : FB_LiftBench;
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEmergency : BOOL;
+    xSubmit : BOOL;
+    xFault1 : BOOL;
+    xFault2 : BOOL;
+    xObstruction1 : BOOL;
+    xObstruction2 : BOOL;
+    iOrigin : INT := 0;
+    iDestination : INT := 5;
+    xResetTests : BOOL;
+    xRunTests : BOOL;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations/>
+  </instances>
+</project>

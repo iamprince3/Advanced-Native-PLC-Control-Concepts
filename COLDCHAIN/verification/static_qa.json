@@ -1,0 +1,17 @@
+{
+  "project": "COLDCHAIN",
+  "status": "Source candidate, not executed or compiled in native CODESYS",
+  "official_XSD_pass": true,
+  "XSD_source": "https://www.plcopen.org/download_file/force/d397ab98-6a21-47d5-9fb1-37da9e94ef34/342/",
+  "POUs": 4,
+  "graphical_LD_coils": 8,
+  "XML_graph_reference_checks": 63,
+  "exhaustive_rung_truth_table_comparisons": 232,
+  "hmi_binding_plan_count": 44,
+  "hmi_overlap_checks_pass": true,
+  "native_assertions_planned": 12,
+  "native_assertions_observed": 0,
+  "native_HMI_status": "Plan only; not generated/imported/compiled",
+  "schema_namespace": "2.01 canonical; 2.00 compatibility source import candidate (not independently schema validated)",
+  "LD_call_named_input_coverage": 14
+}

@@ -1,0 +1,113 @@
+[
+  {
+    "coil": "xRun",
+    "branches": [
+      [
+        "xStartPulse",
+        "!xStop",
+        "!xReset",
+        "!xTrip"
+      ],
+      [
+        "xRun",
+        "!xStop",
+        "!xReset",
+        "!xTrip"
+      ]
+    ],
+    "description": "Start rising edge, fail-stop priority"
+  },
+  {
+    "coil": "xAlarmLatch",
+    "branches": [
+      [
+        "xFaultAny"
+      ],
+      [
+        "xAlarmLatch",
+        "!xReset"
+      ]
+    ],
+    "description": "Persistent diagnostic alarm, active fault survives reset"
+  },
+  {
+    "coil": "xUp1",
+    "branches": [
+      [
+        "xRun",
+        "xReqUp1",
+        "xClosed1",
+        "!xFault1",
+        "!xObstruction1"
+      ]
+    ],
+    "description": "Car 1 virtual UP permissive"
+  },
+  {
+    "coil": "xDown1",
+    "branches": [
+      [
+        "xRun",
+        "xReqDown1",
+        "xClosed1",
+        "!xFault1",
+        "!xObstruction1",
+        "!xUp1"
+      ]
+    ],
+    "description": "Car 1 virtual DOWN permissive"
+  },
+  {
+    "coil": "xDoor1",
+    "branches": [
+      [
+        "xRun",
+        "xReqDoor1",
+        "!xFault1",
+        "!xUp1",
+        "!xDown1"
+      ]
+    ],
+    "description": "Car 1 door-phase output only"
+  },
+  {
+    "coil": "xUp2",
+    "branches": [
+      [
+        "xRun",
+        "xReqUp2",
+        "xClosed2",
+        "!xFault2",
+        "!xObstruction2"
+      ]
+    ],
+    "description": "Car 2 virtual UP permissive"
+  },
+  {
+    "coil": "xDown2",
+    "branches": [
+      [
+        "xRun",
+        "xReqDown2",
+        "xClosed2",
+        "!xFault2",
+        "!xObstruction2",
+        "!xUp2"
+      ]
+    ],
+    "description": "Car 2 virtual DOWN permissive"
+  },
+  {
+    "coil": "xDoor2",
+    "branches": [
+      [
+        "xRun",
+        "xReqDoor2",
+        "!xFault2",
+        "!xUp2",
+        "!xDown2"
+      ]
+    ],
+    "description": "Car 2 door-phase output only"
+  }
+]

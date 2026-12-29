@@ -1,0 +1,1565 @@
+<?xml version='1.0' encoding='utf-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="Independent virtual engineering study" productName="PLCopen XML source candidate" productVersion="1.0" creationDateTime="2026-12-28T11:15:00Z"/>
+  <contentHeader name="CHARGEGRID" version="1.0" author="Prince Kumar" language="en">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1"/>
+      </fbd>
+      <ld>
+        <scaling x="1" y="1"/>
+      </ld>
+      <sfc>
+        <scaling x="1" y="1"/>
+      </sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="FB_ChargeLD" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xFault1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFaultAny">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNeed1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNeed2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNeed3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNeed4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPilot1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPilot2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPilot3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPilot4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPlug1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPlug2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPlug3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPlug4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStartPulse">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xTrip">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="xRun">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xAlarmLatch">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEnable1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEnable2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEnable3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEnable4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </outputVars>
+        </interface>
+        <body>
+          <LD>
+            <leftPowerRail localId="0">
+              <position x="0" y="0"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <comment localId="1" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Start rising edge, fail-stop priority</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 1: Start rising edge, fail-stop priority</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="3" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStartPulse</variable>
+            </contact>
+            <contact localId="4" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="3"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="5" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="4"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="6" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="5"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xTrip</variable>
+            </contact>
+            <contact localId="7" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="8" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="7"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="9" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="8"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="10" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="9"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xTrip</variable>
+            </contact>
+            <coil localId="11" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="6"/>
+                <connection refLocalId="10"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </coil>
+            <comment localId="12" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Persistent diagnostic alarm, active fault survives reset</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="13">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 2: Persistent diagnostic alarm, active fault survives reset</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="14" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultAny</variable>
+            </contact>
+            <contact localId="15" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAlarmLatch</variable>
+            </contact>
+            <contact localId="16" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="15"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="17" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="14"/>
+                <connection refLocalId="16"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAlarmLatch</variable>
+            </coil>
+            <comment localId="18" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Port 1 virtual session authorization</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="19">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 3: Port 1 virtual session authorization</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="20" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="21" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="20"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xTrip</variable>
+            </contact>
+            <contact localId="22" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="21"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPlug1</variable>
+            </contact>
+            <contact localId="23" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="22"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPilot1</variable>
+            </contact>
+            <contact localId="24" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="23"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault1</variable>
+            </contact>
+            <contact localId="25" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="24"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xNeed1</variable>
+            </contact>
+            <coil localId="26" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="25"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xEnable1</variable>
+            </coil>
+            <comment localId="27" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Port 2 virtual session authorization</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="28">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 4: Port 2 virtual session authorization</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="29" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="30" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="29"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xTrip</variable>
+            </contact>
+            <contact localId="31" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="30"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPlug2</variable>
+            </contact>
+            <contact localId="32" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="31"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPilot2</variable>
+            </contact>
+            <contact localId="33" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="32"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault2</variable>
+            </contact>
+            <contact localId="34" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="33"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xNeed2</variable>
+            </contact>
+            <coil localId="35" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="34"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xEnable2</variable>
+            </coil>
+            <comment localId="36" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Port 3 virtual session authorization</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="37">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 5: Port 3 virtual session authorization</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="38" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="39" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="38"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xTrip</variable>
+            </contact>
+            <contact localId="40" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="39"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPlug3</variable>
+            </contact>
+            <contact localId="41" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="40"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPilot3</variable>
+            </contact>
+            <contact localId="42" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="41"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault3</variable>
+            </contact>
+            <contact localId="43" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="42"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xNeed3</variable>
+            </contact>
+            <coil localId="44" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="43"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xEnable3</variable>
+            </coil>
+            <comment localId="45" height="0" width="0">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Port 4 virtual session authorization</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="46">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 6: Port 4 virtual session authorization</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="47" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="48" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="47"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xTrip</variable>
+            </contact>
+            <contact localId="49" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="48"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPlug4</variable>
+            </contact>
+            <contact localId="50" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="49"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPilot4</variable>
+            </contact>
+            <contact localId="51" negated="true" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="50"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault4</variable>
+            </contact>
+            <contact localId="52" negated="false" storage="none" edge="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="51"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xNeed4</variable>
+            </contact>
+            <coil localId="53" negated="false" storage="none">
+              <position x="0" y="0"/>
+              <connectionPointIn>
+                <connection refLocalId="52"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xEnable4</variable>
+            </coil>
+            <rightPowerRail localId="2147483646">
+              <position x="0" y="0"/>
+              <connectionPointIn/>
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>FUNCTION_BLOCK FB_ChargeLD
+VAR_INPUT
+    xFault1 : BOOL;
+    xFault2 : BOOL;
+    xFault3 : BOOL;
+    xFault4 : BOOL;
+    xFaultAny : BOOL;
+    xNeed1 : BOOL;
+    xNeed2 : BOOL;
+    xNeed3 : BOOL;
+    xNeed4 : BOOL;
+    xPilot1 : BOOL;
+    xPilot2 : BOOL;
+    xPilot3 : BOOL;
+    xPilot4 : BOOL;
+    xPlug1 : BOOL;
+    xPlug2 : BOOL;
+    xPlug3 : BOOL;
+    xPlug4 : BOOL;
+    xReset : BOOL;
+    xStartPulse : BOOL;
+    xStop : BOOL;
+    xTrip : BOOL;
+END_VAR
+VAR_OUTPUT
+    xRun : BOOL;
+    xAlarmLatch : BOOL;
+    xEnable1 : BOOL;
+    xEnable2 : BOOL;
+    xEnable3 : BOOL;
+    xEnable4 : BOOL;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_ChargeSystem" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEmergency">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xGridAvailable">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPlug1">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPlug2">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPlug3">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPlug4">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPilot1">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPilot2">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPilot3">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPilot4">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xFault1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="iSiteLimitKW">
+              <type>
+                <INT/>
+              </type>
+              <initialValue>
+                <simpleValue value="66"/>
+              </initialValue>
+            </variable>
+            <variable name="iBaseLoadKW">
+              <type>
+                <INT/>
+              </type>
+              <initialValue>
+                <simpleValue value="10"/>
+              </initialValue>
+            </variable>
+            <variable name="rInitialSOC1">
+              <type>
+                <REAL/>
+              </type>
+              <initialValue>
+                <simpleValue value="20.0"/>
+              </initialValue>
+            </variable>
+            <variable name="rInitialSOC2">
+              <type>
+                <REAL/>
+              </type>
+              <initialValue>
+                <simpleValue value="25.0"/>
+              </initialValue>
+            </variable>
+            <variable name="rInitialSOC3">
+              <type>
+                <REAL/>
+              </type>
+              <initialValue>
+                <simpleValue value="30.0"/>
+              </initialValue>
+            </variable>
+            <variable name="rInitialSOC4">
+              <type>
+                <REAL/>
+              </type>
+              <initialValue>
+                <simpleValue value="35.0"/>
+              </initialValue>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="xRun">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xAlarm">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEnable1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEnable2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEnable3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEnable4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xLimitOK">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xBalanceOK">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xSiteOverBase">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="iAvailableKW">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="rSOC1">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rSOC2">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rSOC3">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rSOC4">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rPower1">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rPower2">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rPower3">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rPower4">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rPowerTotalKW">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rEnergyKWh">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rBalanceErrorKWh">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="control">
+              <type>
+                <derived name="FB_ChargeLD"/>
+              </type>
+            </variable>
+            <variable name="xInitialized">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPrevStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStartPulse">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xTrip">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFaultAny">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNeed1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNeed2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNeed3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNeed4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="aSOC">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4"/>
+                  <baseType>
+                    <REAL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aCap">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4"/>
+                  <baseType>
+                    <REAL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aP">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4"/>
+                  <baseType>
+                    <REAL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aEnable">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4"/>
+                  <baseType>
+                    <BOOL/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="aAlloc">
+              <type>
+                <array>
+                  <dimension lower="1" upper="4"/>
+                  <baseType>
+                    <INT/>
+                  </baseType>
+                </array>
+              </type>
+            </variable>
+            <variable name="i">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="j">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="k">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iRotate">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iUsed">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iLimit">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iBase">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="rPrev">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+            <variable name="rAdded">
+              <type>
+                <REAL/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:xhtml>
+(* Supervisory charging only; one virtual minute per 100ms PLC task. *)
+xStartPulse:=xStart AND NOT xPrevStart; xPrevStart:=xStart;
+xTrip:=xEmergency OR NOT xGridAvailable;
+xFaultAny:=xTrip OR xFault1 OR xFault2 OR xFault3 OR xFault4 OR (xPlug1 AND NOT xPilot1) OR (xPlug2 AND NOT xPilot2) OR (xPlug3 AND NOT xPilot3) OR (xPlug4 AND NOT xPilot4);
+IF xReset OR NOT xInitialized THEN
+    xInitialized:=TRUE; aSOC[1]:=LIMIT(0.0,rInitialSOC1,100.0); aSOC[2]:=LIMIT(0.0,rInitialSOC2,100.0); aSOC[3]:=LIMIT(0.0,rInitialSOC3,100.0); aSOC[4]:=LIMIT(0.0,rInitialSOC4,100.0);
+    aCap[1]:=50.0; aCap[2]:=60.0; aCap[3]:=65.0; aCap[4]:=70.0; iRotate:=1; rEnergyKWh:=0.0;
+END_IF;
+xNeed1:=aSOC[1]&lt;80.0; xNeed2:=aSOC[2]&lt;80.0; xNeed3:=aSOC[3]&lt;80.0; xNeed4:=aSOC[4]&lt;80.0;
+control(xStartPulse:=xStartPulse,xStop:=xStop,xReset:=xReset,xTrip:=xTrip,xFaultAny:=xFaultAny,
+    xPlug1:=xPlug1,xPilot1:=xPilot1,xFault1:=xFault1,xNeed1:=xNeed1,
+    xPlug2:=xPlug2,xPilot2:=xPilot2,xFault2:=xFault2,xNeed2:=xNeed2,
+    xPlug3:=xPlug3,xPilot3:=xPilot3,xFault3:=xFault3,xNeed3:=xNeed3,
+    xPlug4:=xPlug4,xPilot4:=xPilot4,xFault4:=xFault4,xNeed4:=xNeed4);
+xRun:=control.xRun; xAlarm:=control.xAlarmLatch;
+xEnable1:=control.xEnable1; xEnable2:=control.xEnable2; xEnable3:=control.xEnable3; xEnable4:=control.xEnable4;
+aEnable[1]:=xEnable1; aEnable[2]:=xEnable2; aEnable[3]:=xEnable3; aEnable[4]:=xEnable4;
+iLimit:=LIMIT(0,iSiteLimitKW,120); iBase:=LIMIT(0,iBaseLoadKW,120); iAvailableKW:=MAX(0,iLimit-iBase); xSiteOverBase:=iBase&gt;iLimit;
+iUsed:=0; FOR i:=1 TO 4 DO aAlloc[i]:=0; END_FOR;
+(* At most 88 allocation checks per scan. Every round gives each eligible port one kW. *)
+FOR k:=1 TO 22 DO
+    FOR j:=0 TO 3 DO
+        i:=((iRotate+j-1) MOD 4)+1;
+        IF aEnable[i] AND (iUsed&lt;iAvailableKW) THEN aAlloc[i]:=aAlloc[i]+1; iUsed:=iUsed+1; END_IF;
+    END_FOR;
+END_FOR;
+rPowerTotalKW:=0.0; rAdded:=0.0;
+FOR i:=1 TO 4 DO
+    rPrev:=aSOC[i];
+    aP[i]:=MIN(INT_TO_REAL(aAlloc[i]),MAX(0.0,(80.0-aSOC[i])*aCap[i]*60.0/100.0));
+    IF aP[i]&gt;0.0 THEN aSOC[i]:=MIN(80.0,aSOC[i]+aP[i]*100.0/(60.0*aCap[i])); END_IF;
+    rAdded:=rAdded+(aSOC[i]-rPrev)*aCap[i]/100.0;
+    rPowerTotalKW:=rPowerTotalKW+aP[i];
+END_FOR;
+rEnergyKWh:=rEnergyKWh+rPowerTotalKW/60.0; rBalanceErrorKWh:=rAdded-rPowerTotalKW/60.0;
+xLimitOK:=(rPowerTotalKW&lt;=INT_TO_REAL(iAvailableKW)+0.0001); xBalanceOK:=ABS(rBalanceErrorKWh)&lt;0.001;
+IF xRun THEN iRotate:=(iRotate MOD 4)+1; END_IF;
+rSOC1:=aSOC[1]; rSOC2:=aSOC[2]; rSOC3:=aSOC[3]; rSOC4:=aSOC[4];
+rPower1:=aP[1]; rPower2:=aP[2]; rPower3:=aP[3]; rPower4:=aP[4];
+</xhtml:xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>FUNCTION_BLOCK FB_ChargeSystem
+VAR_INPUT
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEmergency : BOOL;
+    xGridAvailable : BOOL := TRUE;
+    xPlug1 : BOOL := TRUE;
+    xPlug2 : BOOL := TRUE;
+    xPlug3 : BOOL := TRUE;
+    xPlug4 : BOOL := TRUE;
+    xPilot1 : BOOL := TRUE;
+    xPilot2 : BOOL := TRUE;
+    xPilot3 : BOOL := TRUE;
+    xPilot4 : BOOL := TRUE;
+    xFault1 : BOOL;
+    xFault2 : BOOL;
+    xFault3 : BOOL;
+    xFault4 : BOOL;
+    iSiteLimitKW : INT := 66;
+    iBaseLoadKW : INT := 10;
+    rInitialSOC1 : REAL := 20.0;
+    rInitialSOC2 : REAL := 25.0;
+    rInitialSOC3 : REAL := 30.0;
+    rInitialSOC4 : REAL := 35.0;
+END_VAR
+VAR_OUTPUT
+    xRun : BOOL;
+    xAlarm : BOOL;
+    xEnable1 : BOOL;
+    xEnable2 : BOOL;
+    xEnable3 : BOOL;
+    xEnable4 : BOOL;
+    xLimitOK : BOOL;
+    xBalanceOK : BOOL;
+    xSiteOverBase : BOOL;
+    iAvailableKW : INT;
+    rSOC1 : REAL;
+    rSOC2 : REAL;
+    rSOC3 : REAL;
+    rSOC4 : REAL;
+    rPower1 : REAL;
+    rPower2 : REAL;
+    rPower3 : REAL;
+    rPower4 : REAL;
+    rPowerTotalKW : REAL;
+    rEnergyKWh : REAL;
+    rBalanceErrorKWh : REAL;
+END_VAR
+VAR
+    control : FB_ChargeLD;
+    xInitialized : BOOL;
+    xPrevStart : BOOL;
+    xStartPulse : BOOL;
+    xTrip : BOOL;
+    xFaultAny : BOOL;
+    xNeed1 : BOOL;
+    xNeed2 : BOOL;
+    xNeed3 : BOOL;
+    xNeed4 : BOOL;
+    aSOC : ARRAY[1..4] OF REAL;
+    aCap : ARRAY[1..4] OF REAL;
+    aP : ARRAY[1..4] OF REAL;
+    aEnable : ARRAY[1..4] OF BOOL;
+    aAlloc : ARRAY[1..4] OF INT;
+    i : INT;
+    j : INT;
+    k : INT;
+    iRotate : INT;
+    iUsed : INT;
+    iLimit : INT;
+    iBase : INT;
+    rPrev : REAL;
+    rAdded : REAL;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="FB_ChargeBench" pouType="functionBlock">
+        <interface>
+          <inputVars>
+            <variable name="xResetTests">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xRunTests">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </inputVars>
+          <outputVars>
+            <variable name="xDone">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xAllPass">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="iPassed">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+            <variable name="iFailed">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+          </outputVars>
+          <localVars>
+            <variable name="dut">
+              <type>
+                <derived name="FB_ChargeSystem"/>
+              </type>
+            </variable>
+            <variable name="j">
+              <type>
+                <INT/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:xhtml>IF xResetTests THEN
+    xDone:=FALSE; iPassed:=0; iFailed:=0; xAllPass:=FALSE;
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+ELSIF xRunTests AND NOT xDone THEN
+    iPassed:=0; iFailed:=0;
+    (* 1. Reset no powers *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF NOT dut.xRun AND (dut.rPowerTotalKW=0.0) THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 2. Single connected port at rated 22 kW *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=FALSE, xPlug3:=FALSE, xPlug4:=FALSE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF (ABS(dut.rPower1-22.0)&lt;0.001) AND (dut.rPowerTotalKW&lt;=22.001) THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 3. 20 kW budget split across 4 ports *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=30, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF (ABS(dut.rPowerTotalKW-20.0)&lt;0.001) AND (dut.rPower1=5.0) AND (dut.rPower4=5.0) AND dut.xLimitOK THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 4. Plug loss disables port *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=FALSE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF NOT dut.xEnable2 AND (dut.rPower2=0.0) THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 5. Pilot invalid disables port and raises alarm *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=FALSE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF NOT dut.xEnable1 AND (dut.rPower1=0.0) AND dut.xAlarm THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 6. Loss of grid inhibits all ports *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=FALSE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF NOT dut.xRun AND (dut.rPowerTotalKW=0.0) AND dut.xAlarm THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 7. Stop bypasses all charging *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=FALSE, xStop:=TRUE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF NOT dut.xRun AND (dut.rPowerTotalKW=0.0) THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 8. Base load over site limit prevents charging *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=10, iBaseLoadKW:=40, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF (dut.iAvailableKW=0) AND dut.xSiteOverBase AND (dut.rPowerTotalKW=0.0) THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 9. No SOC overshoot near 80 percent *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=79.99, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF (dut.rSOC1&lt;=80.0) AND (dut.rSOC1&gt;=79.99) AND dut.xBalanceOK THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 10. Per-minute energy and power constrained *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    FOR j:=1 TO 20 DO
+        dut(xStart:=FALSE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=40, iBaseLoadKW:=17, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    END_FOR;
+    IF dut.xBalanceOK AND dut.xLimitOK AND (dut.rPowerTotalKW&lt;=23.001) AND (dut.rEnergyKWh&gt;0.0) THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    (* 11. All target reached means zero charging *)
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    dut(xStart:=FALSE, xStop:=FALSE, xReset:=TRUE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=80.0, rInitialSOC2:=95.0, rInitialSOC3:=100.0, rInitialSOC4:=80.0);
+    dut(xStart:=TRUE, xStop:=FALSE, xReset:=FALSE, xEmergency:=FALSE, xGridAvailable:=TRUE, xPlug1:=TRUE, xPlug2:=TRUE, xPlug3:=TRUE, xPlug4:=TRUE, xPilot1:=TRUE, xPilot2:=TRUE, xPilot3:=TRUE, xPilot4:=TRUE, xFault1:=FALSE, xFault2:=FALSE, xFault3:=FALSE, xFault4:=FALSE, iSiteLimitKW:=66, iBaseLoadKW:=10, rInitialSOC1:=20.0, rInitialSOC2:=25.0, rInitialSOC3:=30.0, rInitialSOC4:=35.0);
+    IF (dut.rPowerTotalKW=0.0) AND (dut.rSOC2=95.0) AND (dut.rSOC3=100.0) THEN iPassed:=iPassed+1; ELSE iFailed:=iFailed+1; END_IF;
+    xDone:=TRUE; xAllPass:=(iPassed=11) AND (iFailed=0);
+END_IF;
+</xhtml:xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>FUNCTION_BLOCK FB_ChargeBench
+VAR_INPUT
+    xResetTests : BOOL;
+    xRunTests : BOOL;
+END_VAR
+VAR_OUTPUT
+    xDone : BOOL;
+    xAllPass : BOOL;
+    iPassed : INT;
+    iFailed : INT;
+END_VAR
+VAR
+    dut : FB_ChargeSystem;
+    j : INT;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="system">
+              <type>
+                <derived name="FB_ChargeSystem"/>
+              </type>
+            </variable>
+            <variable name="tests">
+              <type>
+                <derived name="FB_ChargeBench"/>
+              </type>
+            </variable>
+            <variable name="xStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xEmergency">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xGridAvailable">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPlug1">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPlug2">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPlug3">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPlug4">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPilot1">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPilot2">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPilot3">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xPilot4">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="TRUE"/>
+              </initialValue>
+            </variable>
+            <variable name="xFault1">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault2">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault3">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault4">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="iSiteLimitKW">
+              <type>
+                <INT/>
+              </type>
+              <initialValue>
+                <simpleValue value="66"/>
+              </initialValue>
+            </variable>
+            <variable name="iBaseLoadKW">
+              <type>
+                <INT/>
+              </type>
+              <initialValue>
+                <simpleValue value="10"/>
+              </initialValue>
+            </variable>
+            <variable name="rInitialSOC1">
+              <type>
+                <REAL/>
+              </type>
+              <initialValue>
+                <simpleValue value="20.0"/>
+              </initialValue>
+            </variable>
+            <variable name="rInitialSOC2">
+              <type>
+                <REAL/>
+              </type>
+              <initialValue>
+                <simpleValue value="25.0"/>
+              </initialValue>
+            </variable>
+            <variable name="rInitialSOC3">
+              <type>
+                <REAL/>
+              </type>
+              <initialValue>
+                <simpleValue value="30.0"/>
+              </initialValue>
+            </variable>
+            <variable name="rInitialSOC4">
+              <type>
+                <REAL/>
+              </type>
+              <initialValue>
+                <simpleValue value="35.0"/>
+              </initialValue>
+            </variable>
+            <variable name="xResetTests">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xRunTests">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <ST>
+            <xhtml:xhtml>system(xStart:=xStart, xStop:=xStop, xReset:=xReset, xEmergency:=xEmergency, xGridAvailable:=xGridAvailable, xPlug1:=xPlug1, xPlug2:=xPlug2, xPlug3:=xPlug3, xPlug4:=xPlug4, xPilot1:=xPilot1, xPilot2:=xPilot2, xPilot3:=xPilot3, xPilot4:=xPilot4, xFault1:=xFault1, xFault2:=xFault2, xFault3:=xFault3, xFault4:=xFault4, iSiteLimitKW:=iSiteLimitKW, iBaseLoadKW:=iBaseLoadKW, rInitialSOC1:=rInitialSOC1, rInitialSOC2:=rInitialSOC2, rInitialSOC3:=rInitialSOC3, rInitialSOC4:=rInitialSOC4);
+tests(xResetTests:=xResetTests, xRunTests:=xRunTests);
+</xhtml:xhtml>
+          </ST>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>PROGRAM PLC_PRG
+VAR
+    system : FB_ChargeSystem;
+    tests : FB_ChargeBench;
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xEmergency : BOOL;
+    xGridAvailable : BOOL := TRUE;
+    xPlug1 : BOOL := TRUE;
+    xPlug2 : BOOL := TRUE;
+    xPlug3 : BOOL := TRUE;
+    xPlug4 : BOOL := TRUE;
+    xPilot1 : BOOL := TRUE;
+    xPilot2 : BOOL := TRUE;
+    xPilot3 : BOOL := TRUE;
+    xPilot4 : BOOL := TRUE;
+    xFault1 : BOOL;
+    xFault2 : BOOL;
+    xFault3 : BOOL;
+    xFault4 : BOOL;
+    iSiteLimitKW : INT := 66;
+    iBaseLoadKW : INT := 10;
+    rInitialSOC1 : REAL := 20.0;
+    rInitialSOC2 : REAL := 25.0;
+    rInitialSOC3 : REAL := 30.0;
+    rInitialSOC4 : REAL := 35.0;
+    xResetTests : BOOL;
+    xRunTests : BOOL;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations/>
+  </instances>
+</project>

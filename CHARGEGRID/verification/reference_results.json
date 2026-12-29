@@ -1,0 +1,20 @@
+{
+  "project": "CHARGEGRID",
+  "scope": "Independent Python model/invariant checks only, not native CODESYS or actual equipment",
+  "passed_assertions": 25002,
+  "failed_assertions": 0,
+  "groups": {
+    "20kW split": 1,
+    "target taper": 1,
+    "site headroom": 5000,
+    "per-port limits": 5000,
+    "invalid/unneeded port no charging": 5000,
+    "no SOC overshoot or spontaneous discharge": 5000,
+    "energy balance": 5000
+  },
+  "observed_model_metrics": {
+    "reference_max_energy_residual_kwh": 8.992806499463768e-15,
+    "20_kw_split_kw_per_port": 5
+  },
+  "seed": 281226
+}

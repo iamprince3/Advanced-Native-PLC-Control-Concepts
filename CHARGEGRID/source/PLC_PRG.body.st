@@ -1,0 +1,2 @@
+system(xStart:=xStart, xStop:=xStop, xReset:=xReset, xEmergency:=xEmergency, xGridAvailable:=xGridAvailable, xPlug1:=xPlug1, xPlug2:=xPlug2, xPlug3:=xPlug3, xPlug4:=xPlug4, xPilot1:=xPilot1, xPilot2:=xPilot2, xPilot3:=xPilot3, xPilot4:=xPilot4, xFault1:=xFault1, xFault2:=xFault2, xFault3:=xFault3, xFault4:=xFault4, iSiteLimitKW:=iSiteLimitKW, iBaseLoadKW:=iBaseLoadKW, rInitialSOC1:=rInitialSOC1, rInitialSOC2:=rInitialSOC2, rInitialSOC3:=rInitialSOC3, rInitialSOC4:=rInitialSOC4);
+tests(xResetTests:=xResetTests, xRunTests:=xRunTests);

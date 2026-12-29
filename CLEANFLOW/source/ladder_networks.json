@@ -1,0 +1,106 @@
+[
+  {
+    "coil": "xRun",
+    "branches": [
+      [
+        "xStartPulse",
+        "!xStop",
+        "!xReset",
+        "!xTrip"
+      ],
+      [
+        "xRun",
+        "!xStop",
+        "!xReset",
+        "!xTrip"
+      ]
+    ],
+    "description": "Start rising edge, fail-stop priority"
+  },
+  {
+    "coil": "xAlarmLatch",
+    "branches": [
+      [
+        "xFaultAny"
+      ],
+      [
+        "xAlarmLatch",
+        "!xReset"
+      ]
+    ],
+    "description": "Persistent diagnostic alarm, active fault survives reset"
+  },
+  {
+    "coil": "xFeedPump",
+    "branches": [
+      [
+        "xRun",
+        "xService",
+        "!xTrip"
+      ]
+    ],
+    "description": "Virtual service pump and inlet"
+  },
+  {
+    "coil": "xProductValve",
+    "branches": [
+      [
+        "xFeedPump",
+        "xQualityOK",
+        "xTankRoom"
+      ]
+    ],
+    "description": "Only acceptable water can enter clean tank"
+  },
+  {
+    "coil": "xRejectValve",
+    "branches": [
+      [
+        "xFeedPump",
+        "!xProductValve"
+      ]
+    ],
+    "description": "Reject off-quality or full-tank filtration to waste"
+  },
+  {
+    "coil": "xBackwashValve",
+    "branches": [
+      [
+        "xRun",
+        "xWashing",
+        "xReservePerStep",
+        "!xFeedPump",
+        "!xProductValve"
+      ]
+    ],
+    "description": "Reserve-only reverse wash"
+  },
+  {
+    "coil": "xRinseValve",
+    "branches": [
+      [
+        "xRun",
+        "xRinsing",
+        "xReservePerStep",
+        "!xFeedPump",
+        "!xBackwashValve"
+      ]
+    ],
+    "description": "Postwash rinse exclusively to waste"
+  },
+  {
+    "coil": "xWasteValve",
+    "branches": [
+      [
+        "xRejectValve"
+      ],
+      [
+        "xBackwashValve"
+      ],
+      [
+        "xRinseValve"
+      ]
+    ],
+    "description": "Waste header follows active path"
+  }
+]

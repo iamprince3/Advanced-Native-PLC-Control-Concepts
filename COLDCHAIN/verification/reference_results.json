@@ -1,0 +1,23 @@
+{
+  "project": "COLDCHAIN",
+  "scope": "Independent Python model/invariant checks only, not native CODESYS or actual equipment",
+  "passed_assertions": 8004,
+  "failed_assertions": 0,
+  "groups": {
+    "known one-step heat/cooling": 1,
+    "product lag": 1,
+    "air/product bounds": 2000,
+    "product thermal lag": 2000,
+    "cooling and defrost mutually exclusive": 2000,
+    "power bound": 2000,
+    "17s nominal zone trend": 1,
+    "defrost frost removal": 1
+  },
+  "observed_model_metrics": {
+    "initial_air_c": 8,
+    "air_after_17s_continuous_two_compressors_c": 4.245585730650196,
+    "product_after_17s_c": 5.993447446784435,
+    "defrost_frost_after_8s_pct": 0
+  },
+  "seed": 281226
+}

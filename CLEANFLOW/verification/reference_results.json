@@ -1,0 +1,22 @@
+{
+  "project": "CLEANFLOW",
+  "scope": "Independent Python model/invariant checks only, not native CODESYS or actual equipment",
+  "passed_assertions": 12503,
+  "failed_assertions": 0,
+  "groups": {
+    "mass residual": 2500,
+    "volume bounds": 2500,
+    "reject quality invariant": 2500,
+    "isolated wash/rinse": 2500,
+    "nonnegative flows": 2500,
+    "full cleaning cycle volume": 1,
+    "synthetic fouling recovery": 1,
+    "low reserve lockout predicate": 1
+  },
+  "observed_model_metrics": {
+    "synthetic_wash_plus_rinse_l": 220,
+    "final_tank_l": 780.0,
+    "final_fouling": 0
+  },
+  "seed": 281226
+}

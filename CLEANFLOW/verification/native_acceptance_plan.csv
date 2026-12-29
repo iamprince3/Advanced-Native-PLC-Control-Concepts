@@ -1,0 +1,12 @@
+test,scenario,native_expected_expression,native_actual_status
+1,Reset leaves all process actuators off,NOT dut.xRun AND NOT dut.xFeedPump AND NOT dut.xProductValve AND NOT dut.xBackwashValve,NOT RUN
+2,Clean raw water and space permit filtration,dut.xFeedPump AND dut.xProductValve AND (dut.rProductLps>0.0) AND NOT dut.xRejectValve,NOT RUN
+3,High turbidity is diverted not admitted,dut.xRejectValve AND NOT dut.xProductValve AND (dut.rProductLps=0.0) AND (dut.rWasteLps>0.0),NOT RUN
+4,Filter loading increases virtual differential pressure,(dut.rDPBar>0.15) AND (dut.rFouling>0.1),NOT RUN
+5,Manual wash exclusively consumes reserve,dut.xBackwashValve AND NOT dut.xFeedPump AND NOT dut.xProductValve AND (dut.rWashTotalL>0.0),NOT RUN
+6,Wash and rinse ordered before service,(dut.iState=30) AND NOT dut.xProductValve,NOT RUN
+7,Full wash and rinse restore service,(dut.iState=10) AND (dut.iWashCycles=1) AND (dut.rWashTotalL>=219.0) AND (ABS(dut.rBalanceErrorL)<0.01),NOT RUN
+8,Insufficient reserve enters hold,(dut.iState=40) AND dut.xLowReserve AND NOT dut.xBackwashValve AND NOT dut.xProductValve,NOT RUN
+9,Quality sensor trip closes virtual outputs,NOT dut.xRun AND NOT dut.xFeedPump AND NOT dut.xProductValve AND dut.xAlarm,NOT RUN
+10,Stop during wash excludes every process path,NOT dut.xRun AND NOT dut.xBackwashValve AND NOT dut.xRinseValve AND NOT dut.xWasteValve,NOT RUN
+11,Exact reservoir mass balance under source and demand,(ABS(dut.rBalanceErrorL)<0.01) AND (dut.rTankL>=0.0) AND (dut.rTankL<=2000.0),NOT RUN

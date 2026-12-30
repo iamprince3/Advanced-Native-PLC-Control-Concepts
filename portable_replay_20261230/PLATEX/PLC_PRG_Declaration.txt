@@ -1,0 +1,6 @@
+PROGRAM PLC_PRG
+VAR
+ fb : FB_PLATEX;
+ replay : FB_Replay;
+ xRunTests : BOOL;
+END_VAR

@@ -1,0 +1,6 @@
+PROGRAM PLC_PRG
+VAR
+ fb : FB_DUSTGUARD;
+ replay : FB_Replay;
+ xRunTests : BOOL;
+END_VAR

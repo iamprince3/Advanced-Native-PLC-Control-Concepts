@@ -1,0 +1,6 @@
+PROGRAM PLC_PRG
+VAR
+ fb : FB_WEBTENS;
+ replay : FB_Replay;
+ xRunTests : BOOL;
+END_VAR

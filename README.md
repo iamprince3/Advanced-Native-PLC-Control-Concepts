@@ -60,3 +60,8 @@ Separate native CODESYS, archive restore/browser/Trace/alarm history remain pend
 - [CHARGEGRID](CHARGEGRID/README.md): virtual EV depot supervisory allocation, 11/11.
 
 CODESYS V3.5 SP22 Patch5: four isolated native virtual builds, zero errors/warnings; 44/44 actual assertions. STOP and logout verified. HMI GUI and actual screen footage are not verified; no physical I/O, industrial deployment, certified safety or actual equipment control. Source only; no vendor binaries or native proprietary project archives. Existing license remains unchanged.
+
+
+## Five additional portable source-replay demonstrations (30 Dec 2026)
+
+[View the five-source engineering addendum](portable_replay_20261230/README.md): CIPTRACE, AEROFLOW, WEBTENS, PLATEX and DUSTGUARD. 10,528 actual compiled portable source-replay scans / 63,168 matching output comparisons. Separate 528 native import-test vectors prepared but not executed. **These five were not run in CODESYS**; the native GUI, field I/O and hardware remain unverified. Source, candidate XML, HMI maps, test CSVs and exact integrity manifests only. No claim of native verification is made for the new addendum; earlier verified projects and their evidence remain unchanged.

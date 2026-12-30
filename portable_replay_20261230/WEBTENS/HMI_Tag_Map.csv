@@ -1,0 +1,16 @@
+Instance path,IEC type,Display label,Access
+PLC_PRG.fb.xStart,BOOL,Momentary Start,Write
+PLC_PRG.fb.xStop,BOOL,Stop,Write
+PLC_PRG.fb.xReset,BOOL,Momentary Reset,Write
+PLC_PRG.fb.xGuardOK,BOOL,Virtual permissive only,Write
+PLC_PRG.fb.xSensorValid,BOOL,Virtual validity,Write
+PLC_PRG.fb.xProcessReady,BOOL,Virtual process ready,Write
+PLC_PRG.fb.rSensorA,REAL,Web tension N,Write
+PLC_PRG.fb.rSensorB,REAL,Line speed m/min,Write
+PLC_PRG.fb.iState,INT,Stage,Read
+PLC_PRG.fb.iTicks,DINT,100 ms ticks,Read
+PLC_PRG.fb.xFault,BOOL,Blocking fault,Read
+PLC_PRG.fb.xOutput1,BOOL,Unwind drive demand,Read
+PLC_PRG.fb.xOutput2,BOOL,Rewind drive demand,Read
+PLC_PRG.fb.rDemandPct,REAL,Line speed request percent,Read
+PLC_PRG.fb.xComplete,BOOL,Cycle completed,Read

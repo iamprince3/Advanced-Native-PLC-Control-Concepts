@@ -1,0 +1,37 @@
+[
+  {
+    "project": "CIPTRACE",
+    "source_translation_gcc": "PASS",
+    "replay_scans_passed": 2101,
+    "native_replay_vectors": 101,
+    "native_status": "NOT_RUN"
+  },
+  {
+    "project": "AEROFLOW",
+    "source_translation_gcc": "PASS",
+    "replay_scans_passed": 2091,
+    "native_replay_vectors": 91,
+    "native_status": "NOT_RUN"
+  },
+  {
+    "project": "WEBTENS",
+    "source_translation_gcc": "PASS",
+    "replay_scans_passed": 2116,
+    "native_replay_vectors": 116,
+    "native_status": "NOT_RUN"
+  },
+  {
+    "project": "PLATEX",
+    "source_translation_gcc": "PASS",
+    "replay_scans_passed": 2141,
+    "native_replay_vectors": 141,
+    "native_status": "NOT_RUN"
+  },
+  {
+    "project": "DUSTGUARD",
+    "source_translation_gcc": "PASS",
+    "replay_scans_passed": 2079,
+    "native_replay_vectors": 79,
+    "native_status": "NOT_RUN"
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "networks": 13,
+  "directed_cases": 17,
+  "seeded_scans": 5000,
+  "comparisons": 65244,
+  "invariants": 4514,
+  "schema": "PLCopen TC6 v2.01 PASS",
+  "native_Codesys": "NOT RUN"
+}

@@ -1,0 +1,13 @@
+Network,Coil,Description,Branches
+1,xStartEdge,Rising observation session request,xStart AND !xPrevStart
+2,xConflict,Contradictory flags within a zone,xZoneAHot AND xZoneACold OR xZoneBHot AND xZoneBCold
+3,xFault,Invalid or inconsistent fixture,!xValid OR xFaultInject OR xConflict
+4,xLatched,Latch fixture fault until valid reset,xFault OR xLatched AND !xReset
+5,xRun,Session latch; stop/reset/fault dominate,xStartEdge AND !xStop AND !xReset AND !xLatched OR xRun AND !xStop AND !xReset AND !xLatched
+6,xZoneAReview,Review thermal zone A,xRun AND xZoneAHot OR xRun AND xZoneACold
+7,xZoneBReview,Review thermal zone B,xRun AND xZoneBHot OR xRun AND xZoneBCold
+8,xUnevenNote,Qualitative imbalance,xRun AND xZoneAHot AND !xZoneBHot OR xRun AND !xZoneAHot AND xZoneBHot OR xRun AND xZoneACold AND !xZoneBCold OR xRun AND !xZoneACold AND xZoneBCold
+9,xCirculationNote,Review circulation fixture,xRun AND xZoneAHot AND !xCirculationOK OR xRun AND xZoneBHot AND !xCirculationOK
+10,xNormalNote,Both zones nominal,xRun AND !xZoneAHot AND !xZoneACold AND !xZoneBHot AND !xZoneBCold
+11,xReady,Ready for a new observation session,xValid AND !xFaultInject AND !xConflict AND !xLatched AND !xStop AND !xReset
+12,xPrevStart,Previous input history,xStart

@@ -1,0 +1,23 @@
+Variable,IEC type,Access,Description
+xStart,BOOL,Fixture input,Start virtual observation session
+xStop,BOOL,Fixture input,Stop virtual session
+xReset,BOOL,Fixture input,Clear inactive fixture fault; reset session
+xValid,BOOL,Fixture input,Fixture data validated
+xFaultInject,BOOL,Fixture input,Synthetic fault flag
+xWarmBand,BOOL,Fixture input,Synthetic warm-band flag
+xHighBand,BOOL,Fixture input,Synthetic nested high-band flag
+xBankAAvailable,BOOL,Fixture input,Fixture bank A available
+xBankBAvailable,BOOL,Fixture input,Fixture bank B available
+xServiceDue,BOOL,Fixture input,Synthetic service reminder
+xStartEdge,BOOL,Read only,Rising observation session request
+xConflict,BOOL,Read only,Nested thermal bands inconsistent
+xFault,BOOL,Read only,Invalid or inconsistent fixture
+xLatched,BOOL,Read only,Latch fixture fault until valid reset
+xRun,BOOL,Read only,Session latch; stop/reset/fault dominate
+xStageOneNote,BOOL,Read only,Stage-one capacity recommendation
+xStageTwoNote,BOOL,Read only,Stage-two indication with both banks available
+xCapacityWarning,BOOL,Read only,Capacity unavailable at requested band
+xStableBand,BOOL,Read only,Stable thermal observation
+xServiceNote,BOOL,Read only,Service reminder
+xReady,BOOL,Read only,Ready for a new observation session
+xPrevStart,BOOL,Read only,Previous input history

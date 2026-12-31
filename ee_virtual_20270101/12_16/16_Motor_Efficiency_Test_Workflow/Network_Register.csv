@@ -1,0 +1,14 @@
+Network,Coil,Description,Branches
+1,xStartEdge,Rising observation session request,xStart AND !xPrevStart
+2,xConflict,Conflicting sample classifications,xSamplePass AND xSampleFail
+3,xFault,Invalid or inconsistent fixture,!xValid OR xFaultInject OR xConflict
+4,xLatched,Latch fixture fault until valid reset,xFault OR xLatched AND !xReset
+5,xRun,Session latch; stop/reset/fault dominate,xStartEdge AND !xStop AND !xReset AND !xLatched OR xRun AND !xStop AND !xReset AND !xLatched
+6,xSetupNote,Baseline required,xRun AND !xBaselineReady
+7,xSampleEligible,Ready sample for observation,xRun AND xBaselineReady AND xSampleReady AND xCalibrationOK
+8,xReviewNote,Calibration review required,xRun AND xBaselineReady AND !xCalibrationOK
+9,xAcceptedNote,Accepted fictional data record,xSampleEligible AND xSamplePass
+10,xRejectedNote,Rejected fictional data record,xSampleEligible AND xSampleFail
+11,xWaitingNote,Waiting for test fixture sample,xRun AND xBaselineReady AND xCalibrationOK AND !xSampleReady
+12,xReady,Ready for a new observation session,xValid AND !xFaultInject AND !xConflict AND !xLatched AND !xStop AND !xReset
+13,xPrevStart,Previous input history,xStart

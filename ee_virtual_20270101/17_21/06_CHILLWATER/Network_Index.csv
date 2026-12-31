@@ -1,0 +1,25 @@
+network,coil,purpose,branches
+1,Trip,Fault from simulated invalidity or timeout,!Valid OR FixtureFault OR StageTimeout
+2,ResetOK,Clear only on valid released idle reset,Reset AND !Trip AND !Start AND !Stop AND !Run
+3,Fault,Latched fault,Trip OR Fault AND !ResetOK
+4,Permit,Permit: stop/reset/fault dominant,!Trip AND !Fault AND !Stop AND !Reset
+5,Accepted,Fresh start after released idle,Permit AND Armed AND Start AND !Run AND !Done
+6,Run,Active session,Permit AND Run AND !Done OR Accepted
+7,Armed,Rearm start on idle release,Permit AND !Run AND !Start AND !Done
+8,Old1,Snapshot prior stage,S1
+9,Old2,Snapshot prior stage,S2
+10,Old3,Snapshot prior stage,S3
+11,Old4,Snapshot prior stage,S4
+12,Advance1,Advance on witnessed fixture DemandPresent,Run AND Old1 AND DemandPresent
+13,Advance2,Advance on witnessed fixture PrimaryFeedback,Run AND Old2 AND PrimaryFeedback
+14,Advance3,Advance on witnessed fixture ExtraDemand,Run AND Old3 AND ExtraDemand
+15,Advance4,Advance on witnessed fixture SecondaryFeedback,Run AND Old4 AND SecondaryFeedback
+16,S1,Initial stage accepted or wait until first observation,Accepted OR Run AND Old1 AND !Advance1
+17,S2,Enter next stage or wait for its report,Run AND Advance1 OR Run AND Old2 AND !Advance2
+18,S3,Enter next stage or wait for its report,Run AND Advance2 OR Run AND Old3 AND !Advance3
+19,S4,Enter next stage or wait for its report,Run AND Advance3 OR Run AND Old4 AND !Advance4
+20,Done,Completion latched until explicit reset,Advance4 OR Done AND !Reset AND !Trip
+21,PrimaryToken,Virtual display only: PrimaryToken,Run AND S2 OR Run AND S3 OR Run AND S4
+22,SecondaryToken,Virtual display only: SecondaryToken,Run AND S4
+23,Waiting,Waiting for stage observations,Run AND !Done
+24,Ready,Ready for new session,Permit AND Armed AND !Run AND !Done

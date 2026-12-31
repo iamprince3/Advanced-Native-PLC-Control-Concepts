@@ -70,3 +70,8 @@ The 29 Dec 2026 verification addenda report isolated CODESYS V3.5 SP22 Patch5 bu
 ## Eleven additional educational electrical PLC source candidates (31 December 2026)
 
 [Open the 11-project index](ee_virtual_20261231/README.md). These are virtual PLCopen Ladder candidates with original offline reference verification, not native CODESYS runtime or hardware evidence. The historic 31-record portfolio is indexed there without duplicating source. This new source edition uses the existing repository's MIT license for original authored content only; external schemas and proprietary software are excluded.
+
+
+## Ten further virtual Ladder source candidates (January 2027)
+
+[Open the ten-project source index](ee_virtual_20270101/README.md). [View 21 projects' 138 source-derived Ladder diagrams](ladder_source_images_20270101/README.md), representing 389 networks. These are diagrams derived from exact XML, not native screenshots. Native CODESYS runs and real hardware remain unverified for these 21 candidates.

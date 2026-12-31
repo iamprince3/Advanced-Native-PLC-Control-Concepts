@@ -1,0 +1,940 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="Original virtual educational models" productName="PLCopen XML" productVersion="2.01" creationDateTime="2027-01-01T00:00:00Z"/>
+  <contentHeader name="13_Battery_Thermal_Zone_Assessment" version="1.0" language="en">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1"/>
+      </fbd>
+      <ld>
+        <scaling x="1" y="1"/>
+      </ld>
+      <sfc>
+        <scaling x="1" y="1"/>
+      </sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xValid">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFaultInject">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xZoneAHot">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xZoneACold">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xZoneBHot">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xZoneBCold">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xCirculationOK">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStartEdge">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xConflict">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xLatched">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xRun">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xZoneAReview">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xZoneBReview">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xUnevenNote">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xCirculationNote">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNormalNote">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReady">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPrevStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <comment localId="1" width="650" height="25">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Rising observation session request</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="2">
+              <position x="0" y="30"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="3" negated="false" storage="none" edge="none">
+              <position x="90" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="2"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStart</variable>
+            </contact>
+            <contact localId="4" negated="true" storage="none" edge="none">
+              <position x="210" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="3"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPrevStart</variable>
+            </contact>
+            <coil localId="5" negated="false" storage="none">
+              <position x="1050" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="4"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStartEdge</variable>
+            </coil>
+            <rightPowerRail localId="6">
+              <position x="1170" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="5"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="7" width="650" height="25">
+              <position x="0" y="200"/>
+              <content>
+                <xhtml:xhtml>Contradictory flags within a zone</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="8">
+              <position x="0" y="230"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="9" negated="false" storage="none" edge="none">
+              <position x="90" y="230"/>
+              <connectionPointIn>
+                <connection refLocalId="8"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneAHot</variable>
+            </contact>
+            <contact localId="10" negated="false" storage="none" edge="none">
+              <position x="210" y="230"/>
+              <connectionPointIn>
+                <connection refLocalId="9"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneACold</variable>
+            </contact>
+            <contact localId="11" negated="false" storage="none" edge="none">
+              <position x="90" y="258"/>
+              <connectionPointIn>
+                <connection refLocalId="8"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBHot</variable>
+            </contact>
+            <contact localId="12" negated="false" storage="none" edge="none">
+              <position x="210" y="258"/>
+              <connectionPointIn>
+                <connection refLocalId="11"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBCold</variable>
+            </contact>
+            <coil localId="13" negated="false" storage="none">
+              <position x="1050" y="230"/>
+              <connectionPointIn>
+                <connection refLocalId="10"/>
+                <connection refLocalId="12"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </coil>
+            <rightPowerRail localId="14">
+              <position x="1170" y="230"/>
+              <connectionPointIn>
+                <connection refLocalId="13"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="15" width="650" height="25">
+              <position x="0" y="400"/>
+              <content>
+                <xhtml:xhtml>Invalid or inconsistent fixture</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="16">
+              <position x="0" y="430"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="17" negated="true" storage="none" edge="none">
+              <position x="90" y="430"/>
+              <connectionPointIn>
+                <connection refLocalId="16"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xValid</variable>
+            </contact>
+            <contact localId="18" negated="false" storage="none" edge="none">
+              <position x="90" y="458"/>
+              <connectionPointIn>
+                <connection refLocalId="16"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultInject</variable>
+            </contact>
+            <contact localId="19" negated="false" storage="none" edge="none">
+              <position x="90" y="486"/>
+              <connectionPointIn>
+                <connection refLocalId="16"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </contact>
+            <coil localId="20" negated="false" storage="none">
+              <position x="1050" y="430"/>
+              <connectionPointIn>
+                <connection refLocalId="17"/>
+                <connection refLocalId="18"/>
+                <connection refLocalId="19"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault</variable>
+            </coil>
+            <rightPowerRail localId="21">
+              <position x="1170" y="430"/>
+              <connectionPointIn>
+                <connection refLocalId="20"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="22" width="650" height="25">
+              <position x="0" y="600"/>
+              <content>
+                <xhtml:xhtml>Latch fixture fault until valid reset</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="23">
+              <position x="0" y="630"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="24" negated="false" storage="none" edge="none">
+              <position x="90" y="630"/>
+              <connectionPointIn>
+                <connection refLocalId="23"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault</variable>
+            </contact>
+            <contact localId="25" negated="false" storage="none" edge="none">
+              <position x="90" y="658"/>
+              <connectionPointIn>
+                <connection refLocalId="23"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </contact>
+            <contact localId="26" negated="true" storage="none" edge="none">
+              <position x="210" y="658"/>
+              <connectionPointIn>
+                <connection refLocalId="25"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="27" negated="false" storage="none">
+              <position x="1050" y="630"/>
+              <connectionPointIn>
+                <connection refLocalId="24"/>
+                <connection refLocalId="26"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </coil>
+            <rightPowerRail localId="28">
+              <position x="1170" y="630"/>
+              <connectionPointIn>
+                <connection refLocalId="27"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="29" width="650" height="25">
+              <position x="0" y="800"/>
+              <content>
+                <xhtml:xhtml>Session latch; stop/reset/fault dominate</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="30">
+              <position x="0" y="830"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="31" negated="false" storage="none" edge="none">
+              <position x="90" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="30"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStartEdge</variable>
+            </contact>
+            <contact localId="32" negated="true" storage="none" edge="none">
+              <position x="210" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="31"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="33" negated="true" storage="none" edge="none">
+              <position x="330" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="32"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="34" negated="true" storage="none" edge="none">
+              <position x="450" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="33"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </contact>
+            <contact localId="35" negated="false" storage="none" edge="none">
+              <position x="90" y="858"/>
+              <connectionPointIn>
+                <connection refLocalId="30"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="36" negated="true" storage="none" edge="none">
+              <position x="210" y="858"/>
+              <connectionPointIn>
+                <connection refLocalId="35"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="37" negated="true" storage="none" edge="none">
+              <position x="330" y="858"/>
+              <connectionPointIn>
+                <connection refLocalId="36"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="38" negated="true" storage="none" edge="none">
+              <position x="450" y="858"/>
+              <connectionPointIn>
+                <connection refLocalId="37"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </contact>
+            <coil localId="39" negated="false" storage="none">
+              <position x="1050" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="34"/>
+                <connection refLocalId="38"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </coil>
+            <rightPowerRail localId="40">
+              <position x="1170" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="39"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="41" width="650" height="25">
+              <position x="0" y="1000"/>
+              <content>
+                <xhtml:xhtml>Review thermal zone A</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="42">
+              <position x="0" y="1030"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="43" negated="false" storage="none" edge="none">
+              <position x="90" y="1030"/>
+              <connectionPointIn>
+                <connection refLocalId="42"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="44" negated="false" storage="none" edge="none">
+              <position x="210" y="1030"/>
+              <connectionPointIn>
+                <connection refLocalId="43"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneAHot</variable>
+            </contact>
+            <contact localId="45" negated="false" storage="none" edge="none">
+              <position x="90" y="1058"/>
+              <connectionPointIn>
+                <connection refLocalId="42"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="46" negated="false" storage="none" edge="none">
+              <position x="210" y="1058"/>
+              <connectionPointIn>
+                <connection refLocalId="45"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneACold</variable>
+            </contact>
+            <coil localId="47" negated="false" storage="none">
+              <position x="1050" y="1030"/>
+              <connectionPointIn>
+                <connection refLocalId="44"/>
+                <connection refLocalId="46"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneAReview</variable>
+            </coil>
+            <rightPowerRail localId="48">
+              <position x="1170" y="1030"/>
+              <connectionPointIn>
+                <connection refLocalId="47"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="49" width="650" height="25">
+              <position x="0" y="1200"/>
+              <content>
+                <xhtml:xhtml>Review thermal zone B</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="50">
+              <position x="0" y="1230"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="51" negated="false" storage="none" edge="none">
+              <position x="90" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="50"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="52" negated="false" storage="none" edge="none">
+              <position x="210" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="51"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBHot</variable>
+            </contact>
+            <contact localId="53" negated="false" storage="none" edge="none">
+              <position x="90" y="1258"/>
+              <connectionPointIn>
+                <connection refLocalId="50"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="54" negated="false" storage="none" edge="none">
+              <position x="210" y="1258"/>
+              <connectionPointIn>
+                <connection refLocalId="53"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBCold</variable>
+            </contact>
+            <coil localId="55" negated="false" storage="none">
+              <position x="1050" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="52"/>
+                <connection refLocalId="54"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBReview</variable>
+            </coil>
+            <rightPowerRail localId="56">
+              <position x="1170" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="55"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="57" width="650" height="25">
+              <position x="0" y="1400"/>
+              <content>
+                <xhtml:xhtml>Qualitative imbalance</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="58">
+              <position x="0" y="1430"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="59" negated="false" storage="none" edge="none">
+              <position x="90" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="58"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="60" negated="false" storage="none" edge="none">
+              <position x="210" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="59"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneAHot</variable>
+            </contact>
+            <contact localId="61" negated="true" storage="none" edge="none">
+              <position x="330" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="60"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBHot</variable>
+            </contact>
+            <contact localId="62" negated="false" storage="none" edge="none">
+              <position x="90" y="1458"/>
+              <connectionPointIn>
+                <connection refLocalId="58"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="63" negated="true" storage="none" edge="none">
+              <position x="210" y="1458"/>
+              <connectionPointIn>
+                <connection refLocalId="62"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneAHot</variable>
+            </contact>
+            <contact localId="64" negated="false" storage="none" edge="none">
+              <position x="330" y="1458"/>
+              <connectionPointIn>
+                <connection refLocalId="63"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBHot</variable>
+            </contact>
+            <contact localId="65" negated="false" storage="none" edge="none">
+              <position x="90" y="1486"/>
+              <connectionPointIn>
+                <connection refLocalId="58"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="66" negated="false" storage="none" edge="none">
+              <position x="210" y="1486"/>
+              <connectionPointIn>
+                <connection refLocalId="65"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneACold</variable>
+            </contact>
+            <contact localId="67" negated="true" storage="none" edge="none">
+              <position x="330" y="1486"/>
+              <connectionPointIn>
+                <connection refLocalId="66"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBCold</variable>
+            </contact>
+            <contact localId="68" negated="false" storage="none" edge="none">
+              <position x="90" y="1514"/>
+              <connectionPointIn>
+                <connection refLocalId="58"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="69" negated="true" storage="none" edge="none">
+              <position x="210" y="1514"/>
+              <connectionPointIn>
+                <connection refLocalId="68"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneACold</variable>
+            </contact>
+            <contact localId="70" negated="false" storage="none" edge="none">
+              <position x="330" y="1514"/>
+              <connectionPointIn>
+                <connection refLocalId="69"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBCold</variable>
+            </contact>
+            <coil localId="71" negated="false" storage="none">
+              <position x="1050" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="61"/>
+                <connection refLocalId="64"/>
+                <connection refLocalId="67"/>
+                <connection refLocalId="70"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xUnevenNote</variable>
+            </coil>
+            <rightPowerRail localId="72">
+              <position x="1170" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="71"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="73" width="650" height="25">
+              <position x="0" y="1600"/>
+              <content>
+                <xhtml:xhtml>Review circulation fixture</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="74">
+              <position x="0" y="1630"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="75" negated="false" storage="none" edge="none">
+              <position x="90" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="74"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="76" negated="false" storage="none" edge="none">
+              <position x="210" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="75"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneAHot</variable>
+            </contact>
+            <contact localId="77" negated="true" storage="none" edge="none">
+              <position x="330" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="76"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xCirculationOK</variable>
+            </contact>
+            <contact localId="78" negated="false" storage="none" edge="none">
+              <position x="90" y="1658"/>
+              <connectionPointIn>
+                <connection refLocalId="74"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="79" negated="false" storage="none" edge="none">
+              <position x="210" y="1658"/>
+              <connectionPointIn>
+                <connection refLocalId="78"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBHot</variable>
+            </contact>
+            <contact localId="80" negated="true" storage="none" edge="none">
+              <position x="330" y="1658"/>
+              <connectionPointIn>
+                <connection refLocalId="79"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xCirculationOK</variable>
+            </contact>
+            <coil localId="81" negated="false" storage="none">
+              <position x="1050" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="77"/>
+                <connection refLocalId="80"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xCirculationNote</variable>
+            </coil>
+            <rightPowerRail localId="82">
+              <position x="1170" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="81"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="83" width="650" height="25">
+              <position x="0" y="1800"/>
+              <content>
+                <xhtml:xhtml>Both zones nominal</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="84">
+              <position x="0" y="1830"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="85" negated="false" storage="none" edge="none">
+              <position x="90" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="84"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="86" negated="true" storage="none" edge="none">
+              <position x="210" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="85"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneAHot</variable>
+            </contact>
+            <contact localId="87" negated="true" storage="none" edge="none">
+              <position x="330" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="86"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneACold</variable>
+            </contact>
+            <contact localId="88" negated="true" storage="none" edge="none">
+              <position x="450" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="87"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBHot</variable>
+            </contact>
+            <contact localId="89" negated="true" storage="none" edge="none">
+              <position x="570" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="88"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xZoneBCold</variable>
+            </contact>
+            <coil localId="90" negated="false" storage="none">
+              <position x="1050" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="89"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xNormalNote</variable>
+            </coil>
+            <rightPowerRail localId="91">
+              <position x="1170" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="90"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="92" width="650" height="25">
+              <position x="0" y="2000"/>
+              <content>
+                <xhtml:xhtml>Ready for a new observation session</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="93">
+              <position x="0" y="2030"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="94" negated="false" storage="none" edge="none">
+              <position x="90" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="93"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xValid</variable>
+            </contact>
+            <contact localId="95" negated="true" storage="none" edge="none">
+              <position x="210" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="94"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultInject</variable>
+            </contact>
+            <contact localId="96" negated="true" storage="none" edge="none">
+              <position x="330" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="95"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </contact>
+            <contact localId="97" negated="true" storage="none" edge="none">
+              <position x="450" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="96"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </contact>
+            <contact localId="98" negated="true" storage="none" edge="none">
+              <position x="570" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="97"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="99" negated="true" storage="none" edge="none">
+              <position x="690" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="98"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="100" negated="false" storage="none">
+              <position x="1050" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="99"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReady</variable>
+            </coil>
+            <rightPowerRail localId="101">
+              <position x="1170" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="100"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="102" width="650" height="25">
+              <position x="0" y="2200"/>
+              <content>
+                <xhtml:xhtml>Previous input history</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="103">
+              <position x="0" y="2230"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="104" negated="false" storage="none" edge="none">
+              <position x="90" y="2230"/>
+              <connectionPointIn>
+                <connection refLocalId="103"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStart</variable>
+            </contact>
+            <coil localId="105" negated="false" storage="none">
+              <position x="1050" y="2230"/>
+              <connectionPointIn>
+                <connection refLocalId="104"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPrevStart</variable>
+            </coil>
+            <rightPowerRail localId="106">
+              <position x="1170" y="2230"/>
+              <connectionPointIn>
+                <connection refLocalId="105"/>
+              </connectionPointIn>
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>PROGRAM PLC_PRG
+VAR
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xValid : BOOL;
+    xFaultInject : BOOL;
+    xZoneAHot : BOOL;
+    xZoneACold : BOOL;
+    xZoneBHot : BOOL;
+    xZoneBCold : BOOL;
+    xCirculationOK : BOOL;
+    xStartEdge : BOOL;
+    xConflict : BOOL;
+    xFault : BOOL;
+    xLatched : BOOL;
+    xRun : BOOL;
+    xZoneAReview : BOOL;
+    xZoneBReview : BOOL;
+    xUnevenNote : BOOL;
+    xCirculationNote : BOOL;
+    xNormalNote : BOOL;
+    xReady : BOOL;
+    xPrevStart : BOOL;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations/>
+  </instances>
+</project>

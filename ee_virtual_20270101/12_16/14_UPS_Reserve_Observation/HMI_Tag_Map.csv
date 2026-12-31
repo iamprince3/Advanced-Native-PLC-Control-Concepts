@@ -1,0 +1,23 @@
+Variable,IEC type,Access,Description
+xStart,BOOL,Fixture input,Start virtual observation session
+xStop,BOOL,Fixture input,Stop virtual session
+xReset,BOOL,Fixture input,Clear inactive fixture fault; reset session
+xValid,BOOL,Fixture input,Fixture data validated
+xFaultInject,BOOL,Fixture input,Synthetic fault flag
+xReserveLow,BOOL,Fixture input,Synthetic low reserve band
+xReserveHigh,BOOL,Fixture input,Synthetic high reserve band
+xCriticalFixture,BOOL,Fixture input,Fictional high-priority load flag
+xInputSourceOK,BOOL,Fixture input,Fixture input-source status
+xModuleAvailable,BOOL,Fixture input,Virtual reserve module available
+xStartEdge,BOOL,Read only,Rising observation session request
+xConflict,BOOL,Read only,Contradictory reserve bands
+xFault,BOOL,Read only,Invalid or inconsistent fixture
+xLatched,BOOL,Read only,Latch fixture fault until valid reset
+xRun,BOOL,Read only,Session latch; stop/reset/fault dominate
+xReserveAttention,BOOL,Read only,Review reserve state
+xLoadPriorityNote,BOOL,Read only,Priority review for fictional critical load
+xMaintenanceNote,BOOL,Read only,Reserve module unavailable
+xContinuityRisk,BOOL,Read only,Continuity risk indication
+xNominalNote,BOOL,Read only,Normal observation
+xReady,BOOL,Read only,Ready for a new observation session
+xPrevStart,BOOL,Read only,Previous input history

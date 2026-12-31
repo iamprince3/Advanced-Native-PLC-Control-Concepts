@@ -1,0 +1,23 @@
+Variable,IEC type,Access,Description
+xStart,BOOL,Fixture input,Start virtual observation session
+xStop,BOOL,Fixture input,Stop virtual session
+xReset,BOOL,Fixture input,Clear inactive fixture fault; reset session
+xValid,BOOL,Fixture input,Fixture data validated
+xFaultInject,BOOL,Fixture input,Synthetic fault flag
+xZoneAHot,BOOL,Fixture input,Synthetic zone A hot flag
+xZoneACold,BOOL,Fixture input,Synthetic zone A cold flag
+xZoneBHot,BOOL,Fixture input,Synthetic zone B hot flag
+xZoneBCold,BOOL,Fixture input,Synthetic zone B cold flag
+xCirculationOK,BOOL,Fixture input,Synthetic circulation status
+xStartEdge,BOOL,Read only,Rising observation session request
+xConflict,BOOL,Read only,Contradictory flags within a zone
+xFault,BOOL,Read only,Invalid or inconsistent fixture
+xLatched,BOOL,Read only,Latch fixture fault until valid reset
+xRun,BOOL,Read only,Session latch; stop/reset/fault dominate
+xZoneAReview,BOOL,Read only,Review thermal zone A
+xZoneBReview,BOOL,Read only,Review thermal zone B
+xUnevenNote,BOOL,Read only,Qualitative imbalance
+xCirculationNote,BOOL,Read only,Review circulation fixture
+xNormalNote,BOOL,Read only,Both zones nominal
+xReady,BOOL,Read only,Ready for a new observation session
+xPrevStart,BOOL,Read only,Previous input history

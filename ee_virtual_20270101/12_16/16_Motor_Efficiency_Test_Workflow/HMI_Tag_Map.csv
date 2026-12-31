@@ -1,0 +1,24 @@
+Variable,IEC type,Access,Description
+xStart,BOOL,Fixture input,Start virtual observation session
+xStop,BOOL,Fixture input,Stop virtual session
+xReset,BOOL,Fixture input,Clear inactive fixture fault; reset session
+xValid,BOOL,Fixture input,Fixture data validated
+xFaultInject,BOOL,Fixture input,Synthetic fault flag
+xBaselineReady,BOOL,Fixture input,Fixture baseline dataset ready
+xCalibrationOK,BOOL,Fixture input,Fixture calibration-valid flag
+xSampleReady,BOOL,Fixture input,Fixture test sample ready
+xSamplePass,BOOL,Fixture input,Synthetic study pass label
+xSampleFail,BOOL,Fixture input,Synthetic study fail label
+xStartEdge,BOOL,Read only,Rising observation session request
+xConflict,BOOL,Read only,Conflicting sample classifications
+xFault,BOOL,Read only,Invalid or inconsistent fixture
+xLatched,BOOL,Read only,Latch fixture fault until valid reset
+xRun,BOOL,Read only,Session latch; stop/reset/fault dominate
+xSetupNote,BOOL,Read only,Baseline required
+xSampleEligible,BOOL,Read only,Ready sample for observation
+xReviewNote,BOOL,Read only,Calibration review required
+xAcceptedNote,BOOL,Read only,Accepted fictional data record
+xRejectedNote,BOOL,Read only,Rejected fictional data record
+xWaitingNote,BOOL,Read only,Waiting for test fixture sample
+xReady,BOOL,Read only,Ready for a new observation session
+xPrevStart,BOOL,Read only,Previous input history

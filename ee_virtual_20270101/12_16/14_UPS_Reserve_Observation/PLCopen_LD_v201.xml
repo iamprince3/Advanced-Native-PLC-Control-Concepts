@@ -1,0 +1,806 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="Original virtual educational models" productName="PLCopen XML" productVersion="2.01" creationDateTime="2027-01-01T00:00:00Z"/>
+  <contentHeader name="14_UPS_Reserve_Observation" version="1.0" language="en">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1"/>
+      </fbd>
+      <ld>
+        <scaling x="1" y="1"/>
+      </ld>
+      <sfc>
+        <scaling x="1" y="1"/>
+      </sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xValid">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFaultInject">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReserveLow">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReserveHigh">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xCriticalFixture">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xInputSourceOK">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xModuleAvailable">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStartEdge">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xConflict">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFault">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xLatched">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xRun">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReserveAttention">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xLoadPriorityNote">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xMaintenanceNote">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xContinuityRisk">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xNominalNote">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReady">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPrevStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <comment localId="1" width="650" height="25">
+              <position x="0" y="0"/>
+              <content>
+                <xhtml:xhtml>Rising observation session request</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="2">
+              <position x="0" y="30"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="3" negated="false" storage="none" edge="none">
+              <position x="90" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="2"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStart</variable>
+            </contact>
+            <contact localId="4" negated="true" storage="none" edge="none">
+              <position x="210" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="3"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPrevStart</variable>
+            </contact>
+            <coil localId="5" negated="false" storage="none">
+              <position x="1050" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="4"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStartEdge</variable>
+            </coil>
+            <rightPowerRail localId="6">
+              <position x="1170" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="5"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="7" width="650" height="25">
+              <position x="0" y="200"/>
+              <content>
+                <xhtml:xhtml>Contradictory reserve bands</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="8">
+              <position x="0" y="230"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="9" negated="false" storage="none" edge="none">
+              <position x="90" y="230"/>
+              <connectionPointIn>
+                <connection refLocalId="8"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReserveLow</variable>
+            </contact>
+            <contact localId="10" negated="false" storage="none" edge="none">
+              <position x="210" y="230"/>
+              <connectionPointIn>
+                <connection refLocalId="9"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReserveHigh</variable>
+            </contact>
+            <coil localId="11" negated="false" storage="none">
+              <position x="1050" y="230"/>
+              <connectionPointIn>
+                <connection refLocalId="10"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </coil>
+            <rightPowerRail localId="12">
+              <position x="1170" y="230"/>
+              <connectionPointIn>
+                <connection refLocalId="11"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="13" width="650" height="25">
+              <position x="0" y="400"/>
+              <content>
+                <xhtml:xhtml>Invalid or inconsistent fixture</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="14">
+              <position x="0" y="430"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="15" negated="true" storage="none" edge="none">
+              <position x="90" y="430"/>
+              <connectionPointIn>
+                <connection refLocalId="14"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xValid</variable>
+            </contact>
+            <contact localId="16" negated="false" storage="none" edge="none">
+              <position x="90" y="458"/>
+              <connectionPointIn>
+                <connection refLocalId="14"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultInject</variable>
+            </contact>
+            <contact localId="17" negated="false" storage="none" edge="none">
+              <position x="90" y="486"/>
+              <connectionPointIn>
+                <connection refLocalId="14"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </contact>
+            <coil localId="18" negated="false" storage="none">
+              <position x="1050" y="430"/>
+              <connectionPointIn>
+                <connection refLocalId="15"/>
+                <connection refLocalId="16"/>
+                <connection refLocalId="17"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault</variable>
+            </coil>
+            <rightPowerRail localId="19">
+              <position x="1170" y="430"/>
+              <connectionPointIn>
+                <connection refLocalId="18"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="20" width="650" height="25">
+              <position x="0" y="600"/>
+              <content>
+                <xhtml:xhtml>Latch fixture fault until valid reset</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="21">
+              <position x="0" y="630"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="22" negated="false" storage="none" edge="none">
+              <position x="90" y="630"/>
+              <connectionPointIn>
+                <connection refLocalId="21"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFault</variable>
+            </contact>
+            <contact localId="23" negated="false" storage="none" edge="none">
+              <position x="90" y="658"/>
+              <connectionPointIn>
+                <connection refLocalId="21"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </contact>
+            <contact localId="24" negated="true" storage="none" edge="none">
+              <position x="210" y="658"/>
+              <connectionPointIn>
+                <connection refLocalId="23"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="25" negated="false" storage="none">
+              <position x="1050" y="630"/>
+              <connectionPointIn>
+                <connection refLocalId="22"/>
+                <connection refLocalId="24"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </coil>
+            <rightPowerRail localId="26">
+              <position x="1170" y="630"/>
+              <connectionPointIn>
+                <connection refLocalId="25"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="27" width="650" height="25">
+              <position x="0" y="800"/>
+              <content>
+                <xhtml:xhtml>Session latch; stop/reset/fault dominate</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="28">
+              <position x="0" y="830"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="29" negated="false" storage="none" edge="none">
+              <position x="90" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="28"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStartEdge</variable>
+            </contact>
+            <contact localId="30" negated="true" storage="none" edge="none">
+              <position x="210" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="29"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="31" negated="true" storage="none" edge="none">
+              <position x="330" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="30"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="32" negated="true" storage="none" edge="none">
+              <position x="450" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="31"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </contact>
+            <contact localId="33" negated="false" storage="none" edge="none">
+              <position x="90" y="858"/>
+              <connectionPointIn>
+                <connection refLocalId="28"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="34" negated="true" storage="none" edge="none">
+              <position x="210" y="858"/>
+              <connectionPointIn>
+                <connection refLocalId="33"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="35" negated="true" storage="none" edge="none">
+              <position x="330" y="858"/>
+              <connectionPointIn>
+                <connection refLocalId="34"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="36" negated="true" storage="none" edge="none">
+              <position x="450" y="858"/>
+              <connectionPointIn>
+                <connection refLocalId="35"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </contact>
+            <coil localId="37" negated="false" storage="none">
+              <position x="1050" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="32"/>
+                <connection refLocalId="36"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </coil>
+            <rightPowerRail localId="38">
+              <position x="1170" y="830"/>
+              <connectionPointIn>
+                <connection refLocalId="37"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="39" width="650" height="25">
+              <position x="0" y="1000"/>
+              <content>
+                <xhtml:xhtml>Review reserve state</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="40">
+              <position x="0" y="1030"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="41" negated="false" storage="none" edge="none">
+              <position x="90" y="1030"/>
+              <connectionPointIn>
+                <connection refLocalId="40"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="42" negated="false" storage="none" edge="none">
+              <position x="210" y="1030"/>
+              <connectionPointIn>
+                <connection refLocalId="41"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReserveLow</variable>
+            </contact>
+            <coil localId="43" negated="false" storage="none">
+              <position x="1050" y="1030"/>
+              <connectionPointIn>
+                <connection refLocalId="42"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReserveAttention</variable>
+            </coil>
+            <rightPowerRail localId="44">
+              <position x="1170" y="1030"/>
+              <connectionPointIn>
+                <connection refLocalId="43"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="45" width="650" height="25">
+              <position x="0" y="1200"/>
+              <content>
+                <xhtml:xhtml>Priority review for fictional critical load</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="46">
+              <position x="0" y="1230"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="47" negated="false" storage="none" edge="none">
+              <position x="90" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="46"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="48" negated="false" storage="none" edge="none">
+              <position x="210" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="47"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReserveLow</variable>
+            </contact>
+            <contact localId="49" negated="false" storage="none" edge="none">
+              <position x="330" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="48"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xCriticalFixture</variable>
+            </contact>
+            <coil localId="50" negated="false" storage="none">
+              <position x="1050" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="49"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLoadPriorityNote</variable>
+            </coil>
+            <rightPowerRail localId="51">
+              <position x="1170" y="1230"/>
+              <connectionPointIn>
+                <connection refLocalId="50"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="52" width="650" height="25">
+              <position x="0" y="1400"/>
+              <content>
+                <xhtml:xhtml>Reserve module unavailable</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="53">
+              <position x="0" y="1430"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="54" negated="false" storage="none" edge="none">
+              <position x="90" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="53"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="55" negated="true" storage="none" edge="none">
+              <position x="210" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="54"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xModuleAvailable</variable>
+            </contact>
+            <coil localId="56" negated="false" storage="none">
+              <position x="1050" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="55"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xMaintenanceNote</variable>
+            </coil>
+            <rightPowerRail localId="57">
+              <position x="1170" y="1430"/>
+              <connectionPointIn>
+                <connection refLocalId="56"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="58" width="650" height="25">
+              <position x="0" y="1600"/>
+              <content>
+                <xhtml:xhtml>Continuity risk indication</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="59">
+              <position x="0" y="1630"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="60" negated="false" storage="none" edge="none">
+              <position x="90" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="59"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="61" negated="true" storage="none" edge="none">
+              <position x="210" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="60"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xInputSourceOK</variable>
+            </contact>
+            <contact localId="62" negated="false" storage="none" edge="none">
+              <position x="330" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="61"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReserveLow</variable>
+            </contact>
+            <contact localId="63" negated="false" storage="none" edge="none">
+              <position x="90" y="1658"/>
+              <connectionPointIn>
+                <connection refLocalId="59"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="64" negated="true" storage="none" edge="none">
+              <position x="210" y="1658"/>
+              <connectionPointIn>
+                <connection refLocalId="63"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xInputSourceOK</variable>
+            </contact>
+            <contact localId="65" negated="true" storage="none" edge="none">
+              <position x="330" y="1658"/>
+              <connectionPointIn>
+                <connection refLocalId="64"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xModuleAvailable</variable>
+            </contact>
+            <coil localId="66" negated="false" storage="none">
+              <position x="1050" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="62"/>
+                <connection refLocalId="65"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xContinuityRisk</variable>
+            </coil>
+            <rightPowerRail localId="67">
+              <position x="1170" y="1630"/>
+              <connectionPointIn>
+                <connection refLocalId="66"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="68" width="650" height="25">
+              <position x="0" y="1800"/>
+              <content>
+                <xhtml:xhtml>Normal observation</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="69">
+              <position x="0" y="1830"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="70" negated="false" storage="none" edge="none">
+              <position x="90" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="69"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="71" negated="false" storage="none" edge="none">
+              <position x="210" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="70"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xInputSourceOK</variable>
+            </contact>
+            <contact localId="72" negated="true" storage="none" edge="none">
+              <position x="330" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="71"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReserveLow</variable>
+            </contact>
+            <contact localId="73" negated="false" storage="none" edge="none">
+              <position x="450" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="72"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xModuleAvailable</variable>
+            </contact>
+            <coil localId="74" negated="false" storage="none">
+              <position x="1050" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="73"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xNominalNote</variable>
+            </coil>
+            <rightPowerRail localId="75">
+              <position x="1170" y="1830"/>
+              <connectionPointIn>
+                <connection refLocalId="74"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="76" width="650" height="25">
+              <position x="0" y="2000"/>
+              <content>
+                <xhtml:xhtml>Ready for a new observation session</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="77">
+              <position x="0" y="2030"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="78" negated="false" storage="none" edge="none">
+              <position x="90" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="77"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xValid</variable>
+            </contact>
+            <contact localId="79" negated="true" storage="none" edge="none">
+              <position x="210" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="78"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultInject</variable>
+            </contact>
+            <contact localId="80" negated="true" storage="none" edge="none">
+              <position x="330" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="79"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </contact>
+            <contact localId="81" negated="true" storage="none" edge="none">
+              <position x="450" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="80"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLatched</variable>
+            </contact>
+            <contact localId="82" negated="true" storage="none" edge="none">
+              <position x="570" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="81"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="83" negated="true" storage="none" edge="none">
+              <position x="690" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="82"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="84" negated="false" storage="none">
+              <position x="1050" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="83"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReady</variable>
+            </coil>
+            <rightPowerRail localId="85">
+              <position x="1170" y="2030"/>
+              <connectionPointIn>
+                <connection refLocalId="84"/>
+              </connectionPointIn>
+            </rightPowerRail>
+            <comment localId="86" width="650" height="25">
+              <position x="0" y="2200"/>
+              <content>
+                <xhtml:xhtml>Previous input history</xhtml:xhtml>
+              </content>
+            </comment>
+            <leftPowerRail localId="87">
+              <position x="0" y="2230"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <contact localId="88" negated="false" storage="none" edge="none">
+              <position x="90" y="2230"/>
+              <connectionPointIn>
+                <connection refLocalId="87"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStart</variable>
+            </contact>
+            <coil localId="89" negated="false" storage="none">
+              <position x="1050" y="2230"/>
+              <connectionPointIn>
+                <connection refLocalId="88"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPrevStart</variable>
+            </coil>
+            <rightPowerRail localId="90">
+              <position x="1170" y="2230"/>
+              <connectionPointIn>
+                <connection refLocalId="89"/>
+              </connectionPointIn>
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>PROGRAM PLC_PRG
+VAR
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xValid : BOOL;
+    xFaultInject : BOOL;
+    xReserveLow : BOOL;
+    xReserveHigh : BOOL;
+    xCriticalFixture : BOOL;
+    xInputSourceOK : BOOL;
+    xModuleAvailable : BOOL;
+    xStartEdge : BOOL;
+    xConflict : BOOL;
+    xFault : BOOL;
+    xLatched : BOOL;
+    xRun : BOOL;
+    xReserveAttention : BOOL;
+    xLoadPriorityNote : BOOL;
+    xMaintenanceNote : BOOL;
+    xContinuityRisk : BOOL;
+    xNominalNote : BOOL;
+    xReady : BOOL;
+    xPrevStart : BOOL;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations/>
+  </instances>
+</project>

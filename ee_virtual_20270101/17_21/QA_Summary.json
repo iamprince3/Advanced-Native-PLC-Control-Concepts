@@ -1,0 +1,47 @@
+[
+  {
+    "project": "06_CHILLWATER",
+    "networks": 24,
+    "scans": 3020,
+    "comparisons": 33220,
+    "xsd": "PASS",
+    "native": "NOT RUN",
+    "output": "PASS"
+  },
+  {
+    "project": "07_CLARIFIER",
+    "networks": 25,
+    "scans": 3020,
+    "comparisons": 36240,
+    "xsd": "PASS",
+    "native": "NOT RUN",
+    "output": "PASS"
+  },
+  {
+    "project": "08_REJECTTRACE",
+    "networks": 25,
+    "scans": 3020,
+    "comparisons": 36240,
+    "xsd": "PASS",
+    "native": "NOT RUN",
+    "output": "PASS"
+  },
+  {
+    "project": "09_LEAKREVIEW",
+    "networks": 25,
+    "scans": 3020,
+    "comparisons": 36240,
+    "xsd": "PASS",
+    "native": "NOT RUN",
+    "output": "PASS"
+  },
+  {
+    "project": "10_BACKWASH",
+    "networks": 25,
+    "scans": 3020,
+    "comparisons": 36240,
+    "xsd": "PASS",
+    "native": "NOT RUN",
+    "output": "PASS"
+  }
+]

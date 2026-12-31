@@ -1,0 +1,12 @@
+{
+  "native_Codesys": "NOT RUN",
+  "schema": "PLCopen 2.01 XSD PASS",
+  "networks": 12,
+  "connection_references": 64,
+  "directed_cases": 17,
+  "random_scans": 6000,
+  "comparison_assertions": 72232,
+  "invariant_assertions": 11861,
+  "planned_hmi_bindings": 25,
+  "hmi_layout": "1280x800 plan bounds/overlap PASS; native HMI NOT BUILT"
+}

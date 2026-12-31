@@ -1,0 +1,189 @@
+[
+  {
+    "network": 1,
+    "coil": "xStartEdge",
+    "title": "Rising edge of virtual Start",
+    "branches": [
+      [
+        "xStart",
+        "!xPreviousStart"
+      ]
+    ]
+  },
+  {
+    "network": 2,
+    "coil": "xSolarEligible",
+    "title": "Solar model available with fictional reserve",
+    "branches": [
+      [
+        "xSolarAvailable",
+        "xReserveOK"
+      ]
+    ]
+  },
+  {
+    "network": 3,
+    "coil": "xConflict",
+    "title": "Incompatible occupancy reports",
+    "branches": [
+      [
+        "xSolarReported",
+        "xGridReported"
+      ],
+      [
+        "xOtherSourceReported"
+      ]
+    ]
+  },
+  {
+    "network": 4,
+    "coil": "xFaultNow",
+    "title": "Fault on invalid or incompatible fixture",
+    "branches": [
+      [
+        "!xInputValid"
+      ],
+      [
+        "xFixtureFault"
+      ],
+      [
+        "xConflict"
+      ]
+    ]
+  },
+  {
+    "network": 5,
+    "coil": "xFaultLatch",
+    "title": "Latched virtual diagnostic",
+    "branches": [
+      [
+        "xFaultNow"
+      ],
+      [
+        "xFaultLatch",
+        "!xReset"
+      ]
+    ]
+  },
+  {
+    "network": 6,
+    "coil": "xRun",
+    "title": "Active virtual session; Stop/Reset/fault dominate",
+    "branches": [
+      [
+        "xStartEdge",
+        "!xStop",
+        "!xReset",
+        "!xFaultLatch"
+      ],
+      [
+        "xRun",
+        "!xStop",
+        "!xReset",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 7,
+    "coil": "xChooseSolar",
+    "title": "Preference or unavailable grid; no physical transfer",
+    "branches": [
+      [
+        "xSolarEligible",
+        "xPreferSolar"
+      ],
+      [
+        "xSolarEligible",
+        "!xGridAvailable"
+      ]
+    ]
+  },
+  {
+    "network": 8,
+    "coil": "xSolarToken",
+    "title": "Exclusive allocation token without grid occupancy",
+    "branches": [
+      [
+        "xRun",
+        "xChooseSolar",
+        "!xGridReported",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 9,
+    "coil": "xGridToken",
+    "title": "Exclusive allocation token without solar occupancy",
+    "branches": [
+      [
+        "xRun",
+        "!xChooseSolar",
+        "xGridAvailable",
+        "!xSolarReported",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 10,
+    "coil": "xAwaiting",
+    "title": "Waiting for eligible compatible source",
+    "branches": [
+      [
+        "xRun",
+        "!xSolarToken",
+        "!xGridToken"
+      ]
+    ]
+  },
+  {
+    "network": 11,
+    "coil": "xFeedbackNote",
+    "title": "Display predicted vs fixture occupancy disagreement",
+    "branches": [
+      [
+        "xSolarToken",
+        "!xSolarReported"
+      ],
+      [
+        "!xSolarToken",
+        "xSolarReported"
+      ],
+      [
+        "xGridToken",
+        "!xGridReported"
+      ],
+      [
+        "!xGridToken",
+        "xGridReported"
+      ]
+    ]
+  },
+  {
+    "network": 12,
+    "coil": "xReadyToStart",
+    "title": "Virtual session available",
+    "branches": [
+      [
+        "xInputValid",
+        "!xFixtureFault",
+        "!xConflict",
+        "!xFaultLatch",
+        "!xStop",
+        "!xReset"
+      ]
+    ]
+  },
+  {
+    "network": 13,
+    "coil": "xPreviousStart",
+    "title": "Store Start sample for next scan",
+    "branches": [
+      [
+        "xStart"
+      ]
+    ]
+  }
+]

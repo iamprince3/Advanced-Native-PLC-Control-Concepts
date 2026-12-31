@@ -1,0 +1,23 @@
+Case,Description,Virtual changes,Expected flags,Result
+1,cold restart,{},"{""xPermit"": false, ""xFaultLatched"": true}",PASS
+2,valid sensor; latch remains,"{""xSensorOK"": true}","{""xFaultLatched"": true}",PASS
+3,unacknowledged reset rejected,"{""xReset"": true}","{""xFaultLatched"": true}",PASS
+4,ack and release reset,"{""xReset"": false, ""xAck"": true}","{""xAcked"": true}",PASS
+5,new reset clears stopped latch,"{""xAck"": false, ""xReset"": true}","{""xFaultLatched"": false, ""xAcked"": false}",PASS
+6,release reset and enable,"{""xReset"": false, ""xEnable"": true}","{""xPermit"": true}",PASS
+7,raise pulse,"{""xVLowSim"": true, ""xStepRequest"": true}","{""xRaise"": true, ""xLower"": false}",PASS
+8,held strobe no repeat,{},"{""xNeutral"": true}",PASS
+9,release strobe,"{""xStepRequest"": false}","{""xNeutral"": true}",PASS
+10,upper limit blocks raise,"{""xStepRequest"": true, ""xAtUpperSim"": true}","{""xNeutral"": true}",PASS
+11,release and change demand,"{""xStepRequest"": false, ""xVLowSim"": false, ""xVHighSim"": true, ""xAtUpperSim"": false}","{""xNeutral"": true}",PASS
+12,lower pulse,"{""xStepRequest"": true}","{""xLower"": true, ""xRaise"": false}",PASS
+13,release strobe,"{""xStepRequest"": false}","{""xNeutral"": true}",PASS
+14,busy inhibits,"{""xStepRequest"": true, ""xBusySim"": true}","{""xNeutral"": true}",PASS
+15,contradictory voltage faults,"{""xVLowSim"": true}","{""xFaultLatched"": true, ""xNeutral"": true}",PASS
+16,clear conflict while enabled,"{""xVLowSim"": false, ""xAck"": true}","{""xAcked"": true, ""xNeutral"": true}",PASS
+17,reset while enabled rejected,"{""xAck"": false, ""xReset"": true}","{""xFaultLatched"": true}",PASS
+18,disable with reset held,"{""xEnable"": false}","{""xFaultLatched"": true}",PASS
+19,release held reset,"{""xReset"": false}","{""xFaultLatched"": true}",PASS
+20,fresh disabled reset,"{""xReset"": true}","{""xFaultLatched"": false}",PASS
+21,stop overrides enable,"{""xEnable"": true, ""xReset"": false, ""xStop"": true}","{""xPermit"": false}",PASS
+22,synthetic emergency stop,"{""xStop"": false, ""xEStopSim"": true}","{""xFaultLatched"": true, ""xPermit"": false}",PASS

@@ -1,0 +1,26 @@
+tag,type,initial,scope,meaning,widget proposal
+PLC_PRG.xStart,BOOL,FALSE,Virtual fixture input,Momentary virtual START request; rising edge accepted only when eligible,toggle/momentary
+PLC_PRG.xStop,BOOL,FALSE,Virtual fixture input,"Virtual STOP; priority, never tied to equipment",toggle/momentary
+PLC_PRG.xReset,BOOL,FALSE,Virtual fixture input,Virtual diagnostic RESET; active fault cannot be cleared,toggle/momentary
+PLC_PRG.xInputValid,BOOL,FALSE,Virtual fixture input,Fixture data validity; false blocks the model,toggle
+PLC_PRG.xFixtureFault,BOOL,FALSE,Virtual fixture input,Synthetic diagnostic fault injection,toggle
+PLC_PRG.xRefAvailable,BOOL,FALSE,Virtual fixture input,Reference model availability,toggle
+PLC_PRG.xPeerAvailable,BOOL,FALSE,Virtual fixture input,Peer model availability,toggle
+PLC_PRG.xPairRequest,BOOL,FALSE,Virtual fixture input,Request to show co-allocation in the virtual model,toggle
+PLC_PRG.xReferenceValid,BOOL,FALSE,Virtual fixture input,Reference agreement fixture validity,toggle
+PLC_PRG.xPeerValid,BOOL,FALSE,Virtual fixture input,Peer agreement fixture validity,toggle
+PLC_PRG.xAgreement,BOOL,FALSE,Virtual fixture input,External fictional agreement flag; no phase/frequency thresholds,toggle
+PLC_PRG.xReferenceReported,BOOL,FALSE,Virtual fixture input,Reference virtual occupancy feedback,toggle
+PLC_PRG.xPeerReported,BOOL,FALSE,Virtual fixture input,Peer virtual occupancy feedback,toggle
+PLC_PRG.xStartEdge,BOOL,FALSE,Read-only internal signal,Rising edge of virtual Start,status lamp
+PLC_PRG.xValidated,BOOL,FALSE,Read-only internal signal,All abstract pair-agreement flags valid,status lamp
+PLC_PRG.xConflict,BOOL,FALSE,Read-only internal signal,Peer reported without all virtual conditions,status lamp
+PLC_PRG.xFaultNow,BOOL,FALSE,Read-only internal signal,Invalid fixture or inconsistent peer report,status lamp
+PLC_PRG.xFaultLatch,BOOL,FALSE,Read-only internal signal,Persist fault until explicit clear reset,status lamp
+PLC_PRG.xRun,BOOL,FALSE,Read-only internal signal,Run latch with Stop/Reset/fault dominance,status lamp
+PLC_PRG.xReferenceToken,BOOL,FALSE,Read-only internal signal,Reference viewing token only during valid session,status lamp
+PLC_PRG.xPairToken,BOOL,FALSE,Read-only internal signal,Co-allocation visualization gated by abstract agreement,status lamp
+PLC_PRG.xWaitingPair,BOOL,FALSE,Read-only internal signal,Waiting for abstract co-allocation conditions,status lamp
+PLC_PRG.xFeedbackNote,BOOL,FALSE,Read-only internal signal,Display reported peer vs co-allocation mismatch,status lamp
+PLC_PRG.xReadyToStart,BOOL,FALSE,Read-only internal signal,Virtual session available,status lamp
+PLC_PRG.xPreviousStart,BOOL,FALSE,Read-only internal signal,Store Start sample for next scan,status lamp

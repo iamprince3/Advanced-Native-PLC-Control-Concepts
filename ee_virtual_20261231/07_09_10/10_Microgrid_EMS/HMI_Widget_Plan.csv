@@ -1,0 +1,23 @@
+binding,role,x,y,width,height
+PLC_PRG.Start_PB,simulation input,24,94,420,33
+PLC_PRG.Stop_PB,simulation input,24,134,420,33
+PLC_PRG.Reset_PB,simulation input,24,174,420,33
+PLC_PRG.Sim_DataValid,simulation input,24,214,420,33
+PLC_PRG.Sim_EStop_OK,simulation input,24,254,420,33
+PLC_PRG.Sim_PV_Available,simulation input,24,294,420,33
+PLC_PRG.Sim_Grid_Available,simulation input,24,334,420,33
+PLC_PRG.Sim_Battery_Available,simulation input,24,374,420,33
+PLC_PRG.Sim_SOC_OK,simulation input,24,414,420,33
+PLC_PRG.Demand_Critical,simulation input,24,454,420,33
+PLC_PRG.Demand_Optional,simulation input,24,494,420,33
+PLC_PRG.Q_PV,read-only status,474,94,420,33
+PLC_PRG.Q_Grid,read-only status,474,134,420,33
+PLC_PRG.Q_Battery,read-only status,474,174,420,33
+PLC_PRG.Critical_Served,read-only status,474,214,420,33
+PLC_PRG.Optional_Served,read-only status,474,254,420,33
+PLC_PRG.Critical_Unmet,read-only status,474,294,420,33
+PLC_PRG.Optional_Unmet,read-only status,474,334,420,33
+PLC_PRG.Balance_OK,read-only status,474,374,420,33
+PLC_PRG.Demand_Alarm,read-only status,474,414,420,33
+PLC_PRG.Fault,read-only status,474,454,420,33
+PLC_PRG.Ready,read-only status,474,494,420,33

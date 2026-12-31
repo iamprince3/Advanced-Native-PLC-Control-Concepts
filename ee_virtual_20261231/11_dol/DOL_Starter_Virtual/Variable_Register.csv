@@ -1,0 +1,41 @@
+Symbol,IEC type,Initial value,Access,Meaning,Native binding
+xStartCmd,BOOL,FALSE,HMI input,Momentary virtual START,PRG_DOL.xStartCmd
+xStopCmd,BOOL,FALSE,HMI input,"Momentary virtual STOP, TRUE request",PRG_DOL.xStopCmd
+xResetCmd,BOOL,FALSE,HMI input,"Momentary RESET, rising edge",PRG_DOL.xResetCmd
+xAckCmd,BOOL,FALSE,HMI input,"Momentary ACK, rising edge",PRG_DOL.xAckCmd
+xPowerOK,BOOL,FALSE,HMI input,"Virtual power permissive, default inhibited",PRG_DOL.xPowerOK
+xEStopOK,BOOL,TRUE,HMI input,Virtual emergency-stop permissive; TRUE healthy,PRG_DOL.xEStopOK
+xThermalOK,BOOL,TRUE,HMI input,Virtual overload permissive; TRUE healthy,PRG_DOL.xThermalOK
+xSimNoPickup,BOOL,FALSE,HMI input,Inject contactor fails to pick/drop feedback,PRG_DOL.xSimNoPickup
+xSimWeld,BOOL,FALSE,HMI input,Inject contact feedback stuck closed,PRG_DOL.xSimWeld
+xStartEdge,BOOL,FALSE,PLC output/state,Rising edge; first scan cannot start because armed is FALSE.,PRG_DOL.xStartEdge
+xAckEdge,BOOL,FALSE,PLC output/state,Momentary rising ACK.,PRG_DOL.xAckEdge
+xResetEdge,BOOL,FALSE,PLC output/state,Momentary rising RESET.,PRG_DOL.xResetEdge
+xPermit,BOOL,FALSE,PLC output/state,All three virtual permissives must remain healthy.,PRG_DOL.xPermit
+xPickupModelQ,BOOL,FALSE,PLC output/state,Model closes feedback after 100 ms; xCmd is previous scan at this network.,PRG_DOL.xPickupModelQ
+xFeedback,BOOL,FALSE,PLC output/state,Weld injection holds feedback closed even when command is FALSE; training only.,PRG_DOL.xFeedback
+xPickupTimeout,BOOL,FALSE,PLC output/state,"Command present, no feedback for 500 ms.",PRG_DOL.xPickupTimeout
+xWeldTimeout,BOOL,FALSE,PLC output/state,"Command absent, feedback remains closed for 300 ms.",PRG_DOL.xWeldTimeout
+xFaultDemand,BOOL,FALSE,PLC output/state,Any live fault overrides reset/start.,PRG_DOL.xFaultDemand
+xNewFault,BOOL,FALSE,PLC output/state,A newly latched cause invalidates previous ACK.,PRG_DOL.xNewFault
+xResetAccepted,BOOL,FALSE,PLC output/state,"Prior ACK, all healthy, command and feedback open, start/stop released.",PRG_DOL.xResetAccepted
+xTripEStop,BOOL,FALSE,PLC output/state,Latch cause until deliberate accepted reset.,PRG_DOL.xTripEStop
+xTripThermal,BOOL,FALSE,PLC output/state,Latch thermal cause until accepted reset.,PRG_DOL.xTripThermal
+xTripPickup,BOOL,FALSE,PLC output/state,Latch pickup timeout.,PRG_DOL.xTripPickup
+xTripWeld,BOOL,FALSE,PLC output/state,Latch dropout timeout.,PRG_DOL.xTripWeld
+xFaultLatch,BOOL,FALSE,PLC output/state,Fault memory; live fault prevents reset.,PRG_DOL.xFaultLatch
+xAckLatch,BOOL,FALSE,PLC output/state,ACK does not clear fault; any new cause invalidates acknowledgement.,PRG_DOL.xAckLatch
+xStartPulse,BOOL,FALSE,PLC output/state,Requires prior released-start healthy scan; no restart from held Start or closed feedback.,PRG_DOL.xStartPulse
+xRunLatch,BOOL,FALSE,PLC output/state,"Parallel seal-in branches; STOP, permissive loss, fault and RESET dominate.",PRG_DOL.xRunLatch
+xCmd,BOOL,FALSE,PLC output/state,"Single ordinary BOOL coil, not physical I/O.",PRG_DOL.xCmd
+xStartArmed,BOOL,FALSE,PLC output/state,Rearm only with released Start in a healthy scan; non-retentive cold reset.,PRG_DOL.xStartArmed
+xReady,BOOL,FALSE,PLC output/state,Ready only on open feedback and no active command.,PRG_DOL.xReady
+xRunning,BOOL,FALSE,PLC output/state,"Actual logical feedback confirmation, not command alone.",PRG_DOL.xRunning
+xAwaitFeedback,BOOL,FALSE,PLC output/state,"Command on, feedback pending.",PRG_DOL.xAwaitFeedback
+xAlarmUnacked,BOOL,FALSE,PLC output/state,Acknowledgement silences alert only.,PRG_DOL.xAlarmUnacked
+xPrevStart,BOOL,FALSE,PLC output/state,Update edge memory after decision networks.,PRG_DOL.xPrevStart
+xPrevReset,BOOL,FALSE,PLC output/state,Update edge memory after decision networks.,PRG_DOL.xPrevReset
+xPrevAck,BOOL,FALSE,PLC output/state,Update edge memory after decision networks.,PRG_DOL.xPrevAck
+tSimPickup,TON,,Standard FB instance,Model closes feedback after 100 ms; xCmd is previous scan at this network.,PRG_DOL.tSimPickup
+tPickupFault,TON,,Standard FB instance,"Command present, no feedback for 500 ms.",PRG_DOL.tPickupFault
+tDropFault,TON,,Standard FB instance,"Command absent, feedback remains closed for 300 ms.",PRG_DOL.tDropFault

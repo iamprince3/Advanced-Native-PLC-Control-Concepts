@@ -1,0 +1,33 @@
+{
+  "directed_scenarios": 19,
+  "randomized_scans": 12000,
+  "total_virtual_scans": 13013,
+  "graph_reference_comparisons_and_invariants": 429429,
+  "directed_assertions": 73,
+  "star_off_ms": 3020,
+  "delta_on_ms": 3320,
+  "deadtime_ms": 300,
+  "native_codesys": "NOT RUN",
+  "cases": [
+    "Boot anti-restart",
+    "Normal star-to-delta: star off 3020ms, delta on 3320ms, dead interval 300ms",
+    "Stop in star and anti-restart",
+    "Stop in dead and anti-restart",
+    "Stop in delta and anti-restart",
+    "Protection EStop_OK and reset/anti-restart",
+    "Protection Overload_OK and reset/anti-restart",
+    "Protection Overcurrent_OK and reset/anti-restart",
+    "Protection PhasePresence_OK and reset/anti-restart",
+    "Protection PhaseSequence_OK and reset/anti-restart",
+    "Main missing contact feedback",
+    "Star missing contact feedback",
+    "Delta missing contact feedback",
+    "Main welded feedback with command off",
+    "Star welded feedback with command off",
+    "Delta welded feedback with command off",
+    "Star welded through transfer",
+    "Both feedbacks true",
+    "Reset while active stops",
+    "12,000 deterministic randomized virtual scans, interlock invariants each scan"
+  ]
+}

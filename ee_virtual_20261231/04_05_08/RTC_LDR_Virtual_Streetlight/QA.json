@@ -1,0 +1,10 @@
+{
+  "project": "RTC_LDR_Virtual_Streetlight",
+  "xml_schema": "PLCopen TC6 v2.01 PASS",
+  "directed_scans": 18,
+  "seeded_random_scans": 3000,
+  "coil_comparisons": 45270,
+  "result": "PASS",
+  "native_codesys_import_build_gui": "NOT RUN",
+  "hardware": "NOT RUN"
+}

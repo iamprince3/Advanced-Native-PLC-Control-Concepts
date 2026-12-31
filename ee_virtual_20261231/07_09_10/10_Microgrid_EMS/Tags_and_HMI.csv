@@ -1,0 +1,31 @@
+tag,type,default,role,access,binding,widget
+Start_PB,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Start_PB,Momentary pushbutton
+Stop_PB,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Stop_PB,Momentary pushbutton
+Reset_PB,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Reset_PB,Momentary pushbutton
+Sim_DataValid,BOOL,TRUE,Simulation input,R/W simulation only,PLC_PRG.Sim_DataValid,Toggle switch
+Sim_EStop_OK,BOOL,TRUE,Simulation input,R/W simulation only,PLC_PRG.Sim_EStop_OK,Toggle switch
+Sim_PV_Available,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_PV_Available,Toggle switch
+Sim_Grid_Available,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_Grid_Available,Toggle switch
+Sim_Battery_Available,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_Battery_Available,Toggle switch
+Sim_SOC_OK,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_SOC_OK,Toggle switch
+Demand_Critical,BOOL,TRUE,Simulation input,R/W simulation only,PLC_PRG.Demand_Critical,Toggle switch
+Demand_Optional,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Demand_Optional,Toggle switch
+Trip,BOOL,FALSE,Internal state,Read only,PLC_PRG.Trip,None
+Reset_OK,BOOL,FALSE,Internal state,Read only,PLC_PRG.Reset_OK,None
+Fault,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Fault,Status lamp
+Permit,BOOL,FALSE,Internal state,Read only,PLC_PRG.Permit,None
+Start_Accepted,BOOL,FALSE,Internal state,Read only,PLC_PRG.Start_Accepted,None
+Run,BOOL,FALSE,Internal state,Read only,PLC_PRG.Run,None
+Start_Armed,BOOL,FALSE,Internal state,Read only,PLC_PRG.Start_Armed,None
+Q_PV,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Q_PV,Status lamp
+Need_Support,BOOL,FALSE,Internal state,Read only,PLC_PRG.Need_Support,None
+Q_Grid,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Q_Grid,Status lamp
+Q_Battery,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Q_Battery,Status lamp
+Support,BOOL,FALSE,Internal state,Read only,PLC_PRG.Support,None
+Critical_Served,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Critical_Served,Status lamp
+Optional_Served,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Optional_Served,Status lamp
+Critical_Unmet,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Critical_Unmet,Status lamp
+Optional_Unmet,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Optional_Unmet,Status lamp
+Balance_OK,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Balance_OK,Status lamp
+Demand_Alarm,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Demand_Alarm,Status lamp
+Ready,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Ready,Status lamp

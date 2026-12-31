@@ -1,0 +1,26 @@
+symbol,label,iec_type,widget,access,behavior,x,y,w,h
+PRG_DOL.xStartCmd,START,BOOL,button,write virtual input only,press TRUE; release FALSE,40,94,276,56
+PRG_DOL.xStopCmd,STOP,BOOL,button,write virtual input only,press TRUE; release FALSE,340,94,276,56
+PRG_DOL.xAckCmd,ACKNOWLEDGE,BOOL,button,write virtual input only,press TRUE; release FALSE,640,94,276,56
+PRG_DOL.xResetCmd,RESET,BOOL,button,write virtual input only,press TRUE; release FALSE,40,176,276,56
+PRG_DOL.xPowerOK,Virtual supply available,BOOL,toggle,write virtual input only,toggle virtual fixture value,340,176,276,56
+PRG_DOL.xEStopOK,Virtual E-stop healthy,BOOL,toggle,write virtual input only,toggle virtual fixture value,640,176,276,56
+PRG_DOL.xThermalOK,Virtual thermal healthy,BOOL,toggle,write virtual input only,toggle virtual fixture value,40,258,276,56
+PRG_DOL.xSimNoPickup,Inject no pickup,BOOL,toggle,write virtual input only,toggle virtual fixture value,340,258,276,56
+PRG_DOL.xSimWeld,Inject closed-feedback fault,BOOL,toggle,write virtual input only,toggle virtual fixture value,640,258,276,56
+PRG_DOL.xPermit,Permissives OK,BOOL,status lamp + label,read only,Display current PLC state; never force,40,360,276,45
+PRG_DOL.xReady,Ready; Start released,BOOL,status lamp + label,read only,Display current PLC state; never force,340,360,276,45
+PRG_DOL.xCmd,Contactor command (virtual),BOOL,status lamp + label,read only,Display current PLC state; never force,640,360,276,45
+PRG_DOL.xFeedback,Auxiliary feedback (virtual),BOOL,status lamp + label,read only,Display current PLC state; never force,40,416,276,45
+PRG_DOL.xRunning,Running confirmed,BOOL,status lamp + label,read only,Display current PLC state; never force,340,416,276,45
+PRG_DOL.xAwaitFeedback,Awaiting pickup,BOOL,status lamp + label,read only,Display current PLC state; never force,640,416,276,45
+PRG_DOL.xFaultLatch,Fault latched,BOOL,status lamp + label,read only,Display current PLC state; never force,40,472,276,45
+PRG_DOL.xAlarmUnacked,Unacknowledged alarm,BOOL,status lamp + label,read only,Display current PLC state; never force,340,472,276,45
+PRG_DOL.xAckLatch,Acknowledged,BOOL,status lamp + label,read only,Display current PLC state; never force,640,472,276,45
+PRG_DOL.xTripEStop,E-stop cause,BOOL,status lamp + label,read only,Display current PLC state; never force,40,528,276,45
+PRG_DOL.xTripThermal,Thermal cause,BOOL,status lamp + label,read only,Display current PLC state; never force,340,528,276,45
+PRG_DOL.xTripPickup,Pickup timeout cause,BOOL,status lamp + label,read only,Display current PLC state; never force,640,528,276,45
+PRG_DOL.xTripWeld,Weld/dropout timeout cause,BOOL,status lamp + label,read only,Display current PLC state; never force,40,584,276,45
+PRG_DOL.tSimPickup.ET,Model pickup ET,TIME,time text,read only,Standard TON elapsed time,40,650,276,42
+PRG_DOL.tPickupFault.ET,Pickup watchdog ET,TIME,time text,read only,Standard TON elapsed time,340,650,276,42
+PRG_DOL.tDropFault.ET,Dropout watchdog ET,TIME,time text,read only,Standard TON elapsed time,640,650,276,42

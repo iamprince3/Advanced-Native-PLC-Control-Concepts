@@ -1,0 +1,167 @@
+[
+  {
+    "network": 1,
+    "coil": "xStartEdge",
+    "title": "Rising edge of virtual Start",
+    "branches": [
+      [
+        "xStart",
+        "!xPreviousStart"
+      ]
+    ]
+  },
+  {
+    "network": 2,
+    "coil": "xValidated",
+    "title": "All abstract pair-agreement flags valid",
+    "branches": [
+      [
+        "xInputValid",
+        "xRefAvailable",
+        "xPeerAvailable",
+        "xReferenceValid",
+        "xPeerValid",
+        "xAgreement",
+        "xPairRequest",
+        "xReferenceReported"
+      ]
+    ]
+  },
+  {
+    "network": 3,
+    "coil": "xConflict",
+    "title": "Peer reported without all virtual conditions",
+    "branches": [
+      [
+        "xPeerReported",
+        "!xValidated"
+      ]
+    ]
+  },
+  {
+    "network": 4,
+    "coil": "xFaultNow",
+    "title": "Invalid fixture or inconsistent peer report",
+    "branches": [
+      [
+        "!xInputValid"
+      ],
+      [
+        "xFixtureFault"
+      ],
+      [
+        "xConflict"
+      ]
+    ]
+  },
+  {
+    "network": 5,
+    "coil": "xFaultLatch",
+    "title": "Persist fault until explicit clear reset",
+    "branches": [
+      [
+        "xFaultNow"
+      ],
+      [
+        "xFaultLatch",
+        "!xReset"
+      ]
+    ]
+  },
+  {
+    "network": 6,
+    "coil": "xRun",
+    "title": "Run latch with Stop/Reset/fault dominance",
+    "branches": [
+      [
+        "xStartEdge",
+        "!xStop",
+        "!xReset",
+        "!xFaultLatch"
+      ],
+      [
+        "xRun",
+        "!xStop",
+        "!xReset",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 7,
+    "coil": "xReferenceToken",
+    "title": "Reference viewing token only during valid session",
+    "branches": [
+      [
+        "xRun",
+        "xRefAvailable",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 8,
+    "coil": "xPairToken",
+    "title": "Co-allocation visualization gated by abstract agreement",
+    "branches": [
+      [
+        "xRun",
+        "xReferenceToken",
+        "xValidated",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 9,
+    "coil": "xWaitingPair",
+    "title": "Waiting for abstract co-allocation conditions",
+    "branches": [
+      [
+        "xRun",
+        "xPairRequest",
+        "!xPairToken"
+      ]
+    ]
+  },
+  {
+    "network": 10,
+    "coil": "xFeedbackNote",
+    "title": "Display reported peer vs co-allocation mismatch",
+    "branches": [
+      [
+        "xPairToken",
+        "!xPeerReported"
+      ],
+      [
+        "!xPairToken",
+        "xPeerReported"
+      ]
+    ]
+  },
+  {
+    "network": 11,
+    "coil": "xReadyToStart",
+    "title": "Virtual session available",
+    "branches": [
+      [
+        "xInputValid",
+        "!xFixtureFault",
+        "!xConflict",
+        "!xFaultLatch",
+        "!xStop",
+        "!xReset"
+      ]
+    ]
+  },
+  {
+    "network": 12,
+    "coil": "xPreviousStart",
+    "title": "Store Start sample for next scan",
+    "branches": [
+      [
+        "xStart"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,18 @@
+case,expected_subset,native_status
+initial idle,"{""xFaultLatch"": false, ""xRun"": false}",NOT RUN
+start rising,"{""xRun"": true}",NOT RUN
+start held,"{""xRun"": true, ""xStartEdge"": false}",NOT RUN
+stop dominates held start,"{""xRun"": false}",NOT RUN
+no restart on held start,"{""xRun"": false}",NOT RUN
+start released,"{""xRun"": false}",NOT RUN
+start again,"{""xRun"": true}",NOT RUN
+reference-only,"{""xPairToken"": false, ""xReferenceToken"": true}",NOT RUN
+pair token eligible abstractly,"{""xPairToken"": true}",NOT RUN
+"agreement removed, peer not reported","{""xPairToken"": false, ""xWaitingPair"": true}",NOT RUN
+unexpected peer report causes fault,"{""xFaultLatch"": true, ""xPairToken"": false, ""xReferenceToken"": false, ""xRun"": false}",NOT RUN
+active fault survives reset,"{""xFaultLatch"": true, ""xRun"": false}",NOT RUN
+clear without reset retains latch,"{""xFaultLatch"": true}",NOT RUN
+clear plus reset,"{""xFaultLatch"": false, ""xRun"": false}",NOT RUN
+fresh restart,"{""xRun"": true}",NOT RUN
+invalid data while running,"{""xFaultLatch"": true, ""xRun"": false}",NOT RUN
+cold restart,"{""xRun"": false, ""xFaultLatch"": false}",NOT RUN

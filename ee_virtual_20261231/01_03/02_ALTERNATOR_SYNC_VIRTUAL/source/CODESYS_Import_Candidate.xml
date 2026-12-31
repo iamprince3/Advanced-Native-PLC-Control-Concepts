@@ -1,0 +1,884 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0200" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <fileHeader companyName="Independent virtual engineering study" productName="PLCopen XML source candidate" productVersion="1.0" creationDateTime="2026-12-31T00:00:00Z"/>
+  <contentHeader name="02_ALTERNATOR_SYNC_VIRTUAL" version="1.0" language="en">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1"/>
+      </fbd>
+      <ld>
+        <scaling x="1" y="1"/>
+      </ld>
+      <sfc>
+        <scaling x="1" y="1"/>
+      </sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xInputValid">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFixtureFault">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xRefAvailable">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPeerAvailable">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPairRequest">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReferenceValid">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPeerValid">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xAgreement">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReferenceReported">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPeerReported">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xStartEdge">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xValidated">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xConflict">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFaultNow">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFaultLatch">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xRun">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReferenceToken">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPairToken">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xWaitingPair">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xFeedbackNote">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xReadyToStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+            <variable name="xPreviousStart">
+              <type>
+                <BOOL/>
+              </type>
+            </variable>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <leftPowerRail localId="0">
+              <position x="0" y="0"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <comment localId="1" width="0" height="0">
+              <position x="0" y="180"/>
+              <content>
+                <xhtml:xhtml>Rising edge of virtual Start</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="2">
+              <position x="0" y="180"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 1: Rising edge of virtual Start</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="3" negated="false" storage="none" edge="none">
+              <position x="90" y="220"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStart</variable>
+            </contact>
+            <contact localId="4" negated="true" storage="none" edge="none">
+              <position x="200" y="220"/>
+              <connectionPointIn>
+                <connection refLocalId="3"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPreviousStart</variable>
+            </contact>
+            <coil localId="5" negated="false" storage="none">
+              <position x="1000" y="220"/>
+              <connectionPointIn>
+                <connection refLocalId="4"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStartEdge</variable>
+            </coil>
+            <comment localId="6" width="0" height="0">
+              <position x="0" y="360"/>
+              <content>
+                <xhtml:xhtml>All abstract pair-agreement flags valid</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="7">
+              <position x="0" y="360"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 2: All abstract pair-agreement flags valid</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="8" negated="false" storage="none" edge="none">
+              <position x="90" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xInputValid</variable>
+            </contact>
+            <contact localId="9" negated="false" storage="none" edge="none">
+              <position x="200" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="8"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRefAvailable</variable>
+            </contact>
+            <contact localId="10" negated="false" storage="none" edge="none">
+              <position x="310" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="9"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPeerAvailable</variable>
+            </contact>
+            <contact localId="11" negated="false" storage="none" edge="none">
+              <position x="420" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="10"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReferenceValid</variable>
+            </contact>
+            <contact localId="12" negated="false" storage="none" edge="none">
+              <position x="530" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="11"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPeerValid</variable>
+            </contact>
+            <contact localId="13" negated="false" storage="none" edge="none">
+              <position x="640" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="12"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAgreement</variable>
+            </contact>
+            <contact localId="14" negated="false" storage="none" edge="none">
+              <position x="750" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="13"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPairRequest</variable>
+            </contact>
+            <contact localId="15" negated="false" storage="none" edge="none">
+              <position x="860" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="14"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReferenceReported</variable>
+            </contact>
+            <coil localId="16" negated="false" storage="none">
+              <position x="1000" y="400"/>
+              <connectionPointIn>
+                <connection refLocalId="15"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xValidated</variable>
+            </coil>
+            <comment localId="17" width="0" height="0">
+              <position x="0" y="540"/>
+              <content>
+                <xhtml:xhtml>Peer reported without all virtual conditions</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="18">
+              <position x="0" y="540"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 3: Peer reported without all virtual conditions</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="19" negated="false" storage="none" edge="none">
+              <position x="90" y="580"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPeerReported</variable>
+            </contact>
+            <contact localId="20" negated="true" storage="none" edge="none">
+              <position x="200" y="580"/>
+              <connectionPointIn>
+                <connection refLocalId="19"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xValidated</variable>
+            </contact>
+            <coil localId="21" negated="false" storage="none">
+              <position x="1000" y="580"/>
+              <connectionPointIn>
+                <connection refLocalId="20"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </coil>
+            <comment localId="22" width="0" height="0">
+              <position x="0" y="720"/>
+              <content>
+                <xhtml:xhtml>Invalid fixture or inconsistent peer report</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="23">
+              <position x="0" y="720"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 4: Invalid fixture or inconsistent peer report</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="24" negated="true" storage="none" edge="none">
+              <position x="90" y="760"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xInputValid</variable>
+            </contact>
+            <contact localId="25" negated="false" storage="none" edge="none">
+              <position x="90" y="786"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFixtureFault</variable>
+            </contact>
+            <contact localId="26" negated="false" storage="none" edge="none">
+              <position x="90" y="812"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </contact>
+            <coil localId="27" negated="false" storage="none">
+              <position x="1000" y="760"/>
+              <connectionPointIn>
+                <connection refLocalId="24"/>
+                <connection refLocalId="25"/>
+                <connection refLocalId="26"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultNow</variable>
+            </coil>
+            <comment localId="28" width="0" height="0">
+              <position x="0" y="900"/>
+              <content>
+                <xhtml:xhtml>Persist fault until explicit clear reset</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="29">
+              <position x="0" y="900"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 5: Persist fault until explicit clear reset</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="30" negated="false" storage="none" edge="none">
+              <position x="90" y="940"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultNow</variable>
+            </contact>
+            <contact localId="31" negated="false" storage="none" edge="none">
+              <position x="90" y="966"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatch</variable>
+            </contact>
+            <contact localId="32" negated="true" storage="none" edge="none">
+              <position x="200" y="966"/>
+              <connectionPointIn>
+                <connection refLocalId="31"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="33" negated="false" storage="none">
+              <position x="1000" y="940"/>
+              <connectionPointIn>
+                <connection refLocalId="30"/>
+                <connection refLocalId="32"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatch</variable>
+            </coil>
+            <comment localId="34" width="0" height="0">
+              <position x="0" y="1080"/>
+              <content>
+                <xhtml:xhtml>Run latch with Stop/Reset/fault dominance</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="35">
+              <position x="0" y="1080"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 6: Run latch with Stop/Reset/fault dominance</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="36" negated="false" storage="none" edge="none">
+              <position x="90" y="1120"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStartEdge</variable>
+            </contact>
+            <contact localId="37" negated="true" storage="none" edge="none">
+              <position x="200" y="1120"/>
+              <connectionPointIn>
+                <connection refLocalId="36"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="38" negated="true" storage="none" edge="none">
+              <position x="310" y="1120"/>
+              <connectionPointIn>
+                <connection refLocalId="37"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="39" negated="true" storage="none" edge="none">
+              <position x="420" y="1120"/>
+              <connectionPointIn>
+                <connection refLocalId="38"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatch</variable>
+            </contact>
+            <contact localId="40" negated="false" storage="none" edge="none">
+              <position x="90" y="1146"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="41" negated="true" storage="none" edge="none">
+              <position x="200" y="1146"/>
+              <connectionPointIn>
+                <connection refLocalId="40"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="42" negated="true" storage="none" edge="none">
+              <position x="310" y="1146"/>
+              <connectionPointIn>
+                <connection refLocalId="41"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="43" negated="true" storage="none" edge="none">
+              <position x="420" y="1146"/>
+              <connectionPointIn>
+                <connection refLocalId="42"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatch</variable>
+            </contact>
+            <coil localId="44" negated="false" storage="none">
+              <position x="1000" y="1120"/>
+              <connectionPointIn>
+                <connection refLocalId="39"/>
+                <connection refLocalId="43"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </coil>
+            <comment localId="45" width="0" height="0">
+              <position x="0" y="1260"/>
+              <content>
+                <xhtml:xhtml>Reference viewing token only during valid session</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="46">
+              <position x="0" y="1260"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 7: Reference viewing token only during valid session</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="47" negated="false" storage="none" edge="none">
+              <position x="90" y="1300"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="48" negated="false" storage="none" edge="none">
+              <position x="200" y="1300"/>
+              <connectionPointIn>
+                <connection refLocalId="47"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRefAvailable</variable>
+            </contact>
+            <contact localId="49" negated="true" storage="none" edge="none">
+              <position x="310" y="1300"/>
+              <connectionPointIn>
+                <connection refLocalId="48"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatch</variable>
+            </contact>
+            <coil localId="50" negated="false" storage="none">
+              <position x="1000" y="1300"/>
+              <connectionPointIn>
+                <connection refLocalId="49"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReferenceToken</variable>
+            </coil>
+            <comment localId="51" width="0" height="0">
+              <position x="0" y="1440"/>
+              <content>
+                <xhtml:xhtml>Co-allocation visualization gated by abstract agreement</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="52">
+              <position x="0" y="1440"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 8: Co-allocation visualization gated by abstract agreement</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="53" negated="false" storage="none" edge="none">
+              <position x="90" y="1480"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="54" negated="false" storage="none" edge="none">
+              <position x="200" y="1480"/>
+              <connectionPointIn>
+                <connection refLocalId="53"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReferenceToken</variable>
+            </contact>
+            <contact localId="55" negated="false" storage="none" edge="none">
+              <position x="310" y="1480"/>
+              <connectionPointIn>
+                <connection refLocalId="54"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xValidated</variable>
+            </contact>
+            <contact localId="56" negated="true" storage="none" edge="none">
+              <position x="420" y="1480"/>
+              <connectionPointIn>
+                <connection refLocalId="55"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatch</variable>
+            </contact>
+            <coil localId="57" negated="false" storage="none">
+              <position x="1000" y="1480"/>
+              <connectionPointIn>
+                <connection refLocalId="56"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPairToken</variable>
+            </coil>
+            <comment localId="58" width="0" height="0">
+              <position x="0" y="1620"/>
+              <content>
+                <xhtml:xhtml>Waiting for abstract co-allocation conditions</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="59">
+              <position x="0" y="1620"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 9: Waiting for abstract co-allocation conditions</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="60" negated="false" storage="none" edge="none">
+              <position x="90" y="1660"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRun</variable>
+            </contact>
+            <contact localId="61" negated="false" storage="none" edge="none">
+              <position x="200" y="1660"/>
+              <connectionPointIn>
+                <connection refLocalId="60"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPairRequest</variable>
+            </contact>
+            <contact localId="62" negated="true" storage="none" edge="none">
+              <position x="310" y="1660"/>
+              <connectionPointIn>
+                <connection refLocalId="61"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPairToken</variable>
+            </contact>
+            <coil localId="63" negated="false" storage="none">
+              <position x="1000" y="1660"/>
+              <connectionPointIn>
+                <connection refLocalId="62"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xWaitingPair</variable>
+            </coil>
+            <comment localId="64" width="0" height="0">
+              <position x="0" y="1800"/>
+              <content>
+                <xhtml:xhtml>Display reported peer vs co-allocation mismatch</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="65">
+              <position x="0" y="1800"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 10: Display reported peer vs co-allocation mismatch</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="66" negated="false" storage="none" edge="none">
+              <position x="90" y="1840"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPairToken</variable>
+            </contact>
+            <contact localId="67" negated="true" storage="none" edge="none">
+              <position x="200" y="1840"/>
+              <connectionPointIn>
+                <connection refLocalId="66"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPeerReported</variable>
+            </contact>
+            <contact localId="68" negated="true" storage="none" edge="none">
+              <position x="90" y="1866"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPairToken</variable>
+            </contact>
+            <contact localId="69" negated="false" storage="none" edge="none">
+              <position x="200" y="1866"/>
+              <connectionPointIn>
+                <connection refLocalId="68"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPeerReported</variable>
+            </contact>
+            <coil localId="70" negated="false" storage="none">
+              <position x="1000" y="1840"/>
+              <connectionPointIn>
+                <connection refLocalId="67"/>
+                <connection refLocalId="69"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFeedbackNote</variable>
+            </coil>
+            <comment localId="71" width="0" height="0">
+              <position x="0" y="1980"/>
+              <content>
+                <xhtml:xhtml>Virtual session available</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="72">
+              <position x="0" y="1980"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 11: Virtual session available</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="73" negated="false" storage="none" edge="none">
+              <position x="90" y="2020"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xInputValid</variable>
+            </contact>
+            <contact localId="74" negated="true" storage="none" edge="none">
+              <position x="200" y="2020"/>
+              <connectionPointIn>
+                <connection refLocalId="73"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFixtureFault</variable>
+            </contact>
+            <contact localId="75" negated="true" storage="none" edge="none">
+              <position x="310" y="2020"/>
+              <connectionPointIn>
+                <connection refLocalId="74"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xConflict</variable>
+            </contact>
+            <contact localId="76" negated="true" storage="none" edge="none">
+              <position x="420" y="2020"/>
+              <connectionPointIn>
+                <connection refLocalId="75"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatch</variable>
+            </contact>
+            <contact localId="77" negated="true" storage="none" edge="none">
+              <position x="530" y="2020"/>
+              <connectionPointIn>
+                <connection refLocalId="76"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="78" negated="true" storage="none" edge="none">
+              <position x="640" y="2020"/>
+              <connectionPointIn>
+                <connection refLocalId="77"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="79" negated="false" storage="none">
+              <position x="1000" y="2020"/>
+              <connectionPointIn>
+                <connection refLocalId="78"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReadyToStart</variable>
+            </coil>
+            <comment localId="80" width="0" height="0">
+              <position x="0" y="2160"/>
+              <content>
+                <xhtml:xhtml>Store Start sample for next scan</xhtml:xhtml>
+              </content>
+            </comment>
+            <vendorElement localId="81">
+              <position x="0" y="2160"/>
+              <alternativeText>
+                <xhtml:xhtml>Network 12: Store Start sample for next scan</xhtml:xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType>networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="82" negated="false" storage="none" edge="none">
+              <position x="90" y="2200"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStart</variable>
+            </contact>
+            <coil localId="83" negated="false" storage="none">
+              <position x="1000" y="2200"/>
+              <connectionPointIn>
+                <connection refLocalId="82"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPreviousStart</variable>
+            </coil>
+            <rightPowerRail localId="2147483646">
+              <position x="1130" y="0"/>
+              <connectionPointIn/>
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml:xhtml>PROGRAM PLC_PRG
+VAR
+    xStart : BOOL;
+    xStop : BOOL;
+    xReset : BOOL;
+    xInputValid : BOOL;
+    xFixtureFault : BOOL;
+    xRefAvailable : BOOL;
+    xPeerAvailable : BOOL;
+    xPairRequest : BOOL;
+    xReferenceValid : BOOL;
+    xPeerValid : BOOL;
+    xAgreement : BOOL;
+    xReferenceReported : BOOL;
+    xPeerReported : BOOL;
+    xStartEdge : BOOL;
+    xValidated : BOOL;
+    xConflict : BOOL;
+    xFaultNow : BOOL;
+    xFaultLatch : BOOL;
+    xRun : BOOL;
+    xReferenceToken : BOOL;
+    xPairToken : BOOL;
+    xWaitingPair : BOOL;
+    xFeedbackNote : BOOL;
+    xReadyToStart : BOOL;
+    xPreviousStart : BOOL;
+END_VAR
+</xhtml:xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations/>
+  </instances>
+</project>

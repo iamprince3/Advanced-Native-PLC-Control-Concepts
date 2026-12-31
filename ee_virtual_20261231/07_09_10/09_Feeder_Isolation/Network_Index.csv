@@ -1,0 +1,26 @@
+network,description,coil,logic
+1,Feeder A: Virtual feedback from prior output and injected faults,FB_Closed_A,Q_Close_A AND !Sim_FailClose_A OR Sim_Weld_A
+2,Feeder A: Detect disagreement between command and modeled feedback,Mismatch_A,Q_Close_A AND !FB_Closed_A OR !Q_Close_A AND FB_Closed_A
+3,Feeder A: Latched isolation demand sources,Trip_A,!Sim_DataValid OR !Sim_Bus_OK OR Sim_OC_A OR Sim_EF_A OR Mismatch_A
+4,Feeder A: Accept reset only with healthy open feeder and released close command,Reset_OK_A,Reset_PB_A AND !Trip_A AND !Close_PB_A AND !Open_PB_A AND !Q_Close_A AND !FB_Closed_A
+5,Feeder A: Fault lockout or retained fault,Lockout_A,Trip_A OR Lockout_A AND !Reset_OK_A
+6,"Feeder A: Permit excludes trip, open and reset",Permit_A,!Trip_A AND !Lockout_A AND !Open_PB_A AND !Reset_PB_A
+7,Feeder A: Fresh manual close grant,Close_Accepted_A,Permit_A AND Armed_A AND Close_PB_A AND !Q_Close_A AND !FB_Closed_A
+8,Feeder A: Virtual close command seal in; fault/open dominant,Q_Close_A,Permit_A AND Q_Close_A OR Permit_A AND Close_Accepted_A
+9,"Feeder A: Arm only when open, confirmed and close button released",Armed_A,Permit_A AND !Close_PB_A AND !Q_Close_A AND !FB_Closed_A
+10,Feeder A: Isolation confirmed by off command and off feedback,Isolated_A,!Q_Close_A AND !FB_Closed_A
+11,Feeder A: Open command but modeled feedback indicates closed,Isolation_Unconfirmed_A,!Q_Close_A AND FB_Closed_A
+12,Feeder A: Closed status requires command and feedback,Closed_Confirmed_A,Q_Close_A AND FB_Closed_A
+13,Feeder B: Virtual feedback from prior output and injected faults,FB_Closed_B,Q_Close_B AND !Sim_FailClose_B OR Sim_Weld_B
+14,Feeder B: Detect disagreement between command and modeled feedback,Mismatch_B,Q_Close_B AND !FB_Closed_B OR !Q_Close_B AND FB_Closed_B
+15,Feeder B: Latched isolation demand sources,Trip_B,!Sim_DataValid OR !Sim_Bus_OK OR Sim_OC_B OR Sim_EF_B OR Mismatch_B
+16,Feeder B: Accept reset only with healthy open feeder and released close command,Reset_OK_B,Reset_PB_B AND !Trip_B AND !Close_PB_B AND !Open_PB_B AND !Q_Close_B AND !FB_Closed_B
+17,Feeder B: Fault lockout or retained fault,Lockout_B,Trip_B OR Lockout_B AND !Reset_OK_B
+18,"Feeder B: Permit excludes trip, open and reset",Permit_B,!Trip_B AND !Lockout_B AND !Open_PB_B AND !Reset_PB_B
+19,Feeder B: Fresh manual close grant,Close_Accepted_B,Permit_B AND Armed_B AND Close_PB_B AND !Q_Close_B AND !FB_Closed_B
+20,Feeder B: Virtual close command seal in; fault/open dominant,Q_Close_B,Permit_B AND Q_Close_B OR Permit_B AND Close_Accepted_B
+21,"Feeder B: Arm only when open, confirmed and close button released",Armed_B,Permit_B AND !Close_PB_B AND !Q_Close_B AND !FB_Closed_B
+22,Feeder B: Isolation confirmed by off command and off feedback,Isolated_B,!Q_Close_B AND !FB_Closed_B
+23,Feeder B: Open command but modeled feedback indicates closed,Isolation_Unconfirmed_B,!Q_Close_B AND FB_Closed_B
+24,Feeder B: Closed status requires command and feedback,Closed_Confirmed_B,Q_Close_B AND FB_Closed_B
+25,Global alarm aggregation,Station_Alarm,Lockout_A OR Lockout_B OR Isolation_Unconfirmed_A OR Isolation_Unconfirmed_B

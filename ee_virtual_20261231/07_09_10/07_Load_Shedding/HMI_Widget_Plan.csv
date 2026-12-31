@@ -1,0 +1,18 @@
+binding,role,x,y,width,height
+PLC_PRG.Start_PB,simulation input,24,94,420,33
+PLC_PRG.Stop_PB,simulation input,24,134,420,33
+PLC_PRG.Reset_PB,simulation input,24,174,420,33
+PLC_PRG.Sim_DataValid,simulation input,24,214,420,33
+PLC_PRG.Sim_EStop_OK,simulation input,24,254,420,33
+PLC_PRG.Demand_High,simulation input,24,294,420,33
+PLC_PRG.Demand_Low,simulation input,24,334,420,33
+PLC_PRG.Restore_PB,simulation input,24,374,420,33
+PLC_PRG.Q_Critical,read-only status,474,94,420,33
+PLC_PRG.Q_Load1,read-only status,474,134,420,33
+PLC_PRG.Q_Load2,read-only status,474,174,420,33
+PLC_PRG.Shed1,read-only status,474,214,420,33
+PLC_PRG.Shed2,read-only status,474,254,420,33
+PLC_PRG.Peak_Alarm,read-only status,474,294,420,33
+PLC_PRG.Shed_Alarm,read-only status,474,334,420,33
+PLC_PRG.Fault,read-only status,474,374,420,33
+PLC_PRG.Ready,read-only status,474,414,420,33

@@ -65,3 +65,8 @@ The 29 Dec 2026 verification addenda report isolated CODESYS V3.5 SP22 Patch5 bu
 ## Five additional portable source-replay demonstrations (30 Dec 2026)
 
 [View the five-source engineering addendum](portable_replay_20261230/README.md): CIPTRACE, AEROFLOW, WEBTENS, PLATEX and DUSTGUARD. 10,528 actual compiled portable source-replay scans / 63,168 matching output comparisons. Separate 528 native import-test vectors prepared but not executed. **These five were not run in CODESYS**; the native GUI, field I/O and hardware remain unverified. Source, candidate XML, HMI maps, test CSVs and exact integrity manifests only. No claim of native verification is made for the new addendum; earlier verified projects and their evidence remain unchanged.
+
+
+## Eleven additional educational electrical PLC source candidates (31 December 2026)
+
+[Open the 11-project index](ee_virtual_20261231/README.md). These are virtual PLCopen Ladder candidates with original offline reference verification, not native CODESYS runtime or hardware evidence. The historic 31-record portfolio is indexed there without duplicating source. This new source edition uses the existing repository's MIT license for original authored content only; external schemas and proprietary software are excluded.

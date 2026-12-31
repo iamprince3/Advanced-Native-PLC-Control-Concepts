@@ -1,0 +1,29 @@
+Network,Title,Output,Type,Branches (OR of AND chains; - means NC logical test),Timer_ms,Purpose
+1,Start request edge,xStartEdge,coil,xStartCmd AND -xPrevStart,,Rising edge; first scan cannot start because armed is FALSE.
+2,Acknowledge edge,xAckEdge,coil,xAckCmd AND -xPrevAck,,Momentary rising ACK.
+3,Reset edge,xResetEdge,coil,xResetCmd AND -xPrevReset,,Momentary rising RESET.
+4,All permissives,xPermit,coil,xPowerOK AND xEStopOK AND xThermalOK,,All three virtual permissives must remain healthy.
+5,Virtual contactor pickup,xPickupModelQ,TON,xCmd AND xPowerOK AND -xSimNoPickup,100,Model closes feedback after 100 ms; xCmd is previous scan at this network.
+6,Virtual auxiliary feedback,xFeedback,coil,xPickupModelQ OR xSimWeld,,Weld injection holds feedback closed even when command is FALSE; training only.
+7,Pickup supervision,xPickupTimeout,TON,xCmd AND -xFeedback,500,"Command present, no feedback for 500 ms."
+8,Dropout supervision,xWeldTimeout,TON,-xCmd AND xFeedback,300,"Command absent, feedback remains closed for 300 ms."
+9,Live fault demand,xFaultDemand,coil,-xEStopOK OR -xThermalOK OR xPickupTimeout OR xWeldTimeout,,Any live fault overrides reset/start.
+10,New fault cause,xNewFault,coil,-xEStopOK AND -xTripEStop OR -xThermalOK AND -xTripThermal OR xPickupTimeout AND -xTripPickup OR xWeldTimeout AND -xTripWeld,,A newly latched cause invalidates previous ACK.
+11,Reset accepted,xResetAccepted,coil,xResetEdge AND xFaultLatch AND xAckLatch AND xPermit AND -xFaultDemand AND -xFeedback AND -xStartCmd AND -xStopCmd AND -xCmd,,"Prior ACK, all healthy, command and feedback open, start/stop released."
+12,Emergency stop trip memory,xTripEStop,coil,xTripEStop AND -xResetAccepted OR -xEStopOK AND -xResetAccepted,,Latch cause until deliberate accepted reset.
+13,Thermal trip memory,xTripThermal,coil,xTripThermal AND -xResetAccepted OR -xThermalOK AND -xResetAccepted,,Latch thermal cause until accepted reset.
+14,Pickup failure trip memory,xTripPickup,coil,xTripPickup AND -xResetAccepted OR xPickupTimeout AND -xResetAccepted,,Latch pickup timeout.
+15,Weld feedback trip memory,xTripWeld,coil,xTripWeld AND -xResetAccepted OR xWeldTimeout AND -xResetAccepted,,Latch dropout timeout.
+16,Fault seal-in,xFaultLatch,coil,xFaultLatch AND -xResetAccepted OR xFaultDemand AND -xResetAccepted,,Fault memory; live fault prevents reset.
+17,Alarm acknowledgement memory,xAckLatch,coil,xAckLatch AND xFaultLatch AND -xResetAccepted AND -xNewFault OR xAckEdge AND xFaultLatch AND -xResetAccepted AND -xNewFault,,ACK does not clear fault; any new cause invalidates acknowledgement.
+18,Qualified start pulse,xStartPulse,coil,xStartEdge AND xStartArmed AND xPermit AND -xFaultLatch AND -xStopCmd AND -xResetCmd AND -xFeedback,,Requires prior released-start healthy scan; no restart from held Start or closed feedback.
+19,Run seal-in,xRunLatch,coil,xRunLatch AND xPermit AND -xFaultLatch AND -xStopCmd AND -xResetCmd OR xStartPulse AND xPermit AND -xFaultLatch AND -xStopCmd AND -xResetCmd,,"Parallel seal-in branches; STOP, permissive loss, fault and RESET dominate."
+20,Virtual contactor command,xCmd,coil,xRunLatch AND xPermit AND -xFaultLatch AND -xStopCmd AND -xResetCmd,,"Single ordinary BOOL coil, not physical I/O."
+21,Start rearm,xStartArmed,coil,xPermit AND -xStopCmd AND -xResetCmd AND -xFaultLatch AND -xStartCmd,,Rearm only with released Start in a healthy scan; non-retentive cold reset.
+22,Ready indicator,xReady,coil,xStartArmed AND xPermit AND -xFaultLatch AND -xFeedback AND -xCmd AND -xStopCmd AND -xResetCmd,,Ready only on open feedback and no active command.
+23,Running indicator,xRunning,coil,xCmd AND xFeedback,,"Actual logical feedback confirmation, not command alone."
+24,Awaiting feedback indicator,xAwaitFeedback,coil,xCmd AND -xFeedback,,"Command on, feedback pending."
+25,Unacknowledged alarm indicator,xAlarmUnacked,coil,xFaultLatch AND -xAckLatch,,Acknowledgement silences alert only.
+26,Remember Start,xPrevStart,coil,xStartCmd,,Update edge memory after decision networks.
+27,Remember Reset,xPrevReset,coil,xResetCmd,,Update edge memory after decision networks.
+28,Remember Ack,xPrevAck,coil,xAckCmd,,Update edge memory after decision networks.

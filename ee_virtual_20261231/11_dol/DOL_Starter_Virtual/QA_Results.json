@@ -1,0 +1,80 @@
+{
+  "scope": "Actual generated PLCopen LD graph interpreted scan-by-scan versus independent Python reference and official XSD validation. No native CODESYS compile, import, runtime, actual HMI, electrical protection or hardware verification. Reference sample period 20 ms.",
+  "schema_pass": true,
+  "schema_sha256": "591b92ba65018a77c32ab9e606abf27bd810cb1f7761d972a85689531c51e20f",
+  "xml_sha256": "6e0d20f512e2bb262e55070cb2b4d7a2010fe9f819bd042418413b9232aeec42",
+  "pou_count": 1,
+  "ld_networks": 28,
+  "timer_blocks": 3,
+  "declared_variables": 40,
+  "unique_coil_writers": 28,
+  "directed_cases": [
+    {
+      "name": "Cold boot held Start; release and fresh edge; normal pickup",
+      "status": "PASS",
+      "scans": 17
+    },
+    {
+      "name": "Simultaneous Start/Stop; held Start cannot restart",
+      "status": "PASS",
+      "scans": 42
+    },
+    {
+      "name": "Thermal trip, ACK not reset, unsafe reset denied, healthy restart",
+      "status": "PASS",
+      "scans": 21
+    },
+    {
+      "name": "Emergency-stop trip and reset requires released Start",
+      "status": "PASS",
+      "scans": 18
+    },
+    {
+      "name": "Power recovery anti-restart with held Start",
+      "status": "PASS",
+      "scans": 32
+    },
+    {
+      "name": "Failed pickup timer exactly 500ms after first supervised scan",
+      "status": "PASS",
+      "scans": 34
+    },
+    {
+      "name": "Dropout weld timeout 300ms; reset barred until feedback opens",
+      "status": "PASS",
+      "scans": 33
+    },
+    {
+      "name": "Already closed feedback blocks start before dropout timer expires",
+      "status": "PASS",
+      "scans": 18
+    },
+    {
+      "name": "Second fault cause invalidates prior ACK",
+      "status": "PASS",
+      "scans": 15
+    },
+    {
+      "name": "Held reset does not clear on permissive return",
+      "status": "PASS",
+      "scans": 20
+    },
+    {
+      "name": "Simultaneous ACK/RESET needs separate reset edge",
+      "status": "PASS",
+      "scans": 15
+    },
+    {
+      "name": "Feedback transient shorter than supervision clears timer",
+      "status": "PASS",
+      "scans": 31
+    }
+  ],
+  "directed_pass": 12,
+  "exhaustive_cold_inputs": 512,
+  "random_episodes": 100,
+  "random_scans": 24100,
+  "actual_xml_reference_scan_comparisons": 24908,
+  "assertions": 25510,
+  "all_pass": true
+}

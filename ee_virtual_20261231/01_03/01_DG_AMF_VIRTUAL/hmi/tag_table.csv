@@ -1,0 +1,21 @@
+tag,type,initial,scope,meaning,widget proposal
+PLC_PRG.xStart,BOOL,FALSE,Virtual fixture input,Momentary virtual START request; rising edge accepted only when eligible,toggle/momentary
+PLC_PRG.xStop,BOOL,FALSE,Virtual fixture input,"Virtual STOP; priority, never tied to equipment",toggle/momentary
+PLC_PRG.xReset,BOOL,FALSE,Virtual fixture input,Virtual diagnostic RESET; active fault cannot be cleared,toggle/momentary
+PLC_PRG.xInputValid,BOOL,FALSE,Virtual fixture input,Fixture data validity; false blocks the model,toggle
+PLC_PRG.xFixtureFault,BOOL,FALSE,Virtual fixture input,Synthetic diagnostic fault injection,toggle
+PLC_PRG.xGridAvailable,BOOL,FALSE,Virtual fixture input,Virtual preferred source availability,toggle
+PLC_PRG.xBackupReady,BOOL,FALSE,Virtual fixture input,Virtual secondary source availability (not generator start),toggle
+PLC_PRG.xGridReported,BOOL,FALSE,Virtual fixture input,Simulated preferred-source occupancy feedback,toggle
+PLC_PRG.xBackupReported,BOOL,FALSE,Virtual fixture input,Simulated secondary-source occupancy feedback,toggle
+PLC_PRG.xStartEdge,BOOL,FALSE,Read-only internal signal,Rising edge of virtual Start,status lamp
+PLC_PRG.xConflict,BOOL,FALSE,Read-only internal signal,Detect impossible simultaneous virtual occupancy,status lamp
+PLC_PRG.xFaultNow,BOOL,FALSE,Read-only internal signal,Fixture invalid or conflicting report,status lamp
+PLC_PRG.xFaultLatch,BOOL,FALSE,Read-only internal signal,Latch fault; Reset cannot clear an active fault,status lamp
+PLC_PRG.xRun,BOOL,FALSE,Read-only internal signal,Hold virtual session; Stop/Reset/fault dominate,status lamp
+PLC_PRG.xGridToken,BOOL,FALSE,Read-only internal signal,Preferred source allocation token; secondary report blocks,status lamp
+PLC_PRG.xBackupToken,BOOL,FALSE,Read-only internal signal,Secondary allocation token only when preferred unavailable,status lamp
+PLC_PRG.xAwaiting,BOOL,FALSE,Read-only internal signal,No allocation yet while session active,status lamp
+PLC_PRG.xFeedbackNote,BOOL,FALSE,Read-only internal signal,Display token / fixture report disagreement,status lamp
+PLC_PRG.xReadyToStart,BOOL,FALSE,Read-only internal signal,Virtual availability indicator independent of commands,status lamp
+PLC_PRG.xPreviousStart,BOOL,FALSE,Read-only internal signal,Store Start sample for next scan,status lamp

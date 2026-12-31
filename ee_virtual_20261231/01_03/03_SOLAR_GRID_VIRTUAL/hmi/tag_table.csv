@@ -1,0 +1,26 @@
+tag,type,initial,scope,meaning,widget proposal
+PLC_PRG.xStart,BOOL,FALSE,Virtual fixture input,Momentary virtual START request; rising edge accepted only when eligible,toggle/momentary
+PLC_PRG.xStop,BOOL,FALSE,Virtual fixture input,"Virtual STOP; priority, never tied to equipment",toggle/momentary
+PLC_PRG.xReset,BOOL,FALSE,Virtual fixture input,Virtual diagnostic RESET; active fault cannot be cleared,toggle/momentary
+PLC_PRG.xInputValid,BOOL,FALSE,Virtual fixture input,Fixture data validity; false blocks the model,toggle
+PLC_PRG.xFixtureFault,BOOL,FALSE,Virtual fixture input,Synthetic diagnostic fault injection,toggle
+PLC_PRG.xSolarAvailable,BOOL,FALSE,Virtual fixture input,Virtual solar energy model available,toggle
+PLC_PRG.xGridAvailable,BOOL,FALSE,Virtual fixture input,Virtual grid model available,toggle
+PLC_PRG.xReserveOK,BOOL,FALSE,Virtual fixture input,Fictional reserve availability flag (no battery threshold),toggle
+PLC_PRG.xPreferSolar,BOOL,FALSE,Virtual fixture input,Classroom preference toggle,toggle
+PLC_PRG.xSolarReported,BOOL,FALSE,Virtual fixture input,Fixture reports solar occupancy,toggle
+PLC_PRG.xGridReported,BOOL,FALSE,Virtual fixture input,Fixture reports grid occupancy,toggle
+PLC_PRG.xOtherSourceReported,BOOL,FALSE,Virtual fixture input,Fixture reports incompatible third source; blocks session,toggle
+PLC_PRG.xStartEdge,BOOL,FALSE,Read-only internal signal,Rising edge of virtual Start,status lamp
+PLC_PRG.xSolarEligible,BOOL,FALSE,Read-only internal signal,Solar model available with fictional reserve,status lamp
+PLC_PRG.xConflict,BOOL,FALSE,Read-only internal signal,Incompatible occupancy reports,status lamp
+PLC_PRG.xFaultNow,BOOL,FALSE,Read-only internal signal,Fault on invalid or incompatible fixture,status lamp
+PLC_PRG.xFaultLatch,BOOL,FALSE,Read-only internal signal,Latched virtual diagnostic,status lamp
+PLC_PRG.xRun,BOOL,FALSE,Read-only internal signal,Active virtual session; Stop/Reset/fault dominate,status lamp
+PLC_PRG.xChooseSolar,BOOL,FALSE,Read-only internal signal,Preference or unavailable grid; no physical transfer,status lamp
+PLC_PRG.xSolarToken,BOOL,FALSE,Read-only internal signal,Exclusive allocation token without grid occupancy,status lamp
+PLC_PRG.xGridToken,BOOL,FALSE,Read-only internal signal,Exclusive allocation token without solar occupancy,status lamp
+PLC_PRG.xAwaiting,BOOL,FALSE,Read-only internal signal,Waiting for eligible compatible source,status lamp
+PLC_PRG.xFeedbackNote,BOOL,FALSE,Read-only internal signal,Display predicted vs fixture occupancy disagreement,status lamp
+PLC_PRG.xReadyToStart,BOOL,FALSE,Read-only internal signal,Virtual session available,status lamp
+PLC_PRG.xPreviousStart,BOOL,FALSE,Read-only internal signal,Store Start sample for next scan,status lamp

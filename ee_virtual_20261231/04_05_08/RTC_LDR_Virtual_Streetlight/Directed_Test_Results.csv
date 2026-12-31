@@ -1,0 +1,19 @@
+Case,Description,Virtual changes,Expected flags,Result
+1,cold restart,{},"{""xPermit"": false, ""xFaultLatched"": true}",PASS
+2,valid sensor; latch remains,"{""xSensorOK"": true}","{""xFaultLatched"": true}",PASS
+3,unacknowledged reset rejected,"{""xReset"": true}","{""xFaultLatched"": true}",PASS
+4,ack and release reset,"{""xReset"": false, ""xAck"": true}","{""xAcked"": true}",PASS
+5,new reset clears stopped latch,"{""xAck"": false, ""xReset"": true}","{""xFaultLatched"": false, ""xAcked"": false}",PASS
+6,release reset and enable,"{""xReset"": false, ""xEnable"": true}","{""xPermit"": true}",PASS
+7,night clock but light disagree,"{""xRtcNight"": true}","{""xDisagree"": true, ""xLampOn"": false}",PASS
+8,night and dark agreement,"{""xLdrDark"": true}","{""xLampOn"": true, ""xDisagree"": false}",PASS
+9,manual off overrides automatic request,"{""xManualMode"": true}","{""xLampOff"": true}",PASS
+10,manual on,"{""xManualOn"": true}","{""xLampOn"": true}",PASS
+11,simulated feedback fault,"{""xFeedbackFault"": true}","{""xFaultLatched"": true, ""xLampOff"": true}",PASS
+12,clear feedback while enabled,"{""xFeedbackFault"": false, ""xAck"": true}","{""xAcked"": true, ""xLampOff"": true}",PASS
+13,reset while enabled rejected,"{""xAck"": false, ""xReset"": true}","{""xFaultLatched"": true}",PASS
+14,disable with reset held,"{""xEnable"": false}","{""xFaultLatched"": true}",PASS
+15,release held reset,"{""xReset"": false}","{""xFaultLatched"": true}",PASS
+16,fresh disabled reset,"{""xReset"": true}","{""xFaultLatched"": false}",PASS
+17,stop overrides enable,"{""xEnable"": true, ""xReset"": false, ""xStop"": true}","{""xPermit"": false}",PASS
+18,synthetic emergency stop,"{""xStop"": false, ""xEStopSim"": true}","{""xFaultLatched"": true, ""xPermit"": false}",PASS

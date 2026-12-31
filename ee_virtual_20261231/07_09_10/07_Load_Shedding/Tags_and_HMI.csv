@@ -1,0 +1,31 @@
+tag,type,default,role,access,binding,widget
+Start_PB,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Start_PB,Momentary pushbutton
+Stop_PB,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Stop_PB,Momentary pushbutton
+Reset_PB,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Reset_PB,Momentary pushbutton
+Sim_DataValid,BOOL,TRUE,Simulation input,R/W simulation only,PLC_PRG.Sim_DataValid,Toggle switch
+Sim_EStop_OK,BOOL,TRUE,Simulation input,R/W simulation only,PLC_PRG.Sim_EStop_OK,Toggle switch
+Demand_High,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Demand_High,Toggle switch
+Demand_Low,BOOL,TRUE,Simulation input,R/W simulation only,PLC_PRG.Demand_Low,Toggle switch
+Restore_PB,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Restore_PB,Momentary pushbutton
+Trip,BOOL,FALSE,Internal state,Read only,PLC_PRG.Trip,None
+Reset_OK,BOOL,FALSE,Internal state,Read only,PLC_PRG.Reset_OK,None
+Fault,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Fault,Status lamp
+Permit,BOOL,FALSE,Internal state,Read only,PLC_PRG.Permit,None
+Start_Accepted,BOOL,FALSE,Internal state,Read only,PLC_PRG.Start_Accepted,None
+Run,BOOL,FALSE,Internal state,Read only,PLC_PRG.Run,None
+Start_Armed,BOOL,FALSE,Internal state,Read only,PLC_PRG.Start_Armed,None
+Restore_Edge,BOOL,FALSE,Internal state,Read only,PLC_PRG.Restore_Edge,None
+Prev_Restore,BOOL,FALSE,Internal state,Read only,PLC_PRG.Prev_Restore,None
+Old_Shed1,BOOL,FALSE,Internal state,Read only,PLC_PRG.Old_Shed1,None
+Old_Shed2,BOOL,FALSE,Internal state,Read only,PLC_PRG.Old_Shed2,None
+Can_Restore,BOOL,FALSE,Internal state,Read only,PLC_PRG.Can_Restore,None
+Restore_1,BOOL,FALSE,Internal state,Read only,PLC_PRG.Restore_1,None
+Restore_2,BOOL,FALSE,Internal state,Read only,PLC_PRG.Restore_2,None
+Shed1,BOOL,TRUE,Status or alarm,Read only,PLC_PRG.Shed1,Status lamp
+Shed2,BOOL,TRUE,Status or alarm,Read only,PLC_PRG.Shed2,Status lamp
+Q_Critical,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Q_Critical,Status lamp
+Q_Load1,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Q_Load1,Status lamp
+Q_Load2,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Q_Load2,Status lamp
+Peak_Alarm,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Peak_Alarm,Status lamp
+Shed_Alarm,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Shed_Alarm,Status lamp
+Ready,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Ready,Status lamp

@@ -1,0 +1,42 @@
+{
+  "scope": "offline PLCopen Ladder graphical XML schema and independent reference tests; native CODESYS NOT RUN",
+  "official_schema_sha256": "591b92ba65018a77c32ab9e606abf27bd810cb1f7761d972a85689531c51e20f",
+  "projects": [
+    {
+      "native_Codesys": "NOT RUN",
+      "schema": "PLCopen 2.01 XSD PASS",
+      "networks": 11,
+      "connection_references": 63,
+      "directed_cases": 17,
+      "random_scans": 6000,
+      "comparison_assertions": 66216,
+      "invariant_assertions": 11684,
+      "planned_hmi_bindings": 20,
+      "hmi_layout": "1280x800 plan bounds/overlap PASS; native HMI NOT BUILT"
+    },
+    {
+      "native_Codesys": "NOT RUN",
+      "schema": "PLCopen 2.01 XSD PASS",
+      "networks": 12,
+      "connection_references": 64,
+      "directed_cases": 17,
+      "random_scans": 6000,
+      "comparison_assertions": 72232,
+      "invariant_assertions": 11861,
+      "planned_hmi_bindings": 25,
+      "hmi_layout": "1280x800 plan bounds/overlap PASS; native HMI NOT BUILT"
+    },
+    {
+      "native_Codesys": "NOT RUN",
+      "schema": "PLCopen 2.01 XSD PASS",
+      "networks": 13,
+      "connection_references": 74,
+      "directed_cases": 17,
+      "random_scans": 6000,
+      "comparison_assertions": 78251,
+      "invariant_assertions": 17907,
+      "planned_hmi_bindings": 25,
+      "hmi_layout": "1280x800 plan bounds/overlap PASS; native HMI NOT BUILT"
+    }
+  ]
+}

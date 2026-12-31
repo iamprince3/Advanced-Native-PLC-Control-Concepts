@@ -1,0 +1,18 @@
+case,expected_subset,native_status
+initial idle,"{""xFaultLatch"": false, ""xRun"": false}",NOT RUN
+start rising,"{""xRun"": true}",NOT RUN
+start held,"{""xRun"": true, ""xStartEdge"": false}",NOT RUN
+stop dominates held start,"{""xRun"": false}",NOT RUN
+no restart on held start,"{""xRun"": false}",NOT RUN
+start released,"{""xRun"": false}",NOT RUN
+start again,"{""xRun"": true}",NOT RUN
+solar preferred,"{""xGridToken"": false, ""xSolarToken"": true}",NOT RUN
+reserve false but solar reported blocks grid,"{""xAwaiting"": true, ""xGridToken"": false, ""xSolarToken"": false}",NOT RUN
+"grid token selected, no solar report","{""xGridToken"": true, ""xSolarToken"": false}",NOT RUN
+incompatible third source,"{""xFaultLatch"": true, ""xGridToken"": false, ""xRun"": false, ""xSolarToken"": false}",NOT RUN
+active fault survives reset,"{""xFaultLatch"": true, ""xRun"": false}",NOT RUN
+clear without reset retains latch,"{""xFaultLatch"": true}",NOT RUN
+clear plus reset,"{""xFaultLatch"": false, ""xRun"": false}",NOT RUN
+fresh restart,"{""xRun"": true}",NOT RUN
+invalid data while running,"{""xFaultLatch"": true, ""xRun"": false}",NOT RUN
+cold restart,"{""xRun"": false, ""xFaultLatch"": false}",NOT RUN

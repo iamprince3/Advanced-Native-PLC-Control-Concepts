@@ -1,0 +1,32 @@
+Label,Binding,IEC type,Widget,Behavior,X,Y,Width,Height
+Start,PLC_PRG.Start_PB,BOOL,momentary button,TRUE on press; FALSE on release,40,105,116,44
+Stop,PLC_PRG.Stop_PB,BOOL,momentary button,TRUE on press; FALSE on release,170,105,116,44
+Reset,PLC_PRG.Reset_PB,BOOL,momentary button,TRUE on press; FALSE on release,300,105,116,44
+E-stop released,PLC_PRG.EStop_OK,BOOL,SIM toggle,TRUE = healthy,40,230,300,42
+Overload healthy,PLC_PRG.Overload_OK,BOOL,SIM toggle,TRUE = healthy,40,281,300,42
+Overcurrent healthy,PLC_PRG.Overcurrent_OK,BOOL,SIM toggle,TRUE = healthy,40,332,300,42
+All phases present,PLC_PRG.PhasePresence_OK,BOOL,SIM toggle,TRUE = healthy,40,383,300,42
+Phase sequence correct,PLC_PRG.PhaseSequence_OK,BOOL,SIM toggle,TRUE = healthy,40,434,300,42
+Main weld,PLC_PRG.Sim_WeldMain,BOOL,SIM fault toggle,TRUE injects simulated fault,365,230,280,42
+Star weld,PLC_PRG.Sim_WeldStar,BOOL,SIM fault toggle,TRUE injects simulated fault,365,281,280,42
+Delta weld,PLC_PRG.Sim_WeldDelta,BOOL,SIM fault toggle,TRUE injects simulated fault,365,332,280,42
+Main fail close,PLC_PRG.Sim_FailMain,BOOL,SIM fault toggle,TRUE injects simulated fault,365,383,280,42
+Star fail close,PLC_PRG.Sim_FailStar,BOOL,SIM fault toggle,TRUE injects simulated fault,365,434,280,42
+Delta fail close,PLC_PRG.Sim_FailDelta,BOOL,SIM fault toggle,TRUE injects simulated fault,365,485,280,42
+Ready,PLC_PRG.Ready,BOOL,read-only lamp,TRUE = active,690,105,240,52
+Star active,PLC_PRG.StarActive,BOOL,read-only lamp,TRUE = active,955,105,240,52
+Break interval,PLC_PRG.DeadActive,BOOL,read-only lamp,TRUE = active,690,171,240,52
+Delta active,PLC_PRG.DeltaActive,BOOL,read-only lamp,TRUE = active,955,171,240,52
+Fault,PLC_PRG.Fault,BOOL,read-only lamp,TRUE = active,690,237,240,52
+Main command,PLC_PRG.Q_Main,BOOL,read-only lamp,TRUE = active,955,237,240,52
+Star command,PLC_PRG.Q_Star,BOOL,read-only lamp,TRUE = active,690,303,240,52
+Delta command,PLC_PRG.Q_Delta,BOOL,read-only lamp,TRUE = active,955,303,240,52
+Main feedback,PLC_PRG.FB_Main,BOOL,read-only lamp,TRUE = active,690,369,240,52
+Star feedback,PLC_PRG.FB_Star,BOOL,read-only lamp,TRUE = active,955,369,240,52
+Delta feedback,PLC_PRG.FB_Delta,BOOL,read-only lamp,TRUE = active,690,435,240,52
+Conflict,PLC_PRG.Conflict,BOOL,read-only lamp,TRUE = active,955,435,240,52
+Main mismatch,PLC_PRG.FaultMain,BOOL,read-only lamp,TRUE = active,690,501,240,52
+Star mismatch,PLC_PRG.FaultStar,BOOL,read-only lamp,TRUE = active,955,501,240,52
+Delta mismatch,PLC_PRG.FaultDelta,BOOL,read-only lamp,TRUE = active,690,567,240,52
+Star ET / PT,PLC_PRG.T_Star.ET,TIME,read-only timer,PT 3 s / 300 ms,40,635,280,42
+Deadtime ET / PT,PLC_PRG.T_Dead.ET,TIME,read-only timer,PT 3 s / 300 ms,340,635,280,42

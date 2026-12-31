@@ -1,0 +1,15 @@
+Network,Title,Boolean expression,Coil
+1,Acknowledge rising edge,(xAck AND NOT xAckPrev),xAckEdge
+2,Reset rising edge,(xReset AND NOT xResetPrev),xResetEdge
+3,Mutually exclusive demand classes,(xDemandLow AND xDemandHigh),xClassConflict
+4,Live virtual fault,(xEStopSim) OR (NOT xSensorOK) OR (xFeedbackFault) OR (xClassConflict),xFaultNow
+5,Acknowledged reset while stopped and healthy,(xResetEdge AND xAcked AND xFaultLatched AND NOT xFaultNow AND NOT xEnable),xResetAllowed
+6,Fault latch dominates reset,(xFaultNow) OR (xFaultLatched AND NOT xResetAllowed),xFaultLatched
+7,Acknowledge only while alarm latched,(xFaultLatched AND xAckEdge) OR (xFaultLatched AND xAcked),xAcked
+8,Virtual permission,(xEnable AND NOT xStop AND NOT xFaultLatched AND NOT xFaultNow),xPermit
+9,Unacknowledged alarm indication,(xFaultLatched AND NOT xAcked),xAlarmUnacked
+10,Select low class only with permission,(xPermit AND xChangeAllowed AND xDemandLow AND NOT xDemandHigh),xBankLow
+11,Select high class only with permission,(xPermit AND xChangeAllowed AND xDemandHigh AND NOT xDemandLow),xBankHigh
+12,Neutral virtual indication,(NOT xBankLow AND NOT xBankHigh),xNoBank
+13,Store acknowledge state after use,(xAck),xAckPrev
+14,Store reset state after use,(xReset),xResetPrev

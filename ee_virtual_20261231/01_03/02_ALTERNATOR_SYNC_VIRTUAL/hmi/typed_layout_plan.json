@@ -1,0 +1,234 @@
+{
+  "viewport": [
+    1280,
+    800
+  ],
+  "status": "PLAN ONLY; native HMI NOT BUILT",
+  "widgets": [
+    {
+      "tag": "PLC_PRG.xStart",
+      "widget": "toggle/momentary",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 90,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xStop",
+      "widget": "toggle/momentary",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 133,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xReset",
+      "widget": "toggle/momentary",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 176,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xInputValid",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 219,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xFixtureFault",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 262,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xRefAvailable",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 305,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xPeerAvailable",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 348,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xPairRequest",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 391,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xReferenceValid",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 434,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xPeerValid",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 477,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xAgreement",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 520,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xReferenceReported",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 563,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xPeerReported",
+      "widget": "toggle",
+      "mode": "write_fixture_only",
+      "x": 25,
+      "y": 606,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xStartEdge",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 90,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xValidated",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 133,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xConflict",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 176,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xFaultNow",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 219,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xFaultLatch",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 262,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xRun",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 305,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xReferenceToken",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 348,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xPairToken",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 391,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xWaitingPair",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 434,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xFeedbackNote",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 477,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xReadyToStart",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 520,
+      "width": 595,
+      "height": 37
+    },
+    {
+      "tag": "PLC_PRG.xPreviousStart",
+      "widget": "status lamp",
+      "mode": "read_only",
+      "x": 660,
+      "y": 563,
+      "width": 595,
+      "height": 37
+    }
+  ]
+}

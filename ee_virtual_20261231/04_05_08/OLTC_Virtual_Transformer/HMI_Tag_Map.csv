@@ -1,0 +1,28 @@
+Widget,IEC address,Type,Access,Meaning
+Toggle or momentary button,PLC_PRG.xEnable,BOOL,Read/write,Virtual enable request
+Toggle or momentary button,PLC_PRG.xStop,BOOL,Read/write,Virtual stop command
+Toggle or momentary button,PLC_PRG.xEStopSim,BOOL,Read/write,Simulated emergency stop flag
+Toggle or momentary button,PLC_PRG.xSensorOK,BOOL,Read/write,Synthetic sensor-valid flag
+Toggle or momentary button,PLC_PRG.xFeedbackFault,BOOL,Read/write,Synthetic feedback discrepancy flag
+Toggle or momentary button,PLC_PRG.xAck,BOOL,Read/write,One-shot alarm acknowledgement button
+Toggle or momentary button,PLC_PRG.xReset,BOOL,Read/write,One-shot reset button
+Toggle or momentary button,PLC_PRG.xVLowSim,BOOL,Read/write,Synthetic low voltage class
+Toggle or momentary button,PLC_PRG.xVHighSim,BOOL,Read/write,Synthetic high voltage class
+Toggle or momentary button,PLC_PRG.xAtUpperSim,BOOL,Read/write,Virtual upper position flag
+Toggle or momentary button,PLC_PRG.xAtLowerSim,BOOL,Read/write,Virtual lower position flag
+Toggle or momentary button,PLC_PRG.xBusySim,BOOL,Read/write,Virtual actuator in transition
+Toggle or momentary button,PLC_PRG.xStepRequest,BOOL,Read/write,Virtual request strobe
+Boolean lamp,PLC_PRG.xAckEdge,BOOL,Read only,Acknowledgement rising edge
+Boolean lamp,PLC_PRG.xResetEdge,BOOL,Read only,Reset rising edge
+Boolean lamp,PLC_PRG.xFaultNow,BOOL,Read only,Live virtual fault
+Boolean lamp,PLC_PRG.xResetAllowed,BOOL,Read only,"Reset permitted only stopped, acknowledged, healthy"
+Boolean lamp,PLC_PRG.xFaultLatched,BOOL,Read only,Latched fault; dominates outputs
+Boolean lamp,PLC_PRG.xAcked,BOOL,Read only,Acknowledged latched fault
+Boolean lamp,PLC_PRG.xPermit,BOOL,Read only,Virtual supervisory permission
+Boolean lamp,PLC_PRG.xAlarmUnacked,BOOL,Read only,Unacknowledged alarm
+Boolean lamp,PLC_PRG.xVoltageConflict,BOOL,Read only,Contradictory voltage flags
+Boolean lamp,PLC_PRG.xLimitConflict,BOOL,Read only,Contradictory endpoint flags
+Boolean lamp,PLC_PRG.xStepEdge,BOOL,Read only,Step request rising edge
+Boolean lamp,PLC_PRG.xRaise,BOOL,Read only,Single virtual increment command
+Boolean lamp,PLC_PRG.xLower,BOOL,Read only,Single virtual decrement command
+Boolean lamp,PLC_PRG.xNeutral,BOOL,Read only,No directional command

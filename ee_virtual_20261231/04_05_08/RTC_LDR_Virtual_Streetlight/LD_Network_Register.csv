@@ -1,0 +1,16 @@
+Network,Title,Boolean expression,Coil
+1,Acknowledge rising edge,(xAck AND NOT xAckPrev),xAckEdge
+2,Reset rising edge,(xReset AND NOT xResetPrev),xResetEdge
+3,Advisory disagreement,(xRtcNight AND NOT xLdrDark) OR (NOT xRtcNight AND xLdrDark),xDisagree
+4,Live virtual fault,(xEStopSim) OR (NOT xSensorOK) OR (xFeedbackFault),xFaultNow
+5,Acknowledged reset while stopped and healthy,(xResetEdge AND xAcked AND xFaultLatched AND NOT xFaultNow AND NOT xEnable),xResetAllowed
+6,Fault latch dominates reset,(xFaultNow) OR (xFaultLatched AND NOT xResetAllowed),xFaultLatched
+7,Acknowledge only while alarm latched,(xFaultLatched AND xAckEdge) OR (xFaultLatched AND xAcked),xAcked
+8,Virtual permission,(xEnable AND NOT xStop AND NOT xFaultLatched AND NOT xFaultNow),xPermit
+9,Unacknowledged alarm indication,(xFaultLatched AND NOT xAcked),xAlarmUnacked
+10,Auto demand requires agreement,(NOT xManualMode AND xRtcNight AND xLdrDark),xAutoDemand
+11,Manual-mode virtual demand,(xManualMode AND xManualOn),xManualDemand
+12,Virtual lamp command; permission dominates,(xPermit AND xAutoDemand) OR (xPermit AND xManualDemand),xLampOn
+13,Virtual off indication,(NOT xLampOn),xLampOff
+14,Store acknowledge state after use,(xAck),xAckPrev
+15,Store reset state after use,(xReset),xResetPrev

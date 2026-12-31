@@ -1,0 +1,1091 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<project xmlns="http://www.plcopen.org/xml/tc6_0201">
+  <fileHeader companyName="" productName="CODESYS" productVersion="CODESYS V3.5" creationDateTime="2026-12-31T00:00:00"/>
+  <contentHeader name="OLTC_Virtual_Transformer.project" modificationDateTime="2026-12-31T00:00:00">
+    <coordinateInfo>
+      <fbd>
+        <scaling x="1" y="1"/>
+      </fbd>
+      <ld>
+        <scaling x="1" y="1"/>
+      </ld>
+      <sfc>
+        <scaling x="1" y="1"/>
+      </sfc>
+    </coordinateInfo>
+  </contentHeader>
+  <types>
+    <dataTypes/>
+    <pous>
+      <pou name="PLC_PRG" pouType="program">
+        <interface>
+          <localVars>
+            <variable name="xEnable">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xStop">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xEStopSim">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xSensorOK">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xFeedbackFault">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xAck">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xReset">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xVLowSim">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xVHighSim">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xAtUpperSim">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xAtLowerSim">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xBusySim">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xStepRequest">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xAckEdge">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xResetEdge">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xFaultNow">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xResetAllowed">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xFaultLatched">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xAcked">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xPermit">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xAckPrev">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xResetPrev">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xAlarmUnacked">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xVoltageConflict">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xLimitConflict">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xStepEdge">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xStepPrev">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xRaise">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xLower">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <variable name="xNeutral">
+              <type>
+                <BOOL/>
+              </type>
+              <initialValue>
+                <simpleValue value="false"/>
+              </initialValue>
+            </variable>
+            <addData>
+              <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+                <InterfaceAsPlainText>
+                  <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PLC_PRG
+VAR
+    xEnable : BOOL := FALSE; (* Virtual enable request *)
+    xStop : BOOL := FALSE; (* Virtual stop command *)
+    xEStopSim : BOOL := FALSE; (* Simulated emergency stop flag *)
+    xSensorOK : BOOL := FALSE; (* Synthetic sensor-valid flag *)
+    xFeedbackFault : BOOL := FALSE; (* Synthetic feedback discrepancy flag *)
+    xAck : BOOL := FALSE; (* One-shot alarm acknowledgement button *)
+    xReset : BOOL := FALSE; (* One-shot reset button *)
+    xVLowSim : BOOL := FALSE; (* Synthetic low voltage class *)
+    xVHighSim : BOOL := FALSE; (* Synthetic high voltage class *)
+    xAtUpperSim : BOOL := FALSE; (* Virtual upper position flag *)
+    xAtLowerSim : BOOL := FALSE; (* Virtual lower position flag *)
+    xBusySim : BOOL := FALSE; (* Virtual actuator in transition *)
+    xStepRequest : BOOL := FALSE; (* Virtual request strobe *)
+    xAckEdge : BOOL := FALSE; (* Acknowledgement rising edge *)
+    xResetEdge : BOOL := FALSE; (* Reset rising edge *)
+    xFaultNow : BOOL := FALSE; (* Live virtual fault *)
+    xResetAllowed : BOOL := FALSE; (* Reset permitted only stopped, acknowledged, healthy *)
+    xFaultLatched : BOOL := FALSE; (* Latched fault; dominates outputs *)
+    xAcked : BOOL := FALSE; (* Acknowledged latched fault *)
+    xPermit : BOOL := FALSE; (* Virtual supervisory permission *)
+    xAckPrev : BOOL := FALSE; (* Previous ack input *)
+    xResetPrev : BOOL := FALSE; (* Previous reset input *)
+    xAlarmUnacked : BOOL := FALSE; (* Unacknowledged alarm *)
+    xVoltageConflict : BOOL := FALSE; (* Contradictory voltage flags *)
+    xLimitConflict : BOOL := FALSE; (* Contradictory endpoint flags *)
+    xStepEdge : BOOL := FALSE; (* Step request rising edge *)
+    xStepPrev : BOOL := FALSE; (* Previous step input *)
+    xRaise : BOOL := FALSE; (* Single virtual increment command *)
+    xLower : BOOL := FALSE; (* Single virtual decrement command *)
+    xNeutral : BOOL := FALSE; (* No directional command *)
+END_VAR</xhtml>
+                </InterfaceAsPlainText>
+              </data>
+            </addData>
+          </localVars>
+        </interface>
+        <body>
+          <LD>
+            <!--ObjectVersion: LD1-->
+            <leftPowerRail localId="0">
+              <position x="0" y="0"/>
+              <connectionPointOut formalParameter="none"/>
+            </leftPowerRail>
+            <vendorElement localId="1">
+              <position x="0" y="0"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Acknowledge rising edge</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="2" negated="false" storage="none" edge="none">
+              <position x="100" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAck</variable>
+            </contact>
+            <contact localId="3" negated="true" storage="none" edge="none">
+              <position x="220" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="2"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAckPrev</variable>
+            </contact>
+            <coil localId="4" negated="false" storage="none">
+              <position x="340" y="30"/>
+              <connectionPointIn>
+                <connection refLocalId="3"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAckEdge</variable>
+            </coil>
+            <vendorElement localId="5">
+              <position x="0" y="165"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Reset rising edge</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="6" negated="false" storage="none" edge="none">
+              <position x="100" y="195"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <contact localId="7" negated="true" storage="none" edge="none">
+              <position x="220" y="195"/>
+              <connectionPointIn>
+                <connection refLocalId="6"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xResetPrev</variable>
+            </contact>
+            <coil localId="8" negated="false" storage="none">
+              <position x="340" y="195"/>
+              <connectionPointIn>
+                <connection refLocalId="7"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xResetEdge</variable>
+            </coil>
+            <vendorElement localId="9">
+              <position x="0" y="330"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Reject contradictory voltage classes</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="10" negated="false" storage="none" edge="none">
+              <position x="100" y="360"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xVLowSim</variable>
+            </contact>
+            <contact localId="11" negated="false" storage="none" edge="none">
+              <position x="220" y="360"/>
+              <connectionPointIn>
+                <connection refLocalId="10"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xVHighSim</variable>
+            </contact>
+            <coil localId="12" negated="false" storage="none">
+              <position x="340" y="360"/>
+              <connectionPointIn>
+                <connection refLocalId="11"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xVoltageConflict</variable>
+            </coil>
+            <vendorElement localId="13">
+              <position x="0" y="495"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Reject impossible endpoint flags</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="14" negated="false" storage="none" edge="none">
+              <position x="100" y="525"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAtUpperSim</variable>
+            </contact>
+            <contact localId="15" negated="false" storage="none" edge="none">
+              <position x="220" y="525"/>
+              <connectionPointIn>
+                <connection refLocalId="14"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAtLowerSim</variable>
+            </contact>
+            <coil localId="16" negated="false" storage="none">
+              <position x="340" y="525"/>
+              <connectionPointIn>
+                <connection refLocalId="15"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLimitConflict</variable>
+            </coil>
+            <vendorElement localId="17">
+              <position x="0" y="660"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Step strobe rising edge</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="18" negated="false" storage="none" edge="none">
+              <position x="100" y="690"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStepRequest</variable>
+            </contact>
+            <contact localId="19" negated="true" storage="none" edge="none">
+              <position x="220" y="690"/>
+              <connectionPointIn>
+                <connection refLocalId="18"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStepPrev</variable>
+            </contact>
+            <coil localId="20" negated="false" storage="none">
+              <position x="340" y="690"/>
+              <connectionPointIn>
+                <connection refLocalId="19"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStepEdge</variable>
+            </coil>
+            <vendorElement localId="21">
+              <position x="0" y="825"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Live virtual fault</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="22" negated="false" storage="none" edge="none">
+              <position x="100" y="855"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xEStopSim</variable>
+            </contact>
+            <contact localId="23" negated="true" storage="none" edge="none">
+              <position x="100" y="920"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xSensorOK</variable>
+            </contact>
+            <contact localId="24" negated="false" storage="none" edge="none">
+              <position x="100" y="985"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFeedbackFault</variable>
+            </contact>
+            <contact localId="25" negated="false" storage="none" edge="none">
+              <position x="100" y="1050"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xVoltageConflict</variable>
+            </contact>
+            <contact localId="26" negated="false" storage="none" edge="none">
+              <position x="100" y="1115"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLimitConflict</variable>
+            </contact>
+            <coil localId="27" negated="false" storage="none">
+              <position x="220" y="855"/>
+              <connectionPointIn>
+                <connection refLocalId="22"/>
+                <connection refLocalId="23"/>
+                <connection refLocalId="24"/>
+                <connection refLocalId="25"/>
+                <connection refLocalId="26"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultNow</variable>
+            </coil>
+            <vendorElement localId="28">
+              <position x="0" y="1250"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Acknowledged reset while stopped and healthy</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="29" negated="false" storage="none" edge="none">
+              <position x="100" y="1280"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xResetEdge</variable>
+            </contact>
+            <contact localId="30" negated="false" storage="none" edge="none">
+              <position x="220" y="1280"/>
+              <connectionPointIn>
+                <connection refLocalId="29"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAcked</variable>
+            </contact>
+            <contact localId="31" negated="false" storage="none" edge="none">
+              <position x="340" y="1280"/>
+              <connectionPointIn>
+                <connection refLocalId="30"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatched</variable>
+            </contact>
+            <contact localId="32" negated="true" storage="none" edge="none">
+              <position x="460" y="1280"/>
+              <connectionPointIn>
+                <connection refLocalId="31"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultNow</variable>
+            </contact>
+            <contact localId="33" negated="true" storage="none" edge="none">
+              <position x="580" y="1280"/>
+              <connectionPointIn>
+                <connection refLocalId="32"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xEnable</variable>
+            </contact>
+            <coil localId="34" negated="false" storage="none">
+              <position x="700" y="1280"/>
+              <connectionPointIn>
+                <connection refLocalId="33"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xResetAllowed</variable>
+            </coil>
+            <vendorElement localId="35">
+              <position x="0" y="1415"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Fault latch dominates reset</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="36" negated="false" storage="none" edge="none">
+              <position x="100" y="1445"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultNow</variable>
+            </contact>
+            <contact localId="37" negated="false" storage="none" edge="none">
+              <position x="100" y="1510"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatched</variable>
+            </contact>
+            <contact localId="38" negated="true" storage="none" edge="none">
+              <position x="220" y="1510"/>
+              <connectionPointIn>
+                <connection refLocalId="37"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xResetAllowed</variable>
+            </contact>
+            <coil localId="39" negated="false" storage="none">
+              <position x="340" y="1445"/>
+              <connectionPointIn>
+                <connection refLocalId="36"/>
+                <connection refLocalId="38"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatched</variable>
+            </coil>
+            <vendorElement localId="40">
+              <position x="0" y="1645"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Acknowledge only while alarm latched</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="41" negated="false" storage="none" edge="none">
+              <position x="100" y="1675"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatched</variable>
+            </contact>
+            <contact localId="42" negated="false" storage="none" edge="none">
+              <position x="220" y="1675"/>
+              <connectionPointIn>
+                <connection refLocalId="41"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAckEdge</variable>
+            </contact>
+            <contact localId="43" negated="false" storage="none" edge="none">
+              <position x="100" y="1740"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatched</variable>
+            </contact>
+            <contact localId="44" negated="false" storage="none" edge="none">
+              <position x="220" y="1740"/>
+              <connectionPointIn>
+                <connection refLocalId="43"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAcked</variable>
+            </contact>
+            <coil localId="45" negated="false" storage="none">
+              <position x="340" y="1675"/>
+              <connectionPointIn>
+                <connection refLocalId="42"/>
+                <connection refLocalId="44"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAcked</variable>
+            </coil>
+            <vendorElement localId="46">
+              <position x="0" y="1875"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Virtual permission</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="47" negated="false" storage="none" edge="none">
+              <position x="100" y="1905"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xEnable</variable>
+            </contact>
+            <contact localId="48" negated="true" storage="none" edge="none">
+              <position x="220" y="1905"/>
+              <connectionPointIn>
+                <connection refLocalId="47"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStop</variable>
+            </contact>
+            <contact localId="49" negated="true" storage="none" edge="none">
+              <position x="340" y="1905"/>
+              <connectionPointIn>
+                <connection refLocalId="48"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatched</variable>
+            </contact>
+            <contact localId="50" negated="true" storage="none" edge="none">
+              <position x="460" y="1905"/>
+              <connectionPointIn>
+                <connection refLocalId="49"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultNow</variable>
+            </contact>
+            <coil localId="51" negated="false" storage="none">
+              <position x="580" y="1905"/>
+              <connectionPointIn>
+                <connection refLocalId="50"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPermit</variable>
+            </coil>
+            <vendorElement localId="52">
+              <position x="0" y="2040"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Unacknowledged alarm indication</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="53" negated="false" storage="none" edge="none">
+              <position x="100" y="2070"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xFaultLatched</variable>
+            </contact>
+            <contact localId="54" negated="true" storage="none" edge="none">
+              <position x="220" y="2070"/>
+              <connectionPointIn>
+                <connection refLocalId="53"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAcked</variable>
+            </contact>
+            <coil localId="55" negated="false" storage="none">
+              <position x="340" y="2070"/>
+              <connectionPointIn>
+                <connection refLocalId="54"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAlarmUnacked</variable>
+            </coil>
+            <vendorElement localId="56">
+              <position x="0" y="2205"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Single-scan virtual increment</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="57" negated="false" storage="none" edge="none">
+              <position x="100" y="2235"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPermit</variable>
+            </contact>
+            <contact localId="58" negated="false" storage="none" edge="none">
+              <position x="220" y="2235"/>
+              <connectionPointIn>
+                <connection refLocalId="57"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStepEdge</variable>
+            </contact>
+            <contact localId="59" negated="false" storage="none" edge="none">
+              <position x="340" y="2235"/>
+              <connectionPointIn>
+                <connection refLocalId="58"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xVLowSim</variable>
+            </contact>
+            <contact localId="60" negated="true" storage="none" edge="none">
+              <position x="460" y="2235"/>
+              <connectionPointIn>
+                <connection refLocalId="59"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xVHighSim</variable>
+            </contact>
+            <contact localId="61" negated="true" storage="none" edge="none">
+              <position x="580" y="2235"/>
+              <connectionPointIn>
+                <connection refLocalId="60"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xBusySim</variable>
+            </contact>
+            <contact localId="62" negated="true" storage="none" edge="none">
+              <position x="700" y="2235"/>
+              <connectionPointIn>
+                <connection refLocalId="61"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAtUpperSim</variable>
+            </contact>
+            <coil localId="63" negated="false" storage="none">
+              <position x="820" y="2235"/>
+              <connectionPointIn>
+                <connection refLocalId="62"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRaise</variable>
+            </coil>
+            <vendorElement localId="64">
+              <position x="0" y="2370"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Single-scan virtual decrement</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="65" negated="false" storage="none" edge="none">
+              <position x="100" y="2400"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xPermit</variable>
+            </contact>
+            <contact localId="66" negated="false" storage="none" edge="none">
+              <position x="220" y="2400"/>
+              <connectionPointIn>
+                <connection refLocalId="65"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStepEdge</variable>
+            </contact>
+            <contact localId="67" negated="false" storage="none" edge="none">
+              <position x="340" y="2400"/>
+              <connectionPointIn>
+                <connection refLocalId="66"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xVHighSim</variable>
+            </contact>
+            <contact localId="68" negated="true" storage="none" edge="none">
+              <position x="460" y="2400"/>
+              <connectionPointIn>
+                <connection refLocalId="67"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xVLowSim</variable>
+            </contact>
+            <contact localId="69" negated="true" storage="none" edge="none">
+              <position x="580" y="2400"/>
+              <connectionPointIn>
+                <connection refLocalId="68"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xBusySim</variable>
+            </contact>
+            <contact localId="70" negated="true" storage="none" edge="none">
+              <position x="700" y="2400"/>
+              <connectionPointIn>
+                <connection refLocalId="69"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAtLowerSim</variable>
+            </contact>
+            <coil localId="71" negated="false" storage="none">
+              <position x="820" y="2400"/>
+              <connectionPointIn>
+                <connection refLocalId="70"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLower</variable>
+            </coil>
+            <vendorElement localId="72">
+              <position x="0" y="2535"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">No virtual motion command</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="73" negated="true" storage="none" edge="none">
+              <position x="100" y="2565"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xRaise</variable>
+            </contact>
+            <contact localId="74" negated="true" storage="none" edge="none">
+              <position x="220" y="2565"/>
+              <connectionPointIn>
+                <connection refLocalId="73"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xLower</variable>
+            </contact>
+            <coil localId="75" negated="false" storage="none">
+              <position x="340" y="2565"/>
+              <connectionPointIn>
+                <connection refLocalId="74"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xNeutral</variable>
+            </coil>
+            <vendorElement localId="76">
+              <position x="0" y="2700"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Update step input memory</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="77" negated="false" storage="none" edge="none">
+              <position x="100" y="2730"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStepRequest</variable>
+            </contact>
+            <coil localId="78" negated="false" storage="none">
+              <position x="220" y="2730"/>
+              <connectionPointIn>
+                <connection refLocalId="77"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xStepPrev</variable>
+            </coil>
+            <vendorElement localId="79">
+              <position x="0" y="2865"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Store acknowledge state after use</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="80" negated="false" storage="none" edge="none">
+              <position x="100" y="2895"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAck</variable>
+            </contact>
+            <coil localId="81" negated="false" storage="none">
+              <position x="220" y="2895"/>
+              <connectionPointIn>
+                <connection refLocalId="80"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xAckPrev</variable>
+            </coil>
+            <vendorElement localId="82">
+              <position x="0" y="3030"/>
+              <alternativeText>
+                <xhtml xmlns="http://www.w3.org/1999/xhtml">Store reset state after use</xhtml>
+              </alternativeText>
+              <addData>
+                <data name="http://www.3s-software.com/plcopenxml/fbdelementtype" handleUnknown="implementation">
+                  <ElementType xmlns="">networktitle</ElementType>
+                </data>
+              </addData>
+            </vendorElement>
+            <contact localId="83" negated="false" storage="none" edge="none">
+              <position x="100" y="3060"/>
+              <connectionPointIn>
+                <connection refLocalId="0"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xReset</variable>
+            </contact>
+            <coil localId="84" negated="false" storage="none">
+              <position x="220" y="3060"/>
+              <connectionPointIn>
+                <connection refLocalId="83"/>
+              </connectionPointIn>
+              <connectionPointOut/>
+              <variable>xResetPrev</variable>
+            </coil>
+            <rightPowerRail localId="2147483646">
+              <position x="1100" y="0"/>
+              <connectionPointIn/>
+            </rightPowerRail>
+          </LD>
+        </body>
+        <addData>
+          <data name="http://www.3s-software.com/plcopenxml/interfaceasplaintext" handleUnknown="implementation">
+            <InterfaceAsPlainText>
+              <xhtml xmlns="http://www.w3.org/1999/xhtml">PROGRAM PLC_PRG
+VAR
+    xEnable : BOOL := FALSE; (* Virtual enable request *)
+    xStop : BOOL := FALSE; (* Virtual stop command *)
+    xEStopSim : BOOL := FALSE; (* Simulated emergency stop flag *)
+    xSensorOK : BOOL := FALSE; (* Synthetic sensor-valid flag *)
+    xFeedbackFault : BOOL := FALSE; (* Synthetic feedback discrepancy flag *)
+    xAck : BOOL := FALSE; (* One-shot alarm acknowledgement button *)
+    xReset : BOOL := FALSE; (* One-shot reset button *)
+    xVLowSim : BOOL := FALSE; (* Synthetic low voltage class *)
+    xVHighSim : BOOL := FALSE; (* Synthetic high voltage class *)
+    xAtUpperSim : BOOL := FALSE; (* Virtual upper position flag *)
+    xAtLowerSim : BOOL := FALSE; (* Virtual lower position flag *)
+    xBusySim : BOOL := FALSE; (* Virtual actuator in transition *)
+    xStepRequest : BOOL := FALSE; (* Virtual request strobe *)
+    xAckEdge : BOOL := FALSE; (* Acknowledgement rising edge *)
+    xResetEdge : BOOL := FALSE; (* Reset rising edge *)
+    xFaultNow : BOOL := FALSE; (* Live virtual fault *)
+    xResetAllowed : BOOL := FALSE; (* Reset permitted only stopped, acknowledged, healthy *)
+    xFaultLatched : BOOL := FALSE; (* Latched fault; dominates outputs *)
+    xAcked : BOOL := FALSE; (* Acknowledged latched fault *)
+    xPermit : BOOL := FALSE; (* Virtual supervisory permission *)
+    xAckPrev : BOOL := FALSE; (* Previous ack input *)
+    xResetPrev : BOOL := FALSE; (* Previous reset input *)
+    xAlarmUnacked : BOOL := FALSE; (* Unacknowledged alarm *)
+    xVoltageConflict : BOOL := FALSE; (* Contradictory voltage flags *)
+    xLimitConflict : BOOL := FALSE; (* Contradictory endpoint flags *)
+    xStepEdge : BOOL := FALSE; (* Step request rising edge *)
+    xStepPrev : BOOL := FALSE; (* Previous step input *)
+    xRaise : BOOL := FALSE; (* Single virtual increment command *)
+    xLower : BOOL := FALSE; (* Single virtual decrement command *)
+    xNeutral : BOOL := FALSE; (* No directional command *)
+END_VAR</xhtml>
+            </InterfaceAsPlainText>
+          </data>
+        </addData>
+      </pou>
+    </pous>
+  </types>
+  <instances>
+    <configurations/>
+  </instances>
+</project>

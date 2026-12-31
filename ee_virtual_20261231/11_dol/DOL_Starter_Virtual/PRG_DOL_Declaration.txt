@@ -1,0 +1,43 @@
+PROGRAM PRG_DOL
+VAR
+    xStartCmd : BOOL := FALSE;
+    xStopCmd : BOOL := FALSE;
+    xResetCmd : BOOL := FALSE;
+    xAckCmd : BOOL := FALSE;
+    xPowerOK : BOOL := FALSE;
+    xEStopOK : BOOL := TRUE;
+    xThermalOK : BOOL := TRUE;
+    xSimNoPickup : BOOL := FALSE;
+    xSimWeld : BOOL := FALSE;
+    xStartEdge : BOOL := FALSE;
+    xAckEdge : BOOL := FALSE;
+    xResetEdge : BOOL := FALSE;
+    xPermit : BOOL := FALSE;
+    xPickupModelQ : BOOL := FALSE;
+    xFeedback : BOOL := FALSE;
+    xPickupTimeout : BOOL := FALSE;
+    xWeldTimeout : BOOL := FALSE;
+    xFaultDemand : BOOL := FALSE;
+    xNewFault : BOOL := FALSE;
+    xResetAccepted : BOOL := FALSE;
+    xTripEStop : BOOL := FALSE;
+    xTripThermal : BOOL := FALSE;
+    xTripPickup : BOOL := FALSE;
+    xTripWeld : BOOL := FALSE;
+    xFaultLatch : BOOL := FALSE;
+    xAckLatch : BOOL := FALSE;
+    xStartPulse : BOOL := FALSE;
+    xRunLatch : BOOL := FALSE;
+    xCmd : BOOL := FALSE;
+    xStartArmed : BOOL := FALSE;
+    xReady : BOOL := FALSE;
+    xRunning : BOOL := FALSE;
+    xAwaitFeedback : BOOL := FALSE;
+    xAlarmUnacked : BOOL := FALSE;
+    xPrevStart : BOOL := FALSE;
+    xPrevReset : BOOL := FALSE;
+    xPrevAck : BOOL := FALSE;
+    tSimPickup : TON;
+    tPickupFault : TON;
+    tDropFault : TON;
+END_VAR

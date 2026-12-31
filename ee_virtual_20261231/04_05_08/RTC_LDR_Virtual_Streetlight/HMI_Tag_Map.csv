@@ -1,0 +1,25 @@
+Widget,IEC address,Type,Access,Meaning
+Toggle or momentary button,PLC_PRG.xEnable,BOOL,Read/write,Virtual enable request
+Toggle or momentary button,PLC_PRG.xStop,BOOL,Read/write,Virtual stop command
+Toggle or momentary button,PLC_PRG.xEStopSim,BOOL,Read/write,Simulated emergency stop flag
+Toggle or momentary button,PLC_PRG.xSensorOK,BOOL,Read/write,Synthetic sensor-valid flag
+Toggle or momentary button,PLC_PRG.xFeedbackFault,BOOL,Read/write,Synthetic feedback discrepancy flag
+Toggle or momentary button,PLC_PRG.xAck,BOOL,Read/write,One-shot alarm acknowledgement button
+Toggle or momentary button,PLC_PRG.xReset,BOOL,Read/write,One-shot reset button
+Toggle or momentary button,PLC_PRG.xRtcNight,BOOL,Read/write,Synthetic RTC night window flag
+Toggle or momentary button,PLC_PRG.xLdrDark,BOOL,Read/write,Synthetic light sensor dark flag
+Toggle or momentary button,PLC_PRG.xManualMode,BOOL,Read/write,Virtual manual-mode selector
+Toggle or momentary button,PLC_PRG.xManualOn,BOOL,Read/write,Virtual manual lamp request
+Boolean lamp,PLC_PRG.xAckEdge,BOOL,Read only,Acknowledgement rising edge
+Boolean lamp,PLC_PRG.xResetEdge,BOOL,Read only,Reset rising edge
+Boolean lamp,PLC_PRG.xFaultNow,BOOL,Read only,Live virtual fault
+Boolean lamp,PLC_PRG.xResetAllowed,BOOL,Read only,"Reset permitted only stopped, acknowledged, healthy"
+Boolean lamp,PLC_PRG.xFaultLatched,BOOL,Read only,Latched fault; dominates outputs
+Boolean lamp,PLC_PRG.xAcked,BOOL,Read only,Acknowledged latched fault
+Boolean lamp,PLC_PRG.xPermit,BOOL,Read only,Virtual supervisory permission
+Boolean lamp,PLC_PRG.xAlarmUnacked,BOOL,Read only,Unacknowledged alarm
+Boolean lamp,PLC_PRG.xDisagree,BOOL,Read only,RTC and light sensor disagree (advisory)
+Boolean lamp,PLC_PRG.xAutoDemand,BOOL,Read only,Virtual auto lighting demand
+Boolean lamp,PLC_PRG.xManualDemand,BOOL,Read only,Virtual manual lighting demand
+Boolean lamp,PLC_PRG.xLampOn,BOOL,Read only,Virtual lamp on indication
+Boolean lamp,PLC_PRG.xLampOff,BOOL,Read only,Virtual off indication

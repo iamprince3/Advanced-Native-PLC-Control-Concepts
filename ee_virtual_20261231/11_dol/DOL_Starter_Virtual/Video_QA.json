@@ -1,0 +1,22 @@
+{
+  "scope": "Actual recorded LD XML execution trace visualized. Not native CODESYS GUI/screen capture. Time axis actual source simulation scan time; playback intentionally slowed for readability. Silent, no invented audio.",
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "avg_frame_rate": "25/1",
+        "nb_frames": "800"
+      }
+    ],
+    "format": {
+      "duration": "32.000000"
+    }
+  },
+  "full_decode": "PASS",
+  "sha256": "70cd95a788e0985007eb863535b50cf4abdbcf472fe6d2cac6cad7ca87f44974",
+  "size_bytes": 612809
+}

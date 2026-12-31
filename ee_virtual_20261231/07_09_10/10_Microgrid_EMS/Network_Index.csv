@@ -1,0 +1,20 @@
+network,description,coil,logic
+1,Trip on invalid telemetry or unsafe simulated permissive,Trip,!Sim_DataValid OR !Sim_EStop_OK
+2,Healthy reset acceptance,Reset_OK,Reset_PB AND !Trip AND !Start_PB AND !Stop_PB AND !Run
+3,Fault lockout latch,Fault,Trip OR Fault AND !Reset_OK
+4,Run permissive; stop and reset dominant,Permit,!Fault AND !Stop_PB AND !Reset_PB AND !Trip
+5,Start accepted only after release while idle,Start_Accepted,Start_PB AND Start_Armed AND Permit AND !Run
+6,Run seal in,Run,Permit AND Run OR Permit AND Start_Accepted
+7,Arm next start only when stopped and released,Start_Armed,Permit AND !Start_PB AND !Run
+8,PV allocation of one normalized virtual energy unit,Q_PV,Run AND Demand_Critical AND Sim_PV_Available
+9,Support requested for critical deficit or optional demand,Need_Support,Run AND Demand_Critical AND !Q_PV OR Run AND Demand_Critical AND Demand_Optional
+10,Grid virtual support allocation preferred when available,Q_Grid,Need_Support AND Sim_Grid_Available
+11,Battery allocation only when grid unavailable and battery SOC valid,Q_Battery,Need_Support AND !Sim_Grid_Available AND Sim_Battery_Available AND Sim_SOC_OK
+12,One virtual support unit present,Support,Q_Grid OR Q_Battery
+13,Critical served by either PV or selected support,Critical_Served,Q_PV OR Support
+14,Optional served only when both one-unit allocations available,Optional_Served,Q_PV AND Support AND Demand_Optional
+15,Critical unmet demand,Critical_Unmet,Run AND Demand_Critical AND !Critical_Served
+16,Optional denied if requested but not served,Optional_Unmet,Run AND Demand_Optional AND !Optional_Served
+17,"Balance check: zero, one or two units in equals units out",Balance_OK,!Q_PV AND !Support AND !Critical_Served AND !Optional_Served OR Q_PV AND !Support AND Critical_Served AND !Optional_Served OR !Q_PV AND Support AND Critical_Served AND !Optional_Served OR Q_PV AND Support AND Critical_Served AND Optional_Served
+18,Alarm if demand unmet,Demand_Alarm,Critical_Unmet OR Optional_Unmet
+19,Ready status,Ready,Permit AND !Run AND Start_Armed

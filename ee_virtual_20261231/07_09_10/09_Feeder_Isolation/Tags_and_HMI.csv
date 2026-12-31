@@ -1,0 +1,42 @@
+tag,type,default,role,access,binding,widget
+Sim_DataValid,BOOL,TRUE,Simulation input,R/W simulation only,PLC_PRG.Sim_DataValid,Toggle switch
+Sim_Bus_OK,BOOL,TRUE,Simulation input,R/W simulation only,PLC_PRG.Sim_Bus_OK,Toggle switch
+Close_PB_A,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Close_PB_A,Momentary pushbutton
+Open_PB_A,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Open_PB_A,Momentary pushbutton
+Reset_PB_A,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Reset_PB_A,Momentary pushbutton
+Sim_OC_A,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_OC_A,Toggle switch
+Sim_EF_A,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_EF_A,Toggle switch
+Sim_Weld_A,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_Weld_A,Toggle switch
+Sim_FailClose_A,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_FailClose_A,Toggle switch
+Close_PB_B,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Close_PB_B,Momentary pushbutton
+Open_PB_B,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Open_PB_B,Momentary pushbutton
+Reset_PB_B,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Reset_PB_B,Momentary pushbutton
+Sim_OC_B,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_OC_B,Toggle switch
+Sim_EF_B,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_EF_B,Toggle switch
+Sim_Weld_B,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_Weld_B,Toggle switch
+Sim_FailClose_B,BOOL,FALSE,Simulation input,R/W simulation only,PLC_PRG.Sim_FailClose_B,Toggle switch
+FB_Closed_A,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.FB_Closed_A,Status lamp
+Mismatch_A,BOOL,FALSE,Internal state,Read only,PLC_PRG.Mismatch_A,None
+Trip_A,BOOL,FALSE,Internal state,Read only,PLC_PRG.Trip_A,None
+Reset_OK_A,BOOL,FALSE,Internal state,Read only,PLC_PRG.Reset_OK_A,None
+Lockout_A,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Lockout_A,Status lamp
+Permit_A,BOOL,FALSE,Internal state,Read only,PLC_PRG.Permit_A,None
+Close_Accepted_A,BOOL,FALSE,Internal state,Read only,PLC_PRG.Close_Accepted_A,None
+Q_Close_A,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Q_Close_A,Status lamp
+Armed_A,BOOL,FALSE,Internal state,Read only,PLC_PRG.Armed_A,None
+Isolated_A,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Isolated_A,Status lamp
+Isolation_Unconfirmed_A,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Isolation_Unconfirmed_A,Status lamp
+Closed_Confirmed_A,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Closed_Confirmed_A,Status lamp
+FB_Closed_B,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.FB_Closed_B,Status lamp
+Mismatch_B,BOOL,FALSE,Internal state,Read only,PLC_PRG.Mismatch_B,None
+Trip_B,BOOL,FALSE,Internal state,Read only,PLC_PRG.Trip_B,None
+Reset_OK_B,BOOL,FALSE,Internal state,Read only,PLC_PRG.Reset_OK_B,None
+Lockout_B,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Lockout_B,Status lamp
+Permit_B,BOOL,FALSE,Internal state,Read only,PLC_PRG.Permit_B,None
+Close_Accepted_B,BOOL,FALSE,Internal state,Read only,PLC_PRG.Close_Accepted_B,None
+Q_Close_B,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Q_Close_B,Status lamp
+Armed_B,BOOL,FALSE,Internal state,Read only,PLC_PRG.Armed_B,None
+Isolated_B,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Isolated_B,Status lamp
+Isolation_Unconfirmed_B,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Isolation_Unconfirmed_B,Status lamp
+Closed_Confirmed_B,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Closed_Confirmed_B,Status lamp
+Station_Alarm,BOOL,FALSE,Status or alarm,Read only,PLC_PRG.Station_Alarm,Status lamp

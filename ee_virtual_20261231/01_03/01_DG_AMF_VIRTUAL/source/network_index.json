@@ -1,0 +1,160 @@
+[
+  {
+    "network": 1,
+    "coil": "xStartEdge",
+    "title": "Rising edge of virtual Start",
+    "branches": [
+      [
+        "xStart",
+        "!xPreviousStart"
+      ]
+    ]
+  },
+  {
+    "network": 2,
+    "coil": "xConflict",
+    "title": "Detect impossible simultaneous virtual occupancy",
+    "branches": [
+      [
+        "xGridReported",
+        "xBackupReported"
+      ]
+    ]
+  },
+  {
+    "network": 3,
+    "coil": "xFaultNow",
+    "title": "Fixture invalid or conflicting report",
+    "branches": [
+      [
+        "!xInputValid"
+      ],
+      [
+        "xFixtureFault"
+      ],
+      [
+        "xConflict"
+      ]
+    ]
+  },
+  {
+    "network": 4,
+    "coil": "xFaultLatch",
+    "title": "Latch fault; Reset cannot clear an active fault",
+    "branches": [
+      [
+        "xFaultNow"
+      ],
+      [
+        "xFaultLatch",
+        "!xReset"
+      ]
+    ]
+  },
+  {
+    "network": 5,
+    "coil": "xRun",
+    "title": "Hold virtual session; Stop/Reset/fault dominate",
+    "branches": [
+      [
+        "xStartEdge",
+        "!xStop",
+        "!xReset",
+        "!xFaultLatch"
+      ],
+      [
+        "xRun",
+        "!xStop",
+        "!xReset",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 6,
+    "coil": "xGridToken",
+    "title": "Preferred source allocation token; secondary report blocks",
+    "branches": [
+      [
+        "xRun",
+        "xGridAvailable",
+        "!xBackupReported",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 7,
+    "coil": "xBackupToken",
+    "title": "Secondary allocation token only when preferred unavailable",
+    "branches": [
+      [
+        "xRun",
+        "!xGridAvailable",
+        "xBackupReady",
+        "!xGridReported",
+        "!xFaultLatch"
+      ]
+    ]
+  },
+  {
+    "network": 8,
+    "coil": "xAwaiting",
+    "title": "No allocation yet while session active",
+    "branches": [
+      [
+        "xRun",
+        "!xGridToken",
+        "!xBackupToken"
+      ]
+    ]
+  },
+  {
+    "network": 9,
+    "coil": "xFeedbackNote",
+    "title": "Display token / fixture report disagreement",
+    "branches": [
+      [
+        "xGridToken",
+        "!xGridReported"
+      ],
+      [
+        "!xGridToken",
+        "xGridReported"
+      ],
+      [
+        "xBackupToken",
+        "!xBackupReported"
+      ],
+      [
+        "!xBackupToken",
+        "xBackupReported"
+      ]
+    ]
+  },
+  {
+    "network": 10,
+    "coil": "xReadyToStart",
+    "title": "Virtual availability indicator independent of commands",
+    "branches": [
+      [
+        "xInputValid",
+        "!xFixtureFault",
+        "!xConflict",
+        "!xFaultLatch",
+        "!xReset",
+        "!xStop"
+      ]
+    ]
+  },
+  {
+    "network": 11,
+    "coil": "xPreviousStart",
+    "title": "Store Start sample for next scan",
+    "branches": [
+      [
+        "xStart"
+      ]
+    ]
+  }
+]

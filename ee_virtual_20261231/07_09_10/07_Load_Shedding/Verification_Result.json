@@ -1,0 +1,12 @@
+{
+  "networks": 22,
+  "directed_scenarios": 5,
+  "directed_scans": 26,
+  "random_scans": 3000,
+  "exhaustive_combinations": 0,
+  "reference_assertions": 30286,
+  "candidate_variable_equivalences": 90780,
+  "xml_schema": "PASS - PLCopen 2.01 XSD",
+  "native_codesys": "NOT RUN",
+  "result": "PASS"
+}

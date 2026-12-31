@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800">
+<rect width="1280" height="800" fill="#13213b"/>
+<text x="40" y="55" fill="#fff" font-size="28" font-family="sans-serif" font-weight="bold">STAR–DELTA | VIRTUAL TRAINING HMI</text>
+<text x="40" y="78" fill="#bdcbe2" font-size="15" font-family="sans-serif">DESIGN SPECIFICATION · NOT NATIVE CODESYS SCREENSHOT · NO HARDWARE I/O</text>
+<rect x="40" y="105" width="116" height="44" rx="6" fill="#1261a0" stroke="#89a8c2"/>
+<text x="49" y="123" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Start</text>
+<text x="49" y="139" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Start_PB</text>
+<rect x="170" y="105" width="116" height="44" rx="6" fill="#1261a0" stroke="#89a8c2"/>
+<text x="179" y="123" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Stop</text>
+<text x="179" y="139" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Stop_PB</text>
+<rect x="300" y="105" width="116" height="44" rx="6" fill="#1261a0" stroke="#89a8c2"/>
+<text x="309" y="123" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Reset</text>
+<text x="309" y="139" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Reset_PB</text>
+<rect x="40" y="230" width="300" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="49" y="248" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">E-stop released</text>
+<text x="49" y="264" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.EStop_OK</text>
+<rect x="40" y="281" width="300" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="49" y="299" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Overload healthy</text>
+<text x="49" y="315" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Overload_OK</text>
+<rect x="40" y="332" width="300" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="49" y="350" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Overcurrent healthy</text>
+<text x="49" y="366" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Overcurrent_OK</text>
+<rect x="40" y="383" width="300" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="49" y="401" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">All phases present</text>
+<text x="49" y="417" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.PhasePresence_OK</text>
+<rect x="40" y="434" width="300" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="49" y="452" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Phase sequence correct</text>
+<text x="49" y="468" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.PhaseSequence_OK</text>
+<rect x="365" y="230" width="280" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="374" y="248" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Main weld</text>
+<text x="374" y="264" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Sim_WeldMain</text>
+<rect x="365" y="281" width="280" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="374" y="299" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Star weld</text>
+<text x="374" y="315" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Sim_WeldStar</text>
+<rect x="365" y="332" width="280" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="374" y="350" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Delta weld</text>
+<text x="374" y="366" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Sim_WeldDelta</text>
+<rect x="365" y="383" width="280" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="374" y="401" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Main fail close</text>
+<text x="374" y="417" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Sim_FailMain</text>
+<rect x="365" y="434" width="280" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="374" y="452" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Star fail close</text>
+<text x="374" y="468" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Sim_FailStar</text>
+<rect x="365" y="485" width="280" height="42" rx="6" fill="#31506a" stroke="#89a8c2"/>
+<text x="374" y="503" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Delta fail close</text>
+<text x="374" y="519" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Sim_FailDelta</text>
+<rect x="690" y="105" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="699" y="123" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Ready</text>
+<text x="699" y="139" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Ready</text>
+<rect x="955" y="105" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="964" y="123" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Star active</text>
+<text x="964" y="139" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.StarActive</text>
+<rect x="690" y="171" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="699" y="189" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Break interval</text>
+<text x="699" y="205" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.DeadActive</text>
+<rect x="955" y="171" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="964" y="189" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Delta active</text>
+<text x="964" y="205" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.DeltaActive</text>
+<rect x="690" y="237" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="699" y="255" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Fault</text>
+<text x="699" y="271" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Fault</text>
+<rect x="955" y="237" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="964" y="255" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Main command</text>
+<text x="964" y="271" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Q_Main</text>
+<rect x="690" y="303" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="699" y="321" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Star command</text>
+<text x="699" y="337" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Q_Star</text>
+<rect x="955" y="303" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="964" y="321" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Delta command</text>
+<text x="964" y="337" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Q_Delta</text>
+<rect x="690" y="369" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="699" y="387" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Main feedback</text>
+<text x="699" y="403" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.FB_Main</text>
+<rect x="955" y="369" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="964" y="387" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Star feedback</text>
+<text x="964" y="403" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.FB_Star</text>
+<rect x="690" y="435" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="699" y="453" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Delta feedback</text>
+<text x="699" y="469" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.FB_Delta</text>
+<rect x="955" y="435" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="964" y="453" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Conflict</text>
+<text x="964" y="469" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.Conflict</text>
+<rect x="690" y="501" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="699" y="519" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Main mismatch</text>
+<text x="699" y="535" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.FaultMain</text>
+<rect x="955" y="501" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="964" y="519" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Star mismatch</text>
+<text x="964" y="535" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.FaultStar</text>
+<rect x="690" y="567" width="240" height="52" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="699" y="585" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Delta mismatch</text>
+<text x="699" y="601" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.FaultDelta</text>
+<rect x="40" y="635" width="280" height="42" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="49" y="653" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Star ET / PT</text>
+<text x="49" y="669" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.T_Star.ET</text>
+<rect x="340" y="635" width="280" height="42" rx="6" fill="#224666" stroke="#89a8c2"/>
+<text x="349" y="653" fill="#fff" font-size="13" font-family="sans-serif" font-weight="bold">Deadtime ET / PT</text>
+<text x="349" y="669" fill="#b6c9df" font-size="10" font-family="sans-serif">PLC_PRG.T_Dead.ET</text>
+<text x="40" y="195" fill="#e2cb84" font-size="17" font-family="sans-serif">SIMULATED PERMISSIVES (not hardware)</text>
+<text x="365" y="195" fill="#e2cb84" font-size="17" font-family="sans-serif">SIMULATED CONTACTOR FAULTS</text>
+<text x="40" y="735" fill="#d6e1ee" font-size="14" font-family="sans-serif">START release required · STOP / protection trip always dominates · Reset only when healthy and stopped</text>
+</svg>

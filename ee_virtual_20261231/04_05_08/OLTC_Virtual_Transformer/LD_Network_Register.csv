@@ -1,0 +1,18 @@
+Network,Title,Boolean expression,Coil
+1,Acknowledge rising edge,(xAck AND NOT xAckPrev),xAckEdge
+2,Reset rising edge,(xReset AND NOT xResetPrev),xResetEdge
+3,Reject contradictory voltage classes,(xVLowSim AND xVHighSim),xVoltageConflict
+4,Reject impossible endpoint flags,(xAtUpperSim AND xAtLowerSim),xLimitConflict
+5,Step strobe rising edge,(xStepRequest AND NOT xStepPrev),xStepEdge
+6,Live virtual fault,(xEStopSim) OR (NOT xSensorOK) OR (xFeedbackFault) OR (xVoltageConflict) OR (xLimitConflict),xFaultNow
+7,Acknowledged reset while stopped and healthy,(xResetEdge AND xAcked AND xFaultLatched AND NOT xFaultNow AND NOT xEnable),xResetAllowed
+8,Fault latch dominates reset,(xFaultNow) OR (xFaultLatched AND NOT xResetAllowed),xFaultLatched
+9,Acknowledge only while alarm latched,(xFaultLatched AND xAckEdge) OR (xFaultLatched AND xAcked),xAcked
+10,Virtual permission,(xEnable AND NOT xStop AND NOT xFaultLatched AND NOT xFaultNow),xPermit
+11,Unacknowledged alarm indication,(xFaultLatched AND NOT xAcked),xAlarmUnacked
+12,Single-scan virtual increment,(xPermit AND xStepEdge AND xVLowSim AND NOT xVHighSim AND NOT xBusySim AND NOT xAtUpperSim),xRaise
+13,Single-scan virtual decrement,(xPermit AND xStepEdge AND xVHighSim AND NOT xVLowSim AND NOT xBusySim AND NOT xAtLowerSim),xLower
+14,No virtual motion command,(NOT xRaise AND NOT xLower),xNeutral
+15,Update step input memory,(xStepRequest),xStepPrev
+16,Store acknowledge state after use,(xAck),xAckPrev
+17,Store reset state after use,(xReset),xResetPrev

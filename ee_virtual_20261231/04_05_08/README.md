@@ -1,0 +1,1 @@
+Three separate educational PLCopen LD candidates. Each has virtual source, sequence/HMI binding plan, actual XML reference trace, tests and PDF. Native CODESYS import/build/runtime not run; no live equipment. Re-run python build.py with lxml and reportlab.

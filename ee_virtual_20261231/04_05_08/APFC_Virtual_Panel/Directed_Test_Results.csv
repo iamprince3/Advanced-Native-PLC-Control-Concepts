@@ -1,0 +1,18 @@
+Case,Description,Virtual changes,Expected flags,Result
+1,cold restart,{},"{""xPermit"": false, ""xFaultLatched"": true}",PASS
+2,valid sensor; latch remains,"{""xSensorOK"": true}","{""xFaultLatched"": true}",PASS
+3,unacknowledged reset rejected,"{""xReset"": true}","{""xFaultLatched"": true}",PASS
+4,ack and release reset,"{""xReset"": false, ""xAck"": true}","{""xAcked"": true}",PASS
+5,new reset clears stopped latch,"{""xAck"": false, ""xReset"": true}","{""xFaultLatched"": false, ""xAcked"": false}",PASS
+6,release reset and enable,"{""xReset"": false, ""xEnable"": true}","{""xPermit"": true}",PASS
+7,low virtual demand,"{""xDemandLow"": true, ""xChangeAllowed"": true}","{""xBankLow"": true, ""xBankHigh"": false}",PASS
+8,high virtual demand,"{""xDemandLow"": false, ""xDemandHigh"": true}","{""xBankHigh"": true, ""xBankLow"": false}",PASS
+9,change blocked,"{""xChangeAllowed"": false}","{""xNoBank"": true}",PASS
+10,contradictory demand faults,"{""xDemandLow"": true}","{""xFaultLatched"": true, ""xNoBank"": true}",PASS
+11,clear conflict while enabled,"{""xDemandLow"": false, ""xAck"": true}","{""xAcked"": true, ""xNoBank"": true}",PASS
+12,reset while enabled rejected,"{""xAck"": false, ""xReset"": true}","{""xFaultLatched"": true}",PASS
+13,disable with reset held,"{""xEnable"": false}","{""xFaultLatched"": true}",PASS
+14,release held reset,"{""xReset"": false}","{""xFaultLatched"": true}",PASS
+15,fresh disabled reset,"{""xReset"": true}","{""xFaultLatched"": false}",PASS
+16,stop overrides enable,"{""xEnable"": true, ""xReset"": false, ""xStop"": true}","{""xPermit"": false}",PASS
+17,synthetic emergency stop,"{""xStop"": false, ""xEStopSim"": true}","{""xFaultLatched"": true, ""xPermit"": false}",PASS

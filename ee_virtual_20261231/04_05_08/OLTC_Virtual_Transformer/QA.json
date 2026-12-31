@@ -1,0 +1,10 @@
+{
+  "project": "OLTC_Virtual_Transformer",
+  "xml_schema": "PLCopen TC6 v2.01 PASS",
+  "directed_scans": 22,
+  "seeded_random_scans": 3000,
+  "coil_comparisons": 51374,
+  "result": "PASS",
+  "native_codesys_import_build_gui": "NOT RUN",
+  "hardware": "NOT RUN"
+}

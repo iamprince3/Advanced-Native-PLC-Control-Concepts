@@ -1,0 +1,4 @@
+Official PLCopen schema download: https://www.plcopen.org/download_file/force/d397ab98-6a21-47d5-9fb1-37da9e94ef34/342/
+Official downloads index: https://www.plcopen.org/downloads/
+SHA256: 591b92ba65018a77c32ab9e606abf27bd810cb1f7761d972a85689531c51e20f
+Template convention: https://github.com/iamprince3/Automatic-Bottle-Filling-PLC/blob/3eb4d822c5af29e21e674e23d472fa559ebdb005/plc/PLC_PRG.plcopen.xml

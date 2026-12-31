@@ -1,0 +1,49 @@
+{
+  "generated_utc": "2026-12-31T05:39:04.250866+00:00",
+  "python": "3.12.16",
+  "lxml": "6.1.1",
+  "reportlab": "4.4.10",
+  "scope": "actual XML graph/independent Python reference, not CODESYS native",
+  "official_schema_sha256": "591b92ba65018a77c32ab9e606abf27bd810cb1f7761d972a85689531c51e20f",
+  "projects": {
+    "07_Load_Shedding": {
+      "networks": 22,
+      "directed_scenarios": 5,
+      "directed_scans": 26,
+      "random_scans": 3000,
+      "exhaustive_combinations": 0,
+      "reference_assertions": 30286,
+      "candidate_variable_equivalences": 90780,
+      "xml_schema": "PASS - PLCopen 2.01 XSD",
+      "native_codesys": "NOT RUN",
+      "result": "PASS",
+      "logged_test_rows": 3026
+    },
+    "09_Feeder_Isolation": {
+      "networks": 25,
+      "directed_scenarios": 5,
+      "directed_scans": 22,
+      "random_scans": 3000,
+      "exhaustive_combinations": 0,
+      "reference_assertions": 42337,
+      "candidate_variable_equivalences": 123902,
+      "xml_schema": "PASS - PLCopen 2.01 XSD",
+      "native_codesys": "NOT RUN",
+      "result": "PASS",
+      "logged_test_rows": 3022
+    },
+    "10_Microgrid_EMS": {
+      "networks": 19,
+      "directed_scenarios": 5,
+      "directed_scans": 14,
+      "random_scans": 3000,
+      "exhaustive_combinations": 64,
+      "reference_assertions": 37731,
+      "candidate_variable_equivalences": 94260,
+      "xml_schema": "PASS - PLCopen 2.01 XSD",
+      "native_codesys": "NOT RUN",
+      "result": "PASS",
+      "logged_test_rows": 3078
+    }
+  }
+}

@@ -1,0 +1,23 @@
+network,description,coil,logic
+1,"Trip on invalid data, unsafe permissive or contradictory demand bands",Trip,!Sim_DataValid OR !Sim_EStop_OK OR Demand_High AND Demand_Low
+2,Healthy reset acceptance,Reset_OK,Reset_PB AND !Trip AND !Start_PB AND !Stop_PB AND !Run
+3,Fault lockout latch,Fault,Trip OR Fault AND !Reset_OK
+4,Run permissive; stop and reset dominant,Permit,!Fault AND !Stop_PB AND !Reset_PB AND !Trip
+5,Start accepted only after release while idle,Start_Accepted,Start_PB AND Start_Armed AND Permit AND !Run
+6,Run seal in,Run,Permit AND Run OR Permit AND Start_Accepted
+7,Arm next start only when stopped and released,Start_Armed,Permit AND !Start_PB AND !Run
+8,Restore button rising edge,Restore_Edge,Restore_PB AND !Prev_Restore
+9,Remember restore button,Prev_Restore,Restore_PB
+10,Snapshot first priority shed state,Old_Shed1,Shed1
+11,Snapshot lowest priority shed state,Old_Shed2,Shed2
+12,Permit a fresh restoration only when demand low,Can_Restore,Run AND Demand_Low AND !Demand_High AND Restore_Edge AND !Start_Accepted
+13,Restore priority 1 before priority 2,Restore_1,Can_Restore AND Old_Shed1
+14,Permit second restoration only when priority 1 was already restored,Restore_2,Can_Restore AND !Old_Shed1 AND Old_Shed2
+15,Shed priority 1 after priority 2 under persistent peak; default shed,Shed1,!Run OR Run AND Demand_High AND Old_Shed2 OR Run AND Old_Shed1 AND !Restore_1
+16,Shed lowest priority first; default shed,Shed2,!Run OR Run AND Demand_High OR Run AND Old_Shed2 AND !Restore_2
+17,Critical virtual load service,Q_Critical,Run
+18,Priority 1 virtual service,Q_Load1,Run AND !Shed1
+19,Priority 2 service requires priority 1,Q_Load2,Run AND !Shed1 AND !Shed2
+20,Peak alarm,Peak_Alarm,Run AND Demand_High
+21,At least one optional load shed,Shed_Alarm,Run AND Shed1 OR Run AND Shed2
+22,Ready indicator,Ready,Permit AND !Run AND Start_Armed

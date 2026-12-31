@@ -75,3 +75,8 @@ The 29 Dec 2026 verification addenda report isolated CODESYS V3.5 SP22 Patch5 bu
 ## Ten further virtual Ladder source candidates (January 2027)
 
 [Open the ten-project source index](ee_virtual_20270101/README.md). [View 21 projects' 138 source-derived Ladder diagrams](ladder_source_images_20270101/README.md), representing 389 networks. These are diagrams derived from exact XML, not native screenshots. Native CODESYS runs and real hardware remain unverified for these 21 candidates.
+
+
+## Alternate typed Ladder review for five historical ST projects
+
+[Open the five-project alternate LD gallery](historical_five_typed_ld_review_20270101/GALLERY.md): 514 networks across 88 source-derived SVG pages, original ST preserved; these are existing projects, not additional project records. Native import/build/runtime remains unverified.

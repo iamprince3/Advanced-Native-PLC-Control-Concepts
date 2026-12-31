@@ -1,0 +1,18 @@
+case,result
+first scan safe idle,PASS
+start rejected without readiness,PASS
+held start never restarts,PASS
+fresh edge starts sequence,PASS
+state transition 10->20,PASS
+state transition 20->30,PASS
+state transition 30->40,PASS
+state transition 40->20,PASS
+stop de-energizes,PASS
+guard loss trips,PASS
+reset with held start rejected,PASS
+fault clear with released start,PASS
+sensor invalidity trip,PASS
+invalid sensor reset refused,PASS
+out-of-range sensor trips,PASS
+timeout trips when required transition absent,PASS
+7200 randomized invariant assertions,PASS

@@ -1,0 +1,16 @@
+{
+  "original_directed": 16,
+  "original_invariant_assertions": 7200,
+  "actual_ld_scans": 2669,
+  "reference_output_comparisons": 24021,
+  "episodes": 3,
+  "archived_trace_rows": 80,
+  "native": "NOT RUN",
+  "project": "CIPTRACE",
+  "networks": 100,
+  "ld_schema": "PASS",
+  "original_st_sha256": "de607ba505d0e42c8295865268582ee247e44244b9189f6d93c6093fa9a477aa",
+  "original_plcopen_st_sha256": "4af93b3b46b27666602a27f6e09a5f04a60a819361be7805a9696bb1ed13d58a",
+  "svg_pages": 17,
+  "archived_trace_numeric_exact": true
+}

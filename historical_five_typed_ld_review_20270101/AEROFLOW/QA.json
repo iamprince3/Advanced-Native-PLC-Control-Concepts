@@ -1,0 +1,16 @@
+{
+  "original_directed": 17,
+  "original_invariant_assertions": 7200,
+  "actual_ld_scans": 2730,
+  "reference_output_comparisons": 24570,
+  "episodes": 4,
+  "archived_trace_rows": 70,
+  "native": "NOT RUN",
+  "project": "AEROFLOW",
+  "networks": 106,
+  "ld_schema": "PASS",
+  "original_st_sha256": "bda981a1eb9a1f6223131273b1b2fbf3190d969fe31951b5bda5231f0cfd676a",
+  "original_plcopen_st_sha256": "027c6e54a741043f81007beeac2b8d4a75873799c962e6c4ff999b0fa9b7ce8e",
+  "svg_pages": 18,
+  "archived_trace_numeric_exact": true
+}

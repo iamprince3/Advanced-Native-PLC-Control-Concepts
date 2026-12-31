@@ -1,0 +1,16 @@
+{
+  "original_directed": 16,
+  "original_invariant_assertions": 7200,
+  "actual_ld_scans": 2699,
+  "reference_output_comparisons": 24291,
+  "episodes": 3,
+  "archived_trace_rows": 120,
+  "native": "NOT RUN",
+  "project": "PLATEX",
+  "networks": 105,
+  "ld_schema": "PASS",
+  "original_st_sha256": "6c521865354daa05155afb45f395b66a526021a05cae881b00211dd4116966e9",
+  "original_plcopen_st_sha256": "6d6c2fe0d808c78a312956207968142c6913d477d71e4308b2c9869082904c33",
+  "svg_pages": 18,
+  "archived_trace_numeric_exact": true
+}

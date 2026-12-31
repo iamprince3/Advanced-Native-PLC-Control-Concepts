@@ -1,0 +1,16 @@
+{
+  "original_directed": 16,
+  "original_invariant_assertions": 7200,
+  "actual_ld_scans": 2637,
+  "reference_output_comparisons": 23733,
+  "episodes": 3,
+  "archived_trace_rows": 58,
+  "native": "NOT RUN",
+  "project": "DUSTGUARD",
+  "networks": 98,
+  "ld_schema": "PASS",
+  "original_st_sha256": "a6721d48cb5af5e23099ab2a947db41f82a6067b9d4ae4fbc0611c7f1166e80d",
+  "original_plcopen_st_sha256": "9d9ff3af6258f46e4453948eac6be15fab27782bc41043b34757ca50845d2065",
+  "svg_pages": 17,
+  "archived_trace_numeric_exact": true
+}

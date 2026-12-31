@@ -54,12 +54,12 @@ Separate native CODESYS, archive restore/browser/Trace/alarm history remain pend
 
 ## Four additional virtual PLC research demonstrators (29 Dec 2026)
 
-- [COLDCHAIN](COLDCHAIN/README.md): refrigeration and defrost, 12/12 native virtual assertions.
-- [CLEANFLOW](CLEANFLOW/README.md): filtration and backwash, 11/11.
-- [LIFTNET](LIFTNET/README.md): virtual destination scheduling, 10/10.
-- [CHARGEGRID](CHARGEGRID/README.md): virtual EV depot supervisory allocation, 11/11.
+- [COLDCHAIN](COLDCHAIN/README.md): refrigeration and defrost, 12 scripted harness cases; 12/12 reported in the dated native verification addendum.
+- [CLEANFLOW](CLEANFLOW/README.md): filtration and backwash, 11/11 reported.
+- [LIFTNET](LIFTNET/README.md): virtual destination scheduling, 10/10 reported.
+- [CHARGEGRID](CHARGEGRID/README.md): virtual EV depot supervisory allocation, 11/11 reported.
 
-CODESYS V3.5 SP22 Patch5: four isolated native virtual builds, zero errors/warnings; 44/44 actual assertions. STOP and logout verified. HMI GUI and actual screen footage are not verified; no physical I/O, industrial deployment, certified safety or actual equipment control. Source only; no vendor binaries or native proprietary project archives. Existing license remains unchanged.
+The 29 Dec 2026 verification addenda report isolated CODESYS V3.5 SP22 Patch5 builds, zero errors/warnings, 44/44 scripted virtual runtime assertions and STOP/logout. The original source-stage NOT_RUN plans predate those addenda. The original native compiler/runtime logs are not included in this public source edition and their bytes could not be independently reverified in the current documentation audit; the reported native outcomes are therefore distinct from independently reproducible source/model checks (30 graphical LD coils, PLCopen 2.01 schema validation, 956 exhaustive per-rung Boolean comparisons, 171 typed HMI bindings and 165,610 independent Python model assertions). HMI GUI and actual screen footage are not verified; no physical I/O, industrial deployment, certified safety or actual equipment control. Source only; no vendor binaries or native proprietary project archives. Existing license remains unchanged.
 
 
 ## Five additional portable source-replay demonstrations (30 Dec 2026)

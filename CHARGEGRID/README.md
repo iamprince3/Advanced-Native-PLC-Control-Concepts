@@ -2,7 +2,7 @@
 
 Prince Kumar | December 2026
 
-**Stage: source verified in isolated native virtual CODESYS; no physical or industrial deployment claims.**
+**Stage: independently verified source/reference model; scoped native virtual CODESYS result reported in the 29 Dec 2026 addendum (see evidence limitations below). No physical or industrial deployment claims.**
 
 ## Engineering problem
 
@@ -42,7 +42,7 @@ Prince Kumar | December 2026
 
 - Official PLCopen 2.01 XSD passed. 6 actual graphical LD coils; 43 XML connection checks; 296 exhaustive per-rung Boolean comparisons.
 - 50 typed HMI bindings checked for overlap and fit; 25,002 independent Python model/invariant assertions passed, 0 failed.
-- 11 native harness cases scripted; 0 executed (NOT RUN). Native HMI, compile, and runtime still pending.
+- 11 native harness cases scripted. The original source-stage plan marked them NOT RUN; see the later 29 Dec reported native outcome below. Native HMI remains unverified.
 
 ## Independent metrics
 
@@ -55,7 +55,7 @@ Prince Kumar | December 2026
 - Import source/CODESYS_Import_Candidate.xml via Project > Import PLCopenXML. It has 2.00 compatibility namespace; canonical XML validated against official 2.01 XSD. Preserve importer errors if any.
 - Configure PLC_PRG at 100 ms task, build and record genuine compiler results. Create native visualization from typed_layout_plan.json; tap and toggle use native properties, no duplicate invert action.
 - Configure native Alarm Management and Trace. Login Simulation, Run, pulse xReset then xStart. Pulse xResetTests then xRunTests and inspect xDone, iPassed, iFailed. Capture genuine HMI, Ladder, trace, compiler and test screenshots. Stop and logout.
-- Export actual native .project/.projectarchive. Until this is done native tests remain NOT RUN.
+- Export actual native .project/.projectarchive. This is the original pre-run procedure for reproduction; see the subsequent dated reported outcome below.
 
 ## Reference reproduction
 
@@ -67,4 +67,4 @@ Prince Kumar | December 2026
 - CODESYS Development System official Import PLCopenXML documentation: https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_cmd_import_plcopenxml.html
 
 ## 29 Dec 2026 native verification update
-The exact source was imported and built in CODESYS V3.5 SP22 Patch5: zero errors and warnings. Isolated virtual simulator RUN assertions: 11/11 passed; STOP and logout confirmed. HMI GUI, physical I/O, hardware and industrial deployment remain unverified. Earlier source-candidate statements below and native acceptance plan retain their historical pre-run scope.
+The dated verification addendum reports that the exact source was imported and built in CODESYS V3.5 SP22 Patch5 with zero errors and warnings, and 11/11 scripted isolated virtual RUN assertions passed followed by STOP and logout. The original compiler/runtime log bytes are not included in this public source edition and could not be independently reverified during the current documentation audit. The original source-candidate evidence and acceptance plan above are historical pre-run records; the independent reference-model and XML checks are separate from the reported native outcome. HMI GUI, trace, physical I/O, hardware and industrial deployment remain unverified.

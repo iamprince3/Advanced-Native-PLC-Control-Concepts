@@ -24,7 +24,7 @@ Original native CODESYS GUI screenshots from built-in simulation. Labels and num
 
 ## Reuse and verification
 
-Each folder contains a public-safe original core export, readable IEC source, a register of Ladder networks and variables, HMI binding plan (not claimed to be a complete runtime interface), recorded functional tests, actual sampled PLC variables, genuine native editor screenshots, engineering calculations and separate commissioning playbooks. Per-project and repository SHA-256 manifests support integrity checks.
+Each folder contains a public-safe original core export, readable IEC source, a register of Ladder networks and variables, HMI binding plan (not claimed to be a complete runtime interface), recorded functional tests, actual sampled PLC variables, genuine native editor screenshots, engineering calculations and separate commissioning playbooks. Per-project and repository SHA-256 manifests support integrity checks. The [root SHA256SUMS.txt](https://github.com/iamprince3/Advanced-Native-PLC-Control-Concepts/blob/446bf9f7cf69946ed2bdc4056120ccde96bec077/SHA256SUMS.txt) is the historical 27 December 2026 release manifest, pinned to that commit; later README revisions and additions do not belong to its original checksum scope.
 
 Original simulation code, drawings and original documentation are licensed under MIT. CODESYS trademarks and software remain the property of their respective rights holders and are not supplied or relicensed here.
 

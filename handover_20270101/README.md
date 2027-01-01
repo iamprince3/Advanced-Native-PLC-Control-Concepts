@@ -1,5 +1,7 @@
 # CODESYS technical handover — January 1, 2027
 
+> **22:06 IST additional native verification:** APFC and RTC/LDR each passed 9/9 actual isolated CODESYS fixture tests. [Supplementary native evidence](native_apfc_rtc_2206/README.md). Five of 21 now have scoped native evidence; 16 remain native-unverified. The earlier handover snapshot is preserved below.
+
 ## Evidence status
 
 21 projects have 389 source Ladder networks represented across 138 vector diagrams: [source-derived diagram gallery](../ladder_source_images_20270101/README.md). These are not GUI screenshots.

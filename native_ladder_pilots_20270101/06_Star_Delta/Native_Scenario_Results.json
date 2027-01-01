@@ -1,0 +1,140 @@
+{
+  "evidence_scope": "Actual archived native machine-generated CODESYS simulation scenario records. Absolute local source and project paths removed; variable-order names recovered from the actual test runner. No observed values modified.",
+  "date": "2027-01-01",
+  "codesys_version": "3.5.22.50 (V3.5 SP22 Patch 5)",
+  "virtual_mode_verified": true,
+  "native_import": true,
+  "native_build": true,
+  "compiler_errors": 0,
+  "compiler_warnings": 0,
+  "native_run": true,
+  "stop_logout_verified": true,
+  "tests": [
+    {
+      "name": "Idle",
+      "variable_order": [
+        "Q_Main",
+        "Q_Star",
+        "Q_Delta"
+      ],
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "name": "Run main and star",
+      "variable_order": [
+        "Q_Main",
+        "Q_Star",
+        "Q_Delta"
+      ],
+      "expected": [
+        true,
+        true,
+        false
+      ],
+      "actual": [
+        true,
+        true,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "name": "Automatic transfer",
+      "variable_order": [
+        "Q_Main",
+        "Q_Star",
+        "Q_Delta"
+      ],
+      "expected": [
+        true,
+        false,
+        true
+      ],
+      "actual": [
+        true,
+        false,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "name": "Stop",
+      "variable_order": [
+        "Q_Main",
+        "Q_Star",
+        "Q_Delta"
+      ],
+      "expected": [
+        false,
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "name": "Overload permissive fault",
+      "variable_order": [
+        "Q_Main",
+        "Q_Star",
+        "Q_Delta",
+        "Fault"
+      ],
+      "expected": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": [
+        false,
+        false,
+        false,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "name": "Reset without automatic start",
+      "variable_order": [
+        "Q_Main",
+        "Q_Star",
+        "Q_Delta",
+        "Fault"
+      ],
+      "expected": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "passed": true
+    }
+  ],
+  "passed": 6,
+  "total": 6,
+  "native_roundtrip_sha256": "3a79d44e625ecdb8d49ee6d9183e5a948af66a5f041ea26ccafe9052ce2f8554",
+  "native_import_input_sha256": "dbae614aa780352cea9bd2f56da6deab75f715a847ca73104f8af1632865f522",
+  "raw_native_result_sha256": "183aed4e68ef4fa844ce1b30dd7728861d5b6070c47f1132a9131d8a338df1d8",
+  "raw_native_log_sha256": "0e7b6eeab10900d764aed5127d63100d28152fcc6634a753e741e406e979a8d8"
+}

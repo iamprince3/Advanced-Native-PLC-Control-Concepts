@@ -1,0 +1,6 @@
+Scenario,Variable order,Expected,Actual,Pass
+Idle,xCmd;xFeedback,False;False,False;False,True
+Start command and pickup,xCmd;xFeedback,True;True,True;True,True
+Stop,xCmd;xFeedback,False;False,False;False,True
+Thermal permissive fault,xCmd;xFaultLatch,False;True,False;True,True
+Acknowledged reset no restart,xCmd;xFaultLatch,False;False,False;False,True

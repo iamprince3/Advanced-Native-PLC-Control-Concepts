@@ -1,5 +1,8 @@
 # Transformer cooling-bank condition monitor
 
+> **1 January 2027 evidence update:** [Actual native CODESYS Ladder verification](../../../native_ladder_pilots_20270101/12_Transformer_Cooling_Observation/README.md) now recorded: 0 errors / 0 warnings, 4/4 actual scoped native virtual tests, STOP/logout. Original source-stage statements below describe the earlier release date and not the current native verification status. Public edition remains source-only; no physical equipment or GUI/HMI validation.
+
+
 Evaluate abstract thermal band and virtual available cooling capacity; display staged capacity recommendations only.
 
 ## Scope

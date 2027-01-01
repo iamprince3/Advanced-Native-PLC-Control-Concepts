@@ -1,0 +1,84 @@
+{
+  "evidence_scope": "Actual archived native machine-generated CODESYS simulation scenario records. Absolute local source and project paths removed; variable-order names recovered from the actual test runner. No observed values modified.",
+  "date": "2027-01-01",
+  "codesys_version": "3.5.22.50 (V3.5 SP22 Patch 5)",
+  "virtual_mode_verified": true,
+  "native_import": true,
+  "native_build": true,
+  "compiler_errors": 0,
+  "compiler_warnings": 0,
+  "native_run": true,
+  "stop_logout_verified": true,
+  "tests": [
+    {
+      "name": "Idle after valid reset",
+      "variable_order": [
+        "xRun",
+        "xLatched"
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "name": "Virtual warm observation",
+      "variable_order": [
+        "xRun",
+        "xStageOneNote"
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "name": "Virtual fault stop",
+      "variable_order": [
+        "xRun",
+        "xFault"
+      ],
+      "expected": [
+        false,
+        true
+      ],
+      "actual": [
+        false,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "name": "Reset no auto start",
+      "variable_order": [
+        "xRun",
+        "xFault"
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false
+      ],
+      "passed": true
+    }
+  ],
+  "passed": 4,
+  "total": 4,
+  "native_roundtrip_sha256": "61922e9be93883bea2417b414d6bbc791031eece5757d4bc8245a754f91b9a5c",
+  "native_import_input_sha256": "93bea39394af560bea8b23aca8eb57368df790d3e0c5ab4891e9e977ae4564fc",
+  "raw_native_result_sha256": "9a3794f81e12ee9454d08b21f07fb6c866d290c6c1975719375ba02823ed763f",
+  "raw_native_log_sha256": "d87a3a857b8d316403e1781b6336794b96b8b446fd8c83cc884b95471a912540"
+}

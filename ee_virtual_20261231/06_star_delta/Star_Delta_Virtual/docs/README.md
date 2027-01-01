@@ -1,4 +1,7 @@
 # STAR–DELTA MOTOR STARTER — educational virtual PLC
+
+> **1 January 2027 evidence update:** [Actual native CODESYS Ladder verification](../../../../native_ladder_pilots_20270101/06_Star_Delta/README.md) now recorded: 0 errors / 0 warnings, 6/6 actual scoped native virtual tests, STOP/logout. Original source-stage statements below describe the earlier release date and not the current native verification status. Public edition remains source-only; no physical equipment or GUI/HMI validation.
+
 Separate project. Intended environment: CODESYS V3.5 SP22 Patch 5 (3.5.22.50), CODESYS Control Win V3 x64 or Simulation. No physical I/O mapping, no power wiring, no connection to equipment. This is not a certified protection or safety circuit. Main and selected star/delta commands may coexist; only star/delta are mutually exclusive.
 
 ## Native handover (not executed in cloud)

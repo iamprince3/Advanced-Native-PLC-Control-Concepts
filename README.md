@@ -69,14 +69,18 @@ The 29 Dec 2026 verification addenda report isolated CODESYS V3.5 SP22 Patch5 bu
 
 ## Eleven additional educational electrical PLC source candidates (31 December 2026)
 
-[Open the 11-project index](ee_virtual_20261231/README.md). These are virtual PLCopen Ladder candidates with original offline reference verification, not native CODESYS runtime or hardware evidence. The historic 31-record portfolio is indexed there without duplicating source. This new source edition uses the existing repository's MIT license for original authored content only; external schemas and proprietary software are excluded.
+[Open the 11-project index](ee_virtual_20261231/README.md). These began as virtual PLCopen Ladder source candidates with offline reference verification. On January 1, Star-Delta and DOL received actual native CODESYS simulation verification; nine remain unverified natively in this source group. The historic 31-record portfolio is indexed there without duplicating source. This new source edition uses the existing repository's MIT license for original authored content only; external schemas and proprietary software are excluded.
 
 
 ## Ten further virtual Ladder source candidates (January 2027)
 
-[Open the ten-project source index](ee_virtual_20270101/README.md). [View 21 projects' 138 source-derived Ladder diagrams](ladder_source_images_20270101/README.md), representing 389 networks. These are diagrams derived from exact XML, not native screenshots. Native CODESYS runs and real hardware remain unverified for these 21 candidates.
+[Open the ten-project source index](ee_virtual_20270101/README.md). [View 21 projects' 138 source-derived Ladder diagrams](ladder_source_images_20270101/README.md), representing 389 networks. These are diagrams derived from exact XML, not native screenshots. On January 1, three of these 21 (Star-Delta, DOL and Transformer Cooling Observation) gained actual native CODESYS simulation verification; the remaining 18 and all physical hardware remain unverified.
 
 
 ## Alternate typed Ladder review for five historical ST projects
 
 [Open the five-project alternate LD gallery](historical_five_typed_ld_review_20270101/GALLERY.md): 514 networks across 88 source-derived SVG pages, original ST preserved; these are existing projects, not additional project records. Native import/build/runtime remains unverified.
+
+## Three actual native virtual Ladder pilots (1 January 2027)
+
+[Open the native verification addendum](native_ladder_pilots_20270101/README.md): Star-Delta 6/6, DOL 5/5 and Transformer Cooling Observation 4/4 actual native virtual scenario checks. Three native builds recorded 0 errors / 0 warnings; 67 native Ladder networks and actual STOP/logout verified. Source-only evidence: native PLCopen roundtrip XML, sanitized actual logs and scenario records. No additional project records or physical hardware, GUI screenshot or HMI validation claims.

@@ -1,0 +1,7 @@
+Scenario,Variable order,Expected,Actual,Pass
+Idle,Q_Main;Q_Star;Q_Delta,False;False;False,False;False;False,True
+Run main and star,Q_Main;Q_Star;Q_Delta,True;True;False,True;True;False,True
+Automatic transfer,Q_Main;Q_Star;Q_Delta,True;False;True,True;False;True,True
+Stop,Q_Main;Q_Star;Q_Delta,False;False;False,False;False;False,True
+Overload permissive fault,Q_Main;Q_Star;Q_Delta;Fault,False;False;False;True,False;False;False;True,True
+Reset without automatic start,Q_Main;Q_Star;Q_Delta;Fault,False;False;False;False,False;False;False;False,True

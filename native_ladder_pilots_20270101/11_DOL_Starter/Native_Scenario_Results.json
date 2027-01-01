@@ -1,0 +1,100 @@
+{
+  "evidence_scope": "Actual archived native machine-generated CODESYS simulation scenario records. Absolute local source and project paths removed; variable-order names recovered from the actual test runner. No observed values modified.",
+  "date": "2027-01-01",
+  "codesys_version": "3.5.22.50 (V3.5 SP22 Patch 5)",
+  "virtual_mode_verified": true,
+  "native_import": true,
+  "native_build": true,
+  "compiler_errors": 0,
+  "compiler_warnings": 0,
+  "native_run": true,
+  "stop_logout_verified": true,
+  "tests": [
+    {
+      "name": "Idle",
+      "variable_order": [
+        "xCmd",
+        "xFeedback"
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "name": "Start command and pickup",
+      "variable_order": [
+        "xCmd",
+        "xFeedback"
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "actual": [
+        true,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "name": "Stop",
+      "variable_order": [
+        "xCmd",
+        "xFeedback"
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false
+      ],
+      "passed": true
+    },
+    {
+      "name": "Thermal permissive fault",
+      "variable_order": [
+        "xCmd",
+        "xFaultLatch"
+      ],
+      "expected": [
+        false,
+        true
+      ],
+      "actual": [
+        false,
+        true
+      ],
+      "passed": true
+    },
+    {
+      "name": "Acknowledged reset no restart",
+      "variable_order": [
+        "xCmd",
+        "xFaultLatch"
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "actual": [
+        false,
+        false
+      ],
+      "passed": true
+    }
+  ],
+  "passed": 5,
+  "total": 5,
+  "native_roundtrip_sha256": "cc18dd9fefe811edead720c0d997e31fad6e64b793cbdba494f5ab825a751c4e",
+  "native_import_input_sha256": "7c16eba0a5a0f2d0cd48313d5340294a750a0e8f2414e6c8152a716b51098979",
+  "raw_native_result_sha256": "3e717d0037b5424dc1dbdaab52b3f4ee9ffeba26cdb63f493400ff31491c7950",
+  "raw_native_log_sha256": "2ac9c50ddacd2d3fe2a3d0f2a5cc17377a4b507346e5713e3f85c71d9b392c21"
+}

@@ -1,5 +1,8 @@
 # DOL Starter — CODESYS virtual training project
 
+> **1 January 2027 evidence update:** [Actual native CODESYS Ladder verification](../../../native_ladder_pilots_20270101/11_DOL_Starter/README.md) now recorded: 0 errors / 0 warnings, 5/5 actual scoped native virtual tests, STOP/logout. Original source-stage statements below describe the earlier release date and not the current native verification status. Public edition remains source-only; no physical equipment or GUI/HMI validation.
+
+
 **Target:** CODESYS 3.5.22.50 / Control Win V3 x64, cyclic 20 ms. **PLCopen native Ladder Diagram source import candidate**, not compiled `.project`. Absolutely simulation-only: no physical I/O, real mains wiring, real motor commissioning, certified safety function or overload protection claim. Do not connect or energize hardware using this example.
 
 ## Files

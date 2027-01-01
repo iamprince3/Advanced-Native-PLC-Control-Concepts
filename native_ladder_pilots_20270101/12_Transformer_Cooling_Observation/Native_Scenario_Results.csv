@@ -1,0 +1,5 @@
+Scenario,Variable order,Expected,Actual,Pass
+Idle after valid reset,xRun;xLatched,False;False,False;False,True
+Virtual warm observation,xRun;xStageOneNote,True;True,True;True,True
+Virtual fault stop,xRun;xFault,False;True,False;True,True
+Reset no auto start,xRun;xFault,False;False,False;False,True

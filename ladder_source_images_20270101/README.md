@@ -1,6 +1,6 @@
 # Ladder Logic diagrams — 21 independently staged XML sources
 
-**Source-derived diagrams, NOT native CODESYS screenshots.** All 389 networks represented across 138 vector images; original XML preserved in [December 31 sources](../ee_virtual_20261231/README.md) and [January 2027 sources](../ee_virtual_20270101/README.md). Native import/compile/runtime not run for these 21; use virtual-only projects with no physical I/O. Original source SHA-256 identifies the exact diagram input. Historical projects not included in this graphic gallery because their current Ladder XML was not audited in this staging pass.
+**Source-derived diagrams, NOT native CODESYS screenshots.** All 389 networks represented across 138 vector images; original XML preserved in [December 31 sources](../ee_virtual_20261231/README.md) and [January 2027 sources](../ee_virtual_20270101/README.md). The gallery itself remains source-derived. [The separate January 1 native evidence addendum](../native_ladder_pilots_20270101/README.md) records actual native import, compile and virtual runs for Star-Delta, DOL and Transformer Cooling Observation. The other 18 remain unverified natively; no physical I/O. Original source SHA-256 identifies the exact diagram input. Historical projects not included in this graphic gallery because their current Ladder XML was not audited in this staging pass.
 
 ## 01 DG AMF VIRTUAL — 11 networks
 Original XML SHA-256: `7dea0a662fb83516d236e4a6028bca61019f1be7287d0e7886242c890c0157a0`
